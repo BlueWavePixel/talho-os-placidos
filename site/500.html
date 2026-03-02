@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 — Erro do Servidor | Os Plácidos</title>
+    <link rel="icon" type="image/png" href="/assets/images/logo-black.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1A1A1A; color: #fff; text-align: center; padding: 20px; }
+        .error-logo { height: 60px; margin-bottom: 32px; }
+        .error-code { font-family: 'Playfair Display', serif; font-size: 6rem; font-weight: 900; color: #CC0000; line-height: 1; margin-bottom: 8px; }
+        .error-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+        .error-message { color: rgba(255,255,255,0.6); font-size: 0.95rem; max-width: 440px; line-height: 1.7; margin-bottom: 32px; }
+        .error-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; background: #CC0000; color: #fff; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.3s ease; }
+        .error-btn:hover { background: #A30000; transform: translateY(-2px); }
+        .error-footer { position: absolute; bottom: 20px; font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+        .error-footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <img src="/assets/images/logo-white.png" alt="Os Plácidos" class="error-logo">
+    <div class="error-code">500</div>
+    <h1 class="error-title">Erro do Servidor</h1>
+    <p class="error-message">Ocorreu um erro interno no servidor. Tente novamente mais tarde. Pedimos desculpa pelo incómodo.</p>
+    <a href="/" class="error-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Voltar ao Início
+    </a>
+    <div class="error-footer">Website por <a href="https://bluewavepixel.pt" target="_blank">BlueWavePixel</a></div>
+</body>
+</html>

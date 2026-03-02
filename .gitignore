@@ -1,0 +1,5 @@
+# Ficheiros grandes (>50MB) - não suportados pelo GitHub
+*.zip
+multimedia/**/*.pdf
+multimedia/**/Logo_e_frase_*.png
+multimedia/**/Imagem com Logo.png
