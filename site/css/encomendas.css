@@ -453,6 +453,30 @@
     gap: 8px;
 }
 
+.cart-close-btn {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: var(--gray-light);
+    border-radius: 50%;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+
+.cart-close-btn svg {
+    width: 18px;
+    height: 18px;
+    color: var(--black);
+}
+
+.cart-close-btn:hover {
+    background: var(--gray);
+}
+
 .cart-toggle-icon {
     width: 20px;
     height: 20px;
@@ -859,6 +883,10 @@
 
     .order-cart .cart-toggle-icon {
         display: none;
+    }
+
+    .cart-close-btn {
+        display: flex;
     }
 
     /* Show FAB on mobile */

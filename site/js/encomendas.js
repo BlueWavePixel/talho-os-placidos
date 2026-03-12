@@ -12,7 +12,6 @@
         novilho: 'Novilho',
         porco: 'Porco',
         aves: 'Aves',
-        peru: 'Peru',
         coelho: 'Coelho',
         enchidos: 'Enchidos'
     };
@@ -21,7 +20,6 @@
         novilho: String.fromCodePoint(0x1F969),
         porco: String.fromCodePoint(0x1F969),
         aves: String.fromCodePoint(0x1F414),
-        peru: String.fromCodePoint(0x1F983),
         coelho: String.fromCodePoint(0x1F407),
         enchidos: String.fromCodePoint(0x1F32D)
     };
@@ -102,12 +100,12 @@
         { slug: 'pernas-de-frango-recheadas-com-farinheira', nome: 'Pernas Recheadas c/ Farinheira', cat: 'aves', img: 'produtos/aves/pernas-de-frango-recheadas-com-farinheira.jpg' },
         { slug: 'miudos-de-frango', nome: 'Miúdos de Frango', cat: 'aves', img: 'produtos/aves/miudos-de-frango.jpg' },
         { slug: 'hamburguer-de-frango', nome: 'Hambúrguer de Frango', cat: 'aves', img: 'produtos/aves/peito-de-frango.jpg' },
-        // Peru
-        { slug: 'perna-de-peru', nome: 'Perna de Perú', cat: 'peru', img: 'produtos/peru/perna-de-peru.jpg' },
-        { slug: 'asas-de-peru', nome: 'Asas de Perú', cat: 'peru', img: 'produtos/peru/asas-de-peru.jpg' },
-        { slug: 'bife-de-peru', nome: 'Bife de Perú', cat: 'peru', img: 'produtos/peru/bife-de-peru-1.jpg' },
-        { slug: 'espetadas-de-peru', nome: 'Espetadas de Perú', cat: 'peru', img: 'produtos/peru/espetadas-de-peru-1.jpg' },
-        { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'peru', img: 'produtos/peru/bife-de-peru-1.jpg' },
+        // Peru (dentro de Aves)
+        { slug: 'perna-de-peru', nome: 'Perna de Perú', cat: 'aves', img: 'produtos/peru/perna-de-peru.jpg' },
+        { slug: 'asas-de-peru', nome: 'Asas de Perú', cat: 'aves', img: 'produtos/peru/asas-de-peru.jpg' },
+        { slug: 'bife-de-peru', nome: 'Bife de Perú', cat: 'aves', img: 'produtos/peru/bife-de-peru-1.jpg' },
+        { slug: 'espetadas-de-peru', nome: 'Espetadas de Perú', cat: 'aves', img: 'produtos/peru/espetadas-de-peru-1.jpg' },
+        { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'aves', img: 'produtos/peru/bife-de-peru-1.jpg' },
         // Coelho
         { slug: 'coelho-pequeno', nome: 'Coelho Pequeno', cat: 'coelho', img: 'produtos/coelho/coelho-pequeno.jpg' },
         // Enchidos
@@ -156,7 +154,6 @@
             html += '<div class="order-product" data-category="' + p.cat + '" data-slug="' + p.slug + '" data-name="' + p.nome.toLowerCase() + '">' +
                 '<img class="order-product-img" src="assets/images/' + p.img + '" alt="' + p.nome + '" loading="lazy">' +
                 '<div class="order-product-body">' +
-                    '<span class="order-product-cat">' + CATEGORY_LABELS[p.cat] + '</span>' +
                     '<div class="order-product-name">' + p.nome + '</div>' +
                     unitSelector +
                     '<div class="order-product-controls">' +
@@ -453,6 +450,11 @@
         });
 
         overlay.addEventListener('click', function () {
+            closeDrawer();
+        });
+
+        document.getElementById('cart-close-btn').addEventListener('click', function (e) {
+            e.stopPropagation();
             closeDrawer();
         });
 
