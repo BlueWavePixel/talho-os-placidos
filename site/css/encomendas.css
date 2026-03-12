@@ -513,6 +513,24 @@
     color: var(--black);
 }
 
+.cart-payment-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    position: relative;
+}
+
+.cart-payment-soon {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--white);
+    background: var(--gray-text);
+    padding: 2px 8px;
+    border-radius: 50px;
+}
+
 .cart-type-wrap > label {
     display: block;
     font-size: 0.8rem;
