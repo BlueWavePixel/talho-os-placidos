@@ -379,6 +379,34 @@
     font-weight: 600;
 }
 
+/* ---------- GRID DIVIDER (subcategories) ---------- */
+.order-grid-divider {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.order-grid-divider span {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--black);
+    white-space: nowrap;
+}
+
+.order-grid-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray);
+}
+
+.order-grid-divider.hidden {
+    display: none;
+}
+
 /* ---------- UNIT SELECTOR (hamburgers) ---------- */
 .unit-selector {
     display: flex;

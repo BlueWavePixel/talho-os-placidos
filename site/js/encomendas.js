@@ -91,21 +91,21 @@
         { slug: 'salame-de-carne-com-queijo-e-bacon', nome: 'Salame c/ Queijo e Bacon', cat: 'porco', img: 'produtos/porco/salame-de-carne-com-queijo-e-bacon.jpg' },
         { slug: 'hamburguer-de-porco', nome: 'Hambúrguer de Porco', cat: 'porco', img: 'produtos/porco/bife-de-porco.jpg' },
         { slug: 'hamburguer-misto', nome: 'Hambúrguer Misto', cat: 'porco', img: 'produtos/porco/lombo-de-porco.jpg' },
-        // Aves
-        { slug: 'frango-do-campo', nome: 'Frango do Campo', cat: 'aves', img: 'produtos/aves/frango-do-campo.jpg' },
-        { slug: 'frango', nome: 'Frango', cat: 'aves', img: 'produtos/aves/frango.jpg' },
-        { slug: 'galinha-grande', nome: 'Galinha Grande', cat: 'aves', img: 'produtos/aves/galinha-grande.jpg' },
-        { slug: 'peito-de-frango', nome: 'Peito de Frango', cat: 'aves', img: 'produtos/aves/peito-de-frango.jpg' },
-        { slug: 'pernas-de-frango', nome: 'Pernas de Frango', cat: 'aves', img: 'produtos/aves/pernas-de-frango.jpg' },
-        { slug: 'pernas-de-frango-recheadas-com-farinheira', nome: 'Pernas Recheadas c/ Farinheira', cat: 'aves', img: 'produtos/aves/pernas-de-frango-recheadas-com-farinheira.jpg' },
-        { slug: 'miudos-de-frango', nome: 'Miúdos de Frango', cat: 'aves', img: 'produtos/aves/miudos-de-frango.jpg' },
-        { slug: 'hamburguer-de-frango', nome: 'Hambúrguer de Frango', cat: 'aves', img: 'produtos/aves/peito-de-frango.jpg' },
-        // Peru (dentro de Aves)
-        { slug: 'perna-de-peru', nome: 'Perna de Perú', cat: 'aves', img: 'produtos/peru/perna-de-peru.jpg' },
-        { slug: 'asas-de-peru', nome: 'Asas de Perú', cat: 'aves', img: 'produtos/peru/asas-de-peru.jpg' },
-        { slug: 'bife-de-peru', nome: 'Bife de Perú', cat: 'aves', img: 'produtos/peru/bife-de-peru-1.jpg' },
-        { slug: 'espetadas-de-peru', nome: 'Espetadas de Perú', cat: 'aves', img: 'produtos/peru/espetadas-de-peru-1.jpg' },
-        { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'aves', img: 'produtos/peru/bife-de-peru-1.jpg' },
+        // Aves — Frango
+        { slug: 'frango-do-campo', nome: 'Frango do Campo', cat: 'aves', subcat: 'frango', img: 'produtos/aves/frango-do-campo.jpg' },
+        { slug: 'frango', nome: 'Frango', cat: 'aves', subcat: 'frango', img: 'produtos/aves/frango.jpg' },
+        { slug: 'galinha-grande', nome: 'Galinha Grande', cat: 'aves', subcat: 'frango', img: 'produtos/aves/galinha-grande.jpg' },
+        { slug: 'peito-de-frango', nome: 'Peito de Frango', cat: 'aves', subcat: 'frango', img: 'produtos/aves/peito-de-frango.jpg' },
+        { slug: 'pernas-de-frango', nome: 'Pernas de Frango', cat: 'aves', subcat: 'frango', img: 'produtos/aves/pernas-de-frango.jpg' },
+        { slug: 'pernas-de-frango-recheadas-com-farinheira', nome: 'Pernas Recheadas c/ Farinheira', cat: 'aves', subcat: 'frango', img: 'produtos/aves/pernas-de-frango-recheadas-com-farinheira.jpg' },
+        { slug: 'miudos-de-frango', nome: 'Miúdos de Frango', cat: 'aves', subcat: 'frango', img: 'produtos/aves/miudos-de-frango.jpg' },
+        { slug: 'hamburguer-de-frango', nome: 'Hambúrguer de Frango', cat: 'aves', subcat: 'frango', img: 'produtos/aves/peito-de-frango.jpg' },
+        // Aves — Peru
+        { slug: 'perna-de-peru', nome: 'Perna de Perú', cat: 'aves', subcat: 'peru', img: 'produtos/peru/perna-de-peru.jpg' },
+        { slug: 'asas-de-peru', nome: 'Asas de Perú', cat: 'aves', subcat: 'peru', img: 'produtos/peru/asas-de-peru.jpg' },
+        { slug: 'bife-de-peru', nome: 'Bife de Perú', cat: 'aves', subcat: 'peru', img: 'produtos/peru/bife-de-peru-1.jpg' },
+        { slug: 'espetadas-de-peru', nome: 'Espetadas de Perú', cat: 'aves', subcat: 'peru', img: 'produtos/peru/espetadas-de-peru-1.jpg' },
+        { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'aves', subcat: 'peru', img: 'produtos/peru/bife-de-peru-1.jpg' },
         // Coelho
         { slug: 'coelho-pequeno', nome: 'Coelho Pequeno', cat: 'coelho', img: 'produtos/coelho/coelho-pequeno.jpg' },
         // Enchidos
@@ -132,12 +132,27 @@
         return getUnit(slug) === 'un' ? 1 : 0.5;
     }
 
+    var SUBCAT_LABELS = {
+        frango: String.fromCodePoint(0x1F414) + ' Frango',
+        peru: String.fromCodePoint(0x1F983) + ' Peru'
+    };
+
     // Render grid
     function renderGrid() {
         var grid = document.getElementById('order-grid');
         var html = '';
+        var lastSubcat = '';
 
         PRODUCTS.forEach(function (p) {
+            // Subcategory divider
+            if (p.subcat && p.subcat !== lastSubcat) {
+                html += '<div class="order-grid-divider" data-category="' + p.cat + '">' +
+                    '<span>' + (SUBCAT_LABELS[p.subcat] || p.subcat) + '</span>' +
+                '</div>';
+                lastSubcat = p.subcat;
+            } else if (!p.subcat) {
+                lastSubcat = '';
+            }
             var isDual = DUAL_UNIT[p.slug];
             var unit = getUnit(p.slug);
             var step = getStep(p.slug);
@@ -388,7 +403,7 @@
                 document.querySelectorAll('.order-filter').forEach(function (b) { b.classList.remove('active'); });
                 this.classList.add('active');
 
-                document.querySelectorAll('.order-product').forEach(function (el) {
+                document.querySelectorAll('.order-product, .order-grid-divider').forEach(function (el) {
                     if (filter === 'all' || el.getAttribute('data-category') === filter) {
                         el.classList.remove('hidden');
                     } else {
@@ -401,6 +416,10 @@
         // Search
         document.getElementById('order-search').addEventListener('input', function () {
             var q = this.value.toLowerCase().trim();
+            // Hide dividers during search
+            document.querySelectorAll('.order-grid-divider').forEach(function (el) {
+                el.classList.toggle('hidden', !!q);
+            });
             document.querySelectorAll('.order-product').forEach(function (el) {
                 var name = el.getAttribute('data-name');
                 if (!q || name.indexOf(q) !== -1) {
