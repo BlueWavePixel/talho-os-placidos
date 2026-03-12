@@ -45,6 +45,15 @@
         'pernas-de-frango-recheadas-com-farinheira': 'un'
     };
 
+    // Produtos que aceitam kg OU un (o cliente escolhe)
+    var DUAL_UNIT = {
+        'hamburguer-de-novilho': true,
+        'hamburguer-de-porco': true,
+        'hamburguer-de-frango': true,
+        'hamburguer-de-peru': true,
+        'hamburguer-misto': true
+    };
+
     // Produtos
     var PRODUCTS = [
         // Novilho
@@ -56,6 +65,7 @@
         { slug: 'guisar-de-novilho', nome: 'Guisar de Novilho', cat: 'novilho', img: 'produtos/novilho/guisar-de-novilho.jpg' },
         { slug: 'carne-de-cozer-novilho', nome: 'Carne de Cozer', cat: 'novilho', img: 'produtos/novilho/carne-de-cozer-novilho.jpg' },
         { slug: 'ganco-de-novilho', nome: 'Ganço de Novilho', cat: 'novilho', img: 'produtos/novilho/ganco-de-novilho.jpg' },
+        { slug: 'hamburguer-de-novilho', nome: 'Hambúrguer de Novilho', cat: 'novilho', img: 'produtos/novilho/hamburguer-de-novilho.jpg' },
         // Porco
         { slug: 'bife-de-porco', nome: 'Bife de Porco', cat: 'porco', img: 'produtos/porco/bife-de-porco.jpg' },
         { slug: 'lombo-de-porco', nome: 'Lombo de Porco', cat: 'porco', img: 'produtos/porco/lombo-de-porco.jpg' },
@@ -73,6 +83,8 @@
         { slug: 'almondegas', nome: 'Almôndegas', cat: 'porco', img: 'produtos/porco/almondegas.jpg' },
         { slug: 'popietes', nome: 'Popietes', cat: 'porco', img: 'produtos/porco/popietes.jpg' },
         { slug: 'salame-de-carne-com-queijo-e-bacon', nome: 'Salame c/ Queijo e Bacon', cat: 'porco', img: 'produtos/porco/salame-de-carne-com-queijo-e-bacon.jpg' },
+        { slug: 'hamburguer-de-porco', nome: 'Hambúrguer de Porco', cat: 'porco', img: 'produtos/porco/hamburguer-de-porco.jpg' },
+        { slug: 'hamburguer-misto', nome: 'Hambúrguer Misto', cat: 'porco', img: 'produtos/porco/hamburguer-misto.jpg' },
         // Aves
         { slug: 'frango-do-campo', nome: 'Frango do Campo', cat: 'aves', img: 'produtos/aves/frango-do-campo.jpg' },
         { slug: 'frango', nome: 'Frango', cat: 'aves', img: 'produtos/aves/frango.jpg' },
@@ -81,11 +93,13 @@
         { slug: 'pernas-de-frango', nome: 'Pernas de Frango', cat: 'aves', img: 'produtos/aves/pernas-de-frango.jpg' },
         { slug: 'pernas-de-frango-recheadas-com-farinheira', nome: 'Pernas Recheadas c/ Farinheira', cat: 'aves', img: 'produtos/aves/pernas-de-frango-recheadas-com-farinheira.jpg' },
         { slug: 'miudos-de-frango', nome: 'Miúdos de Frango', cat: 'aves', img: 'produtos/aves/miudos-de-frango.jpg' },
+        { slug: 'hamburguer-de-frango', nome: 'Hambúrguer de Frango', cat: 'aves', img: 'produtos/aves/hamburguer-de-frango.jpg' },
         // Peru
         { slug: 'perna-de-peru', nome: 'Perna de Perú', cat: 'peru', img: 'produtos/peru/perna-de-peru.jpg' },
         { slug: 'asas-de-peru', nome: 'Asas de Perú', cat: 'peru', img: 'produtos/peru/asas-de-peru.jpg' },
         { slug: 'bife-de-peru', nome: 'Bife de Perú', cat: 'peru', img: 'produtos/peru/bife-de-peru-1.jpg' },
         { slug: 'espetadas-de-peru', nome: 'Espetadas de Perú', cat: 'peru', img: 'produtos/peru/espetadas-de-peru-1.jpg' },
+        { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'peru', img: 'produtos/peru/hamburguer-de-peru.jpg' },
         // Coelho
         { slug: 'coelho-pequeno', nome: 'Coelho Pequeno', cat: 'coelho', img: 'produtos/coelho/coelho-pequeno.jpg' },
         // Enchidos
@@ -101,6 +115,8 @@
 
     // Estado do carrinho
     var cart = {};
+    // Unidade escolhida para produtos dual (slug → 'un' ou 'kg')
+    var cartUnits = {};
 
     function getUnit(slug) {
         return UNIT_MAP[slug] || 'kg';
@@ -116,20 +132,30 @@
         var html = '';
 
         PRODUCTS.forEach(function (p) {
+            var isDual = DUAL_UNIT[p.slug];
             var unit = getUnit(p.slug);
             var step = getStep(p.slug);
             var unitLabel = unit === 'un' ? 'un' : 'kg';
+
+            var unitSelector = '';
+            if (isDual) {
+                unitSelector = '<div class="unit-selector" data-slug="' + p.slug + '">' +
+                    '<button class="unit-btn active" data-unit="un">un</button>' +
+                    '<button class="unit-btn" data-unit="kg">kg</button>' +
+                '</div>';
+            }
 
             html += '<div class="order-product" data-category="' + p.cat + '" data-slug="' + p.slug + '" data-name="' + p.nome.toLowerCase() + '">' +
                 '<img class="order-product-img" src="assets/images/' + p.img + '" alt="' + p.nome + '" loading="lazy">' +
                 '<div class="order-product-body">' +
                     '<span class="order-product-cat">' + CATEGORY_LABELS[p.cat] + '</span>' +
                     '<div class="order-product-name">' + p.nome + '</div>' +
+                    unitSelector +
                     '<div class="order-product-controls">' +
-                        '<button class="qty-btn qty-minus" data-slug="' + p.slug + '" data-step="' + step + '" aria-label="Remover">-</button>' +
-                        '<input class="qty-input" type="number" min="0" step="' + step + '" value="0" data-slug="' + p.slug + '">' +
-                        '<span class="qty-unit">' + unitLabel + '</span>' +
-                        '<button class="qty-btn qty-plus" data-slug="' + p.slug + '" data-step="' + step + '" aria-label="Adicionar">+</button>' +
+                        '<button class="qty-btn qty-minus" data-slug="' + p.slug + '" data-step="' + (isDual ? 1 : step) + '" aria-label="Remover">-</button>' +
+                        '<input class="qty-input" type="number" min="0" step="' + (isDual ? 1 : step) + '" value="0" data-slug="' + p.slug + '">' +
+                        '<span class="qty-unit">' + (isDual ? 'un' : unitLabel) + '</span>' +
+                        '<button class="qty-btn qty-plus" data-slug="' + p.slug + '" data-step="' + (isDual ? 1 : step) + '" aria-label="Adicionar">+</button>' +
                     '</div>' +
                 '</div>' +
             '</div>';
@@ -142,8 +168,13 @@
     function updateCart(slug, qty) {
         if (qty > 0) {
             cart[slug] = qty;
+            // Save unit for dual products if not set
+            if (DUAL_UNIT[slug] && !cartUnits[slug]) {
+                cartUnits[slug] = 'un';
+            }
         } else {
             delete cart[slug];
+            delete cartUnits[slug];
         }
         renderCart();
         updateProductHighlights();
@@ -154,7 +185,13 @@
         var cartItems = document.getElementById('cart-items');
         var cartFooter = document.getElementById('cart-footer');
         var cartCount = document.getElementById('cart-count');
+        var fabBadge = document.getElementById('cart-fab-badge');
         var keys = Object.keys(cart);
+
+        // Update FAB badge
+        if (fabBadge) {
+            fabBadge.textContent = keys.length > 0 ? keys.length : '';
+        }
 
         if (keys.length === 0) {
             cartItems.innerHTML = '<p class="cart-empty">Nenhum produto selecionado.<br>Adicione produtos usando os botões + ao lado de cada item.</p>';
@@ -166,7 +203,8 @@
         }
 
         cartEl.classList.remove('cart-empty-state');
-        if (!cartEl.classList.contains('cart-open')) {
+        // Auto-open on desktop only
+        if (window.innerWidth > 768 && !cartEl.classList.contains('cart-open')) {
             cartEl.classList.add('cart-open');
         }
 
@@ -177,7 +215,7 @@
         keys.forEach(function (slug) {
             var product = PRODUCTS.find(function (p) { return p.slug === slug; });
             if (!product) return;
-            var unit = getUnit(slug);
+            var unit = cartUnits[slug] || getUnit(slug);
             var qtyLabel = cart[slug] + ' ' + unit;
 
             html += '<div class="cart-item">' +
@@ -234,7 +272,7 @@
         keys.forEach(function (slug) {
             var product = PRODUCTS.find(function (p) { return p.slug === slug; });
             if (!product) return;
-            var unit = getUnit(slug);
+            var unit = cartUnits[slug] || getUnit(slug);
             var emoji = CATEGORY_EMOJI[product.cat] || '';
             msg += emoji + ' ' + product.nome + ' — ' + cart[slug] + ' ' + unit + '\n';
         });
@@ -283,6 +321,39 @@
 
             input.value = val;
             updateCart(slug, val);
+        });
+
+        // Unit selector (hamburgers: kg/un)
+        grid.addEventListener('click', function (e) {
+            var unitBtn = e.target.closest('.unit-btn');
+            if (!unitBtn) return;
+            var selector = unitBtn.closest('.unit-selector');
+            var slug = selector.getAttribute('data-slug');
+            var newUnit = unitBtn.getAttribute('data-unit');
+
+            // Toggle active
+            selector.querySelectorAll('.unit-btn').forEach(function (b) { b.classList.remove('active'); });
+            unitBtn.classList.add('active');
+
+            // Update step & unit label
+            var product = grid.querySelector('.order-product[data-slug="' + slug + '"]');
+            var input = product.querySelector('.qty-input');
+            var unitLabel = product.querySelector('.qty-unit');
+            var plusBtn = product.querySelector('.qty-plus');
+            var minusBtn = product.querySelector('.qty-minus');
+            var step = newUnit === 'kg' ? 0.5 : 1;
+
+            input.setAttribute('step', step);
+            plusBtn.setAttribute('data-step', step);
+            minusBtn.setAttribute('data-step', step);
+            unitLabel.textContent = newUnit;
+
+            // Save chosen unit
+            cartUnits[slug] = newUnit;
+
+            // Reset qty if switching unit
+            input.value = 0;
+            updateCart(slug, 0);
         });
 
         // Manual input
@@ -339,12 +410,42 @@
             }
         });
 
-        // Cart toggle
+        // Cart toggle (desktop)
         document.getElementById('cart-header').addEventListener('click', function () {
             var cartEl = document.getElementById('order-cart');
-            if (Object.keys(cart).length > 0) {
-                cartEl.classList.toggle('cart-open');
+            if (window.innerWidth > 768) {
+                if (Object.keys(cart).length > 0) {
+                    cartEl.classList.toggle('cart-open');
+                }
+            } else {
+                closeDrawer();
             }
+        });
+
+        // Mobile FAB + drawer
+        var fab = document.getElementById('cart-fab');
+        var overlay = document.getElementById('cart-overlay');
+
+        function openDrawer() {
+            var cartEl = document.getElementById('order-cart');
+            cartEl.classList.add('cart-drawer-open');
+            overlay.classList.add('visible');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            var cartEl = document.getElementById('order-cart');
+            cartEl.classList.remove('cart-drawer-open');
+            overlay.classList.remove('visible');
+            document.body.style.overflow = '';
+        }
+
+        fab.addEventListener('click', function () {
+            openDrawer();
+        });
+
+        overlay.addEventListener('click', function () {
+            closeDrawer();
         });
 
         // Send order
