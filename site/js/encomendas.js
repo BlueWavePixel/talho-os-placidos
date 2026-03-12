@@ -51,7 +51,15 @@
         'hamburguer-de-porco': true,
         'hamburguer-de-frango': true,
         'hamburguer-de-peru': true,
-        'hamburguer-misto': true
+        'hamburguer-misto': true,
+        'costela-do-pe-porco': true,
+        'costela-do-fundo-porco': true,
+        'costela-de-novilho': true,
+        'espetadas-de-porco-com-bacon': true,
+        'espetadas-de-peru': true,
+        'almondegas': true,
+        'salsicha-fresca': true,
+        'pernas-de-frango': true
     };
 
     // Produtos
