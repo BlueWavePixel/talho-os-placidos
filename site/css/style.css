@@ -910,6 +910,13 @@ a {
     color: #999;
 }
 
+.call-cost {
+    font-size: 0.75em;
+    color: #999;
+    display: block;
+    margin-top: 2px;
+}
+
 .legal-entity-box {
     background: var(--gray-light);
     border: 1px solid var(--gray);
