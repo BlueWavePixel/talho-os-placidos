@@ -13,6 +13,8 @@
         novilho: String.fromCodePoint(0x1F969),
         porco: String.fromCodePoint(0x1F969),
         aves: String.fromCodePoint(0x1F414),
+        cabrito: String.fromCodePoint(0x1F410),
+        borrego: String.fromCodePoint(0x1F411),
         coelho: String.fromCodePoint(0x1F407),
         enchidos: String.fromCodePoint(0x1F32D)
     };
@@ -64,6 +66,18 @@
         'bife-de-peru': 'dual',
         'espetadas-de-peru': 'dual',
         'hamburguer-de-peru': 'dual',
+        /* Cabrito */
+        'cabrito-inteiro': 'un',
+        'meia-cabrito': 'un',
+        'perna-de-cabrito': 'dual',
+        'pa-de-cabrito': 'dual',
+        'costoleta-de-cabrito': 'dual',
+        /* Borrego */
+        'borrego-inteiro': 'un',
+        'meio-borrego': 'un',
+        'perna-de-borrego': 'dual',
+        'pa-de-borrego': 'dual',
+        'costoleta-de-borrego': 'dual',
         /* Coelho */
         'coelho-pequeno': 'un',
         /* Enchidos */
@@ -148,6 +162,22 @@
         { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'aves', subcat: 'peru-preparados', img: PH },
         { slug: 'espetadas-de-peru', nome: 'Espetadas de Perú', cat: 'aves', subcat: 'peru-preparados', img: 'produtos/peru/espetadas-de-peru-1.jpg' },
 
+        /* ══════ CABRITO ══════ */
+        { slug: 'cabrito-inteiro', nome: 'Cabrito Inteiro', cat: 'cabrito', img: PH },
+        { slug: 'meia-cabrito', nome: '½ Cabrito', cat: 'cabrito', img: PH },
+        { slug: 'perna-de-cabrito', nome: 'Perna de Cabrito', cat: 'cabrito', img: PH },
+        { slug: 'pa-de-cabrito', nome: 'Pá de Cabrito', cat: 'cabrito', img: PH },
+        { slug: 'costoleta-de-cabrito', nome: 'Costoleta de Cabrito', cat: 'cabrito', img: PH },
+        { slug: 'cabrito-guisar', nome: 'Cabrito p/ Guisar', cat: 'cabrito', img: PH },
+
+        /* ══════ BORREGO ══════ */
+        { slug: 'borrego-inteiro', nome: 'Borrego Inteiro', cat: 'borrego', img: PH },
+        { slug: 'meio-borrego', nome: '½ Borrego', cat: 'borrego', img: PH },
+        { slug: 'perna-de-borrego', nome: 'Perna de Borrego', cat: 'borrego', img: PH },
+        { slug: 'pa-de-borrego', nome: 'Pá de Borrego', cat: 'borrego', img: PH },
+        { slug: 'costoleta-de-borrego', nome: 'Costoleta de Borrego', cat: 'borrego', img: PH },
+        { slug: 'borrego-guisar', nome: 'Borrego p/ Guisar', cat: 'borrego', img: PH },
+
         /* ══════ COELHO ══════ */
         { slug: 'coelho-pequeno', nome: 'Coelho Pequeno', cat: 'coelho', img: 'produtos/coelho/coelho-pequeno.jpg' },
 
@@ -189,7 +219,7 @@
 
         PRODUCTS.forEach(function (p) {
             if (p.subcat && p.subcat !== lastSubcat) {
-                html += '<div class="order-grid-divider" data-category="' + p.cat + '">' +
+                html += '<div class="order-grid-divider" data-category="' + p.cat + '" data-subcat="' + p.subcat + '">' +
                     '<span>' + (SUBCAT_LABELS[p.subcat] || p.subcat) + '</span>' +
                 '</div>';
                 lastSubcat = p.subcat;
@@ -228,7 +258,7 @@
                     '</div>';
             }
 
-            html += '<div class="order-product" data-category="' + p.cat + '" data-slug="' + p.slug + '" data-name="' + p.nome.toLowerCase() + '">' +
+            html += '<div class="order-product" data-category="' + p.cat + '" data-subcat="' + (p.subcat || '') + '" data-slug="' + p.slug + '" data-name="' + p.nome.toLowerCase() + '">' +
                 '<img class="order-product-img" src="assets/images/' + p.img + '" alt="' + p.nome + '" loading="lazy">' +
                 '<div class="order-product-body">' +
                     '<div class="order-product-name">' + p.nome + '</div>' +
@@ -460,11 +490,19 @@
                 if (hint) hint.classList.add('hidden');
 
                 document.querySelectorAll('.order-product, .order-grid-divider').forEach(function (el) {
-                    if (filter === 'all' || el.getAttribute('data-category') === filter) {
-                        el.classList.remove('hidden');
+                    var cat = el.getAttribute('data-category');
+                    var subcat = el.getAttribute('data-subcat') || '';
+                    var show = false;
+
+                    if (filter === 'all') {
+                        show = true;
+                    } else if (filter === 'preparados') {
+                        show = subcat.indexOf('preparados') !== -1;
                     } else {
-                        el.classList.add('hidden');
+                        show = cat === filter;
                     }
+
+                    el.classList.toggle('hidden', !show);
                 });
             });
         });
