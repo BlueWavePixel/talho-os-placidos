@@ -786,6 +786,26 @@ a {
     color: rgba(255, 255, 255, 0.6);
 }
 
+.footer-disputes {
+    margin-top: 6px;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.footer-disputes a {
+    color: rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.footer-disputes a:hover {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-disputes .legal-sep {
+    margin: 0 6px;
+}
+
 .legal-sep {
     margin: 0 8px;
     color: rgba(255, 255, 255, 0.15);
@@ -868,6 +888,39 @@ a {
     font-size: 0.9rem;
     color: #555;
     line-height: 1.7;
+}
+
+.legal-modal-content a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.legal-modal-content a:hover {
+    text-decoration: underline;
+}
+
+.legal-contact-info {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 8px;
+}
+
+.legal-contact-info span {
+    color: #999;
+}
+
+.legal-entity-box {
+    background: var(--gray-light);
+    border: 1px solid var(--gray);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-top: 12px;
+}
+
+.legal-entity-box p {
+    margin-bottom: 4px;
+    font-size: 0.85rem;
 }
 
 /* ---------- WHATSAPP FLOAT ---------- */
