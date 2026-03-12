@@ -209,9 +209,19 @@
         var note = document.getElementById('cart-note').value.trim();
         var keys = Object.keys(cart);
 
+        // Tipo de encomenda
+        var orderTypeEl = document.querySelector('input[name="order-type"]:checked');
+        var orderType = orderTypeEl ? orderTypeEl.value : '24h';
+        var typeLabel = orderType === '48h'
+            ? 'Com Orçamento (48h) — pretendo receber orçamento antes da confirmação'
+            : 'Rápida (24h) — aceito o valor indicado pelo talho';
+
         var msg = 'Olá, gostaria de fazer uma encomenda';
         if (name) msg += ' (nome: ' + name + ')';
-        msg += ':\n\n';
+        msg += '.\n\n';
+
+        msg += 'Tipo: ' + typeLabel + '\n\n';
+        msg += 'Produtos:\n';
 
         keys.forEach(function (slug) {
             var product = PRODUCTS.find(function (p) { return p.slug === slug; });
@@ -225,6 +235,7 @@
             msg += '\nObservações: ' + note;
         }
 
+        msg += '\n\nEstou ciente de que os preços podem sofrer alterações devido aos fornecedores.';
         msg += '\n\nObrigado!';
         return msg;
     }
