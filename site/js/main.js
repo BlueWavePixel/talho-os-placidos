@@ -65,8 +65,30 @@ document.addEventListener('DOMContentLoaded', function () {
     updateActiveLink();
 
     // ---------- SCROLL ANIMATIONS ----------
+    // ---------- CATALOG FILTERS ----------
+    var catalogFilters = document.querySelectorAll('.catalog-filter');
+    var catalogItems = document.querySelectorAll('.catalog-item');
+
+    catalogFilters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var filter = this.getAttribute('data-filter');
+
+            catalogFilters.forEach(function (b) { b.classList.remove('active'); });
+            this.classList.add('active');
+
+            catalogItems.forEach(function (item) {
+                if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        });
+    });
+
+    // ---------- SCROLL ANIMATIONS ----------
     var fadeElements = document.querySelectorAll(
-        '.about-grid, .product-card, .info-card, .contact-card, .section-title, .section-subtitle'
+        '.about-grid, .product-card, .info-card, .contact-card, .section-title, .section-subtitle, .catalog-section'
     );
 
     fadeElements.forEach(function (el) {

@@ -1,0 +1,234 @@
+{
+  "aves": [
+    {
+      "slug": "frango-do-campo",
+      "nome": "Frango do Campo",
+      "imagem": "aves/frango-do-campo.jpeg"
+    },
+    {
+      "slug": "frango",
+      "nome": "Frango",
+      "imagem": "aves/frango.jpeg"
+    },
+    {
+      "slug": "galinha-grande",
+      "nome": "Galinha Grande",
+      "imagem": "aves/galinha-grande.jpeg"
+    },
+    {
+      "slug": "miudos-de-frango",
+      "nome": "Miúdos de Frango",
+      "imagem": "aves/miudos-de-frango.jpeg"
+    },
+    {
+      "slug": "pernas-de-frango-recheadas-com-farinheira",
+      "nome": "Pernas de Frango Recheadas c/ Farinheira",
+      "imagem": "aves/pernas-de-frango-recheadas-com-farinheira.jpeg"
+    },
+    {
+      "slug": "pernas-de-frango",
+      "nome": "Pernas de Frango",
+      "imagem": "aves/pernas-de-frango.jpeg"
+    },
+    {
+      "slug": "peito-de-frango",
+      "nome": "Peito de Frango",
+      "imagem": "aves/peito-de-frango.jpeg"
+    }
+  ],
+  "peru": [
+    {
+      "slug": "perna-de-peru",
+      "nome": "Perna de Perú",
+      "imagem": "peru/perna-de-peru.png"
+    },
+    {
+      "slug": "asas-de-peru",
+      "nome": "Asas de Perú",
+      "imagem": "peru/asas-de-peru.jpeg"
+    },
+    {
+      "slug": "bife-de-peru",
+      "nome": "Bife de Perú",
+      "imagem": "peru/bife-de-peru-1.jpeg"
+    },
+    {
+      "slug": "espetadas-de-peru",
+      "nome": "Espetadas de Perú",
+      "imagem": "peru/espetadas-de-peru-1.jpeg"
+    }
+  ],
+  "coelho": [
+    {
+      "slug": "coelho-pequeno",
+      "nome": "Coelho Pequeno",
+      "imagem": "coelho/coelho-pequeno.png"
+    }
+  ],
+  "porco": [
+    {
+      "slug": "entremeada-de-porco",
+      "nome": "Entremeada de Porco",
+      "imagem": "porco/entremeada-de-porco.png"
+    },
+    {
+      "slug": "espetadas-de-porco-com-bacon",
+      "nome": "Espetadas de Porco c/ Bacon",
+      "imagem": "porco/espetadas-de-porco-com-bacon.png"
+    },
+    {
+      "slug": "salsicha-fresca",
+      "nome": "Salsicha Fresca",
+      "imagem": "porco/salsicha-fresca.png"
+    },
+    {
+      "slug": "perna-de-porco-estufar",
+      "nome": "Perna de Porco Estufar",
+      "imagem": "porco/perna-de-porco-estufar.png"
+    },
+    {
+      "slug": "chispe-da-mao",
+      "nome": "Chispe da Mão",
+      "imagem": "porco/chispe-da-mao.jpeg"
+    },
+    {
+      "slug": "lombinho-de-porco",
+      "nome": "Lombinho de Porco",
+      "imagem": "porco/lombinho-de-porco.jpeg"
+    },
+    {
+      "slug": "bife-de-porco",
+      "nome": "Bife de Porco",
+      "imagem": "porco/bife-de-porco.jpeg"
+    },
+    {
+      "slug": "salame-de-carne-com-queijo-e-bacon",
+      "nome": "Salame de Carne c/ Queijo e Bacon",
+      "imagem": "porco/salame-de-carne-com-queijo-e-bacon.jpeg"
+    },
+    {
+      "slug": "almondegas",
+      "nome": "Almôndegas",
+      "imagem": "porco/almondegas.jpeg"
+    },
+    {
+      "slug": "pa-de-porco-com-osso",
+      "nome": "Pá de Porco c/ Osso",
+      "imagem": "porco/pa-de-porco-com-osso.jpeg"
+    },
+    {
+      "slug": "lombo-de-porco",
+      "nome": "Lombo de Porco",
+      "imagem": "porco/lombo-de-porco.jpeg"
+    },
+    {
+      "slug": "popietes",
+      "nome": "Popietes",
+      "imagem": "porco/popietes.jpeg"
+    },
+    {
+      "slug": "entrecosto-de-porco",
+      "nome": "Entrecosto de Porco",
+      "imagem": "porco/entrecosto-de-porco.jpeg"
+    },
+    {
+      "slug": "costela-do-pe-porco",
+      "nome": "Costela do Pé Porco",
+      "imagem": "porco/costela-do-pe-porco.jpeg"
+    },
+    {
+      "slug": "costela-do-fundo-porco",
+      "nome": "Costela do Fundo Porco",
+      "imagem": "porco/costela-do-fundo-porco.jpeg"
+    },
+    {
+      "slug": "guisar-de-porco",
+      "nome": "Guisar de Porco",
+      "imagem": "porco/guisar-de-porco.jpeg"
+    }
+  ],
+  "novilho": [
+    {
+      "slug": "guisar-de-novilho",
+      "nome": "Guisar de Novilho",
+      "imagem": "novilho/guisar-de-novilho.jpeg"
+    },
+    {
+      "slug": "carne-de-cozer-novilho",
+      "nome": "Carne de Cozer Novilho",
+      "imagem": "novilho/carne-de-cozer-novilho.jpeg"
+    },
+    {
+      "slug": "bife-de-novilho",
+      "nome": "Bife de Novilho",
+      "imagem": "novilho/bife-de-novilho.jpeg"
+    },
+    {
+      "slug": "ganco-de-novilho",
+      "nome": "Ganço de Novilho",
+      "imagem": "novilho/ganco-de-novilho.jpeg"
+    },
+    {
+      "slug": "vazia-de-novilho",
+      "nome": "Vazia de Novilho",
+      "imagem": "novilho/vazia-de-novilho.jpeg"
+    },
+    {
+      "slug": "picanha",
+      "nome": "Picanha",
+      "imagem": "novilho/picanha.jpeg"
+    },
+    {
+      "slug": "costela-de-novilho",
+      "nome": "Costela de Novilho",
+      "imagem": "novilho/costela-de-novilho.jpeg"
+    },
+    {
+      "slug": "entremeada-de-novilho",
+      "nome": "Entremeada de Novilho",
+      "imagem": "novilho/entremeada-de-novilho.jpeg"
+    }
+  ],
+  "enchidos": [
+    {
+      "slug": "farinheira",
+      "nome": "Farinheira",
+      "imagem": "enchidos/farinheira.jpeg"
+    },
+    {
+      "slug": "morcela-alentejana",
+      "nome": "Morcela Alentejana",
+      "imagem": "enchidos/morcela-alentejana.jpeg"
+    },
+    {
+      "slug": "chourico-alentejano",
+      "nome": "Chouriço Alentejano",
+      "imagem": "enchidos/chourico-alentejano.jpeg"
+    },
+    {
+      "slug": "morcela-de-assar",
+      "nome": "Morcela de Assar",
+      "imagem": "enchidos/morcela-de-assar.jpeg"
+    },
+    {
+      "slug": "chourico-alentejano-especial",
+      "nome": "Chouriço Alentejano Especial",
+      "imagem": "enchidos/chourico-alentejano-especial.jpeg"
+    },
+    {
+      "slug": "chourico-corrente",
+      "nome": "Chouriço Corrente",
+      "imagem": "enchidos/chourico-corrente.jpeg"
+    },
+    {
+      "slug": "bacon",
+      "nome": "Bacon",
+      "imagem": "enchidos/bacon.jpeg"
+    },
+    {
+      "slug": "alheira-de-mirandela",
+      "nome": "Alheira de Mirandela",
+      "imagem": "enchidos/alheira-de-mirandela.jpeg"
+    }
+  ]
+}
