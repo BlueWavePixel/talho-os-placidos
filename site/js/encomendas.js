@@ -65,7 +65,7 @@
         { slug: 'guisar-de-novilho', nome: 'Guisar de Novilho', cat: 'novilho', img: 'produtos/novilho/guisar-de-novilho.jpg' },
         { slug: 'carne-de-cozer-novilho', nome: 'Carne de Cozer', cat: 'novilho', img: 'produtos/novilho/carne-de-cozer-novilho.jpg' },
         { slug: 'ganco-de-novilho', nome: 'Ganço de Novilho', cat: 'novilho', img: 'produtos/novilho/ganco-de-novilho.jpg' },
-        { slug: 'hamburguer-de-novilho', nome: 'Hambúrguer de Novilho', cat: 'novilho', img: 'produtos/novilho/hamburguer-de-novilho.jpg' },
+        { slug: 'hamburguer-de-novilho', nome: 'Hambúrguer de Novilho', cat: 'novilho', img: 'produtos/novilho/bife-de-novilho.jpg' },
         // Porco
         { slug: 'bife-de-porco', nome: 'Bife de Porco', cat: 'porco', img: 'produtos/porco/bife-de-porco.jpg' },
         { slug: 'lombo-de-porco', nome: 'Lombo de Porco', cat: 'porco', img: 'produtos/porco/lombo-de-porco.jpg' },
@@ -83,8 +83,8 @@
         { slug: 'almondegas', nome: 'Almôndegas', cat: 'porco', img: 'produtos/porco/almondegas.jpg' },
         { slug: 'popietes', nome: 'Popietes', cat: 'porco', img: 'produtos/porco/popietes.jpg' },
         { slug: 'salame-de-carne-com-queijo-e-bacon', nome: 'Salame c/ Queijo e Bacon', cat: 'porco', img: 'produtos/porco/salame-de-carne-com-queijo-e-bacon.jpg' },
-        { slug: 'hamburguer-de-porco', nome: 'Hambúrguer de Porco', cat: 'porco', img: 'produtos/porco/hamburguer-de-porco.jpg' },
-        { slug: 'hamburguer-misto', nome: 'Hambúrguer Misto', cat: 'porco', img: 'produtos/porco/hamburguer-misto.jpg' },
+        { slug: 'hamburguer-de-porco', nome: 'Hambúrguer de Porco', cat: 'porco', img: 'produtos/porco/bife-de-porco.jpg' },
+        { slug: 'hamburguer-misto', nome: 'Hambúrguer Misto', cat: 'porco', img: 'produtos/porco/lombo-de-porco.jpg' },
         // Aves
         { slug: 'frango-do-campo', nome: 'Frango do Campo', cat: 'aves', img: 'produtos/aves/frango-do-campo.jpg' },
         { slug: 'frango', nome: 'Frango', cat: 'aves', img: 'produtos/aves/frango.jpg' },
@@ -93,13 +93,13 @@
         { slug: 'pernas-de-frango', nome: 'Pernas de Frango', cat: 'aves', img: 'produtos/aves/pernas-de-frango.jpg' },
         { slug: 'pernas-de-frango-recheadas-com-farinheira', nome: 'Pernas Recheadas c/ Farinheira', cat: 'aves', img: 'produtos/aves/pernas-de-frango-recheadas-com-farinheira.jpg' },
         { slug: 'miudos-de-frango', nome: 'Miúdos de Frango', cat: 'aves', img: 'produtos/aves/miudos-de-frango.jpg' },
-        { slug: 'hamburguer-de-frango', nome: 'Hambúrguer de Frango', cat: 'aves', img: 'produtos/aves/hamburguer-de-frango.jpg' },
+        { slug: 'hamburguer-de-frango', nome: 'Hambúrguer de Frango', cat: 'aves', img: 'produtos/aves/peito-de-frango.jpg' },
         // Peru
         { slug: 'perna-de-peru', nome: 'Perna de Perú', cat: 'peru', img: 'produtos/peru/perna-de-peru.jpg' },
         { slug: 'asas-de-peru', nome: 'Asas de Perú', cat: 'peru', img: 'produtos/peru/asas-de-peru.jpg' },
         { slug: 'bife-de-peru', nome: 'Bife de Perú', cat: 'peru', img: 'produtos/peru/bife-de-peru-1.jpg' },
         { slug: 'espetadas-de-peru', nome: 'Espetadas de Perú', cat: 'peru', img: 'produtos/peru/espetadas-de-peru-1.jpg' },
-        { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'peru', img: 'produtos/peru/hamburguer-de-peru.jpg' },
+        { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'peru', img: 'produtos/peru/bife-de-peru-1.jpg' },
         // Coelho
         { slug: 'coelho-pequeno', nome: 'Coelho Pequeno', cat: 'coelho', img: 'produtos/coelho/coelho-pequeno.jpg' },
         // Enchidos
