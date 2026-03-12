@@ -269,9 +269,6 @@
         }
 
         cartEl.classList.remove('cart-empty-state');
-        if (window.innerWidth > 768 && !cartEl.classList.contains('cart-open')) {
-            cartEl.classList.add('cart-open');
-        }
 
         cartCount.textContent = count + (count === 1 ? ' item' : ' itens');
         cartFooter.style.display = 'block';
@@ -284,14 +281,25 @@
             if (!product) continue;
             var emoji = CATEGORY_EMOJI[product.cat] || '';
 
-            var parts = [];
-            if (c.un > 0) parts.push(c.un + ' un');
-            if (c.kg > 0) parts.push(c.kg + ' kg');
-            var qtyLabel = parts.join(' + ');
+            var qtyControls = '';
+            if (c.un > 0) {
+                qtyControls += '<div class="cart-item-edit">' +
+                    '<button class="cart-edit-btn" data-slug="' + slug + '" data-unit="un" data-dir="-1">\u2212</button>' +
+                    '<span class="cart-edit-val">' + c.un + ' un</span>' +
+                    '<button class="cart-edit-btn" data-slug="' + slug + '" data-unit="un" data-dir="1">+</button>' +
+                '</div>';
+            }
+            if (c.kg > 0) {
+                qtyControls += '<div class="cart-item-edit">' +
+                    '<button class="cart-edit-btn" data-slug="' + slug + '" data-unit="kg" data-dir="-1">\u2212</button>' +
+                    '<span class="cart-edit-val">' + c.kg + ' kg</span>' +
+                    '<button class="cart-edit-btn" data-slug="' + slug + '" data-unit="kg" data-dir="1">+</button>' +
+                '</div>';
+            }
 
             html += '<div class="cart-item">' +
                 '<span class="cart-item-name">' + emoji + ' ' + product.nome + '</span>' +
-                '<span class="cart-item-qty">' + qtyLabel + '</span>' +
+                '<div class="cart-item-qty">' + qtyControls + '</div>' +
                 '<button class="cart-item-remove" data-slug="' + slug + '" aria-label="Remover">&times;</button>' +
             '</div>';
         }
@@ -405,11 +413,35 @@
             updateCart(slug, unit, val);
         });
 
-        /* Remove from cart */
+        /* Cart item actions (edit qty + remove) */
         document.getElementById('cart-items').addEventListener('click', function (e) {
-            var btn = e.target.closest('.cart-item-remove');
-            if (!btn) return;
-            var slug = btn.getAttribute('data-slug');
+            /* Edit qty in cart */
+            var editBtn = e.target.closest('.cart-edit-btn');
+            if (editBtn) {
+                var slug = editBtn.getAttribute('data-slug');
+                var unit = editBtn.getAttribute('data-unit');
+                var dir = parseInt(editBtn.getAttribute('data-dir'));
+                var step = unit === 'kg' ? 0.5 : 1;
+                var c = cart[slug];
+                if (!c) return;
+
+                var newVal = Math.max(0, Math.round((c[unit] + dir * step) * 10) / 10);
+                c[unit] = newVal;
+
+                /* Sync grid input */
+                var gridInput = grid.querySelector('.qty-input[data-slug="' + slug + '"][data-unit="' + unit + '"]');
+                if (gridInput) gridInput.value = newVal;
+
+                if (!cartHasItems(slug)) delete cart[slug];
+                renderCart();
+                updateProductHighlights();
+                return;
+            }
+
+            /* Remove from cart */
+            var removeBtn = e.target.closest('.cart-item-remove');
+            if (!removeBtn) return;
+            var slug = removeBtn.getAttribute('data-slug');
             grid.querySelectorAll('.qty-input[data-slug="' + slug + '"]').forEach(function (inp) {
                 inp.value = 0;
             });
