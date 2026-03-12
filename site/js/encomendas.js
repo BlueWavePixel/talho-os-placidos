@@ -103,7 +103,7 @@
         /* Páscoa: calcular e abrir 3 semanas antes até 1 semana depois */
         var easter = getEaster(y);
         var start = new Date(easter);
-        start.setDate(start.getDate() - 21);
+        start.setDate(start.getDate() - 45);
         var end = new Date(easter);
         end.setDate(end.getDate() + 7);
         if (now >= start && now <= end) return true;
