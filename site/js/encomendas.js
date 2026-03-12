@@ -68,16 +68,11 @@
         'hamburguer-de-peru': 'dual',
         /* Cabrito */
         'cabrito-inteiro': 'un',
-        'meia-cabrito': 'un',
-        'perna-de-cabrito': 'dual',
-        'pa-de-cabrito': 'dual',
-        'costoleta-de-cabrito': 'dual',
+        'metades-de-cabrito': 'un',
         /* Borrego */
         'borrego-inteiro': 'un',
-        'meio-borrego': 'un',
-        'perna-de-borrego': 'dual',
-        'pa-de-borrego': 'dual',
-        'costoleta-de-borrego': 'dual',
+        'metades-de-borrego': 'un',
+        'quartos-de-borrego': 'un',
         /* Coelho */
         'coelho-pequeno': 'un',
         /* Enchidos */
@@ -92,6 +87,42 @@
     };
 
     function unitType(slug) { return UNIT_CFG[slug] || 'kg'; }
+
+    /* ---- Categorias sazonais (Páscoa + Natal) ---- */
+    var SEASONAL_CATS = { cabrito: true, borrego: true };
+
+    function isSeasonalActive() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = now.getMonth(); // 0-based
+        var d = now.getDate();
+
+        /* Natal: 1 Dez – 6 Jan */
+        if (m === 11 || (m === 0 && d <= 6)) return true;
+
+        /* Páscoa: calcular e abrir 3 semanas antes até 1 semana depois */
+        var easter = getEaster(y);
+        var start = new Date(easter);
+        start.setDate(start.getDate() - 21);
+        var end = new Date(easter);
+        end.setDate(end.getDate() + 7);
+        if (now >= start && now <= end) return true;
+
+        return false;
+    }
+
+    function getEaster(y) {
+        /* Algoritmo anónimo para calcular Páscoa */
+        var a = y % 19, b = Math.floor(y / 100), c = y % 100;
+        var d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+        var g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+        var i = Math.floor(c / 4), k = c % 4;
+        var l = (32 + 2 * e + 2 * i - h - k) % 7;
+        var m = Math.floor((a + 11 * h + 22 * l) / 451);
+        var month = Math.floor((h + l - 7 * m + 114) / 31) - 1;
+        var day = ((h + l - 7 * m + 114) % 31) + 1;
+        return new Date(y, month, day);
+    }
 
     /* ---- PRODUTOS ---- */
     var PRODUCTS = [
@@ -162,21 +193,14 @@
         { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'aves', subcat: 'peru-preparados', img: PH },
         { slug: 'espetadas-de-peru', nome: 'Espetadas de Perú', cat: 'aves', subcat: 'peru-preparados', img: 'produtos/peru/espetadas-de-peru-1.jpg' },
 
-        /* ══════ CABRITO ══════ */
+        /* ══════ CABRITO (Páscoa / Natal) ══════ */
         { slug: 'cabrito-inteiro', nome: 'Cabrito Inteiro', cat: 'cabrito', img: PH },
-        { slug: 'meia-cabrito', nome: '½ Cabrito', cat: 'cabrito', img: PH },
-        { slug: 'perna-de-cabrito', nome: 'Perna de Cabrito', cat: 'cabrito', img: PH },
-        { slug: 'pa-de-cabrito', nome: 'Pá de Cabrito', cat: 'cabrito', img: PH },
-        { slug: 'costoleta-de-cabrito', nome: 'Costoleta de Cabrito', cat: 'cabrito', img: PH },
-        { slug: 'cabrito-guisar', nome: 'Cabrito p/ Guisar', cat: 'cabrito', img: PH },
+        { slug: 'metades-de-cabrito', nome: 'Metades de Cabrito', cat: 'cabrito', img: PH },
 
-        /* ══════ BORREGO ══════ */
+        /* ══════ BORREGO (Páscoa / Natal) ══════ */
         { slug: 'borrego-inteiro', nome: 'Borrego Inteiro', cat: 'borrego', img: PH },
-        { slug: 'meio-borrego', nome: '½ Borrego', cat: 'borrego', img: PH },
-        { slug: 'perna-de-borrego', nome: 'Perna de Borrego', cat: 'borrego', img: PH },
-        { slug: 'pa-de-borrego', nome: 'Pá de Borrego', cat: 'borrego', img: PH },
-        { slug: 'costoleta-de-borrego', nome: 'Costoleta de Borrego', cat: 'borrego', img: PH },
-        { slug: 'borrego-guisar', nome: 'Borrego p/ Guisar', cat: 'borrego', img: PH },
+        { slug: 'metades-de-borrego', nome: 'Metades de Borrego', cat: 'borrego', img: PH },
+        { slug: 'quartos-de-borrego', nome: 'Quartos de Borrego', cat: 'borrego', img: PH },
 
         /* ══════ COELHO ══════ */
         { slug: 'coelho-pequeno', nome: 'Coelho Pequeno', cat: 'coelho', img: 'produtos/coelho/coelho-pequeno.jpg' },
@@ -212,12 +236,15 @@
     }
 
     /* ---- Render grid ---- */
-    function renderGrid() {
+    function renderGrid(seasonal) {
         var grid = document.getElementById('order-grid');
         var html = '';
         var lastSubcat = '';
 
         PRODUCTS.forEach(function (p) {
+            /* Saltar categorias sazonais fora de época */
+            if (SEASONAL_CATS[p.cat] && !seasonal) return;
+
             if (p.subcat && p.subcat !== lastSubcat) {
                 html += '<div class="order-grid-divider" data-category="' + p.cat + '" data-subcat="' + p.subcat + '">' +
                     '<span>' + (SUBCAT_LABELS[p.subcat] || p.subcat) + '</span>' +
@@ -400,8 +427,21 @@
 
     /* ---- Init ---- */
     document.addEventListener('DOMContentLoaded', function () {
-        renderGrid();
+        var seasonal = isSeasonalActive();
+        renderGrid(seasonal);
         renderCart();
+
+        /* Esconder/mostrar filtros sazonais */
+        document.querySelectorAll('.order-filter').forEach(function (btn) {
+            var f = btn.getAttribute('data-filter');
+            if (SEASONAL_CATS[f]) {
+                if (seasonal) {
+                    btn.classList.add('order-filter-seasonal');
+                } else {
+                    btn.style.display = 'none';
+                }
+            }
+        });
 
         /* Esconder todos os produtos no início */
         document.querySelectorAll('.order-product, .order-grid-divider').forEach(function (el) {
