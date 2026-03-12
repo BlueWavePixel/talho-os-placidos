@@ -427,7 +427,8 @@
 
     /* ---- Init ---- */
     document.addEventListener('DOMContentLoaded', function () {
-        var seasonal = isSeasonalActive();
+        /* ?seasonal=1 na URL força mostrar categorias sazonais (para preview) */
+        var seasonal = isSeasonalActive() || window.location.search.indexOf('seasonal=1') !== -1;
         renderGrid(seasonal);
         renderCart();
 
