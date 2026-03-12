@@ -467,9 +467,50 @@
 }
 
 .cart-type-wrap,
+.cart-payment-wrap,
 .cart-note-wrap,
 .cart-name-wrap {
     margin-bottom: 12px;
+}
+
+.cart-payment-wrap > label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gray-text);
+    margin-bottom: 6px;
+}
+
+.cart-payment-options {
+    display: flex;
+    gap: 10px;
+}
+
+.cart-payment-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--gray-light);
+    border: 2px solid var(--gray);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.cart-payment-option:has(input:checked) {
+    border-color: var(--red);
+    background: #FFF5F5;
+}
+
+.cart-payment-option input[type="radio"] {
+    accent-color: var(--red);
+}
+
+.cart-payment-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--black);
 }
 
 .cart-type-wrap > label {

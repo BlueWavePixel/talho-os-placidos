@@ -18,12 +18,12 @@
     };
 
     var CATEGORY_EMOJI = {
-        novilho: '\uD83E\uDD69',
-        porco: '\uD83E\uDD69',
-        aves: '\uD83D\uDC14',
-        peru: '\uD83E\uDD83',
-        coelho: '\uD83D\uDC07',
-        enchidos: '\uD83C\uDF2D'
+        novilho: String.fromCodePoint(0x1F969),
+        porco: String.fromCodePoint(0x1F969),
+        aves: String.fromCodePoint(0x1F414),
+        peru: String.fromCodePoint(0x1F983),
+        coelho: String.fromCodePoint(0x1F407),
+        enchidos: String.fromCodePoint(0x1F32D)
     };
 
     // Unidade por categoria (kg para carnes, un para enchidos/aves inteiras)
@@ -235,7 +235,17 @@
             msg += '\nObservações: ' + note;
         }
 
-        msg += '\n\nEstou ciente de que os preços podem sofrer alterações devido aos fornecedores.';
+        // Modo de pagamento
+        var paymentEl = document.querySelector('input[name="payment-method"]:checked');
+        var payment = paymentEl ? paymentEl.value : 'dinheiro';
+        var paymentLabel = payment === 'mb' ? 'Multibanco (MB)' : 'Dinheiro';
+        msg += '\n\nPagamento: ' + paymentLabel;
+
+        // Disclaimer só para 48h
+        if (orderType === '48h') {
+            msg += '\n\nEstou ciente de que os preços podem sofrer alterações devido aos fornecedores.';
+        }
+
         msg += '\n\nObrigado!';
         return msg;
     }
