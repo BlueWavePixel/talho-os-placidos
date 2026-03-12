@@ -365,7 +365,13 @@
         renderGrid();
         renderCart();
 
+        /* Esconder todos os produtos no início */
+        document.querySelectorAll('.order-product, .order-grid-divider').forEach(function (el) {
+            el.classList.add('hidden');
+        });
+
         var grid = document.getElementById('order-grid');
+        var hint = document.getElementById('order-grid-hint');
 
         /* Plus / Minus */
         grid.addEventListener('click', function (e) {
@@ -419,6 +425,8 @@
                 document.querySelectorAll('.order-filter').forEach(function (b) { b.classList.remove('active'); });
                 this.classList.add('active');
 
+                if (hint) hint.classList.add('hidden');
+
                 document.querySelectorAll('.order-product, .order-grid-divider').forEach(function (el) {
                     if (filter === 'all' || el.getAttribute('data-category') === filter) {
                         el.classList.remove('hidden');
@@ -432,6 +440,7 @@
         /* Search */
         document.getElementById('order-search').addEventListener('input', function () {
             var q = this.value.toLowerCase().trim();
+            if (q && hint) hint.classList.add('hidden');
             document.querySelectorAll('.order-grid-divider').forEach(function (el) {
                 el.classList.toggle('hidden', !!q);
             });
@@ -441,6 +450,15 @@
             });
             if (q) {
                 document.querySelectorAll('.order-filter').forEach(function (b) { b.classList.remove('active'); });
+            } else {
+                /* Se limpou pesquisa e nenhum filtro ativo, voltar ao estado inicial */
+                var anyActive = document.querySelector('.order-filter.active');
+                if (!anyActive && hint) {
+                    hint.classList.remove('hidden');
+                    document.querySelectorAll('.order-product, .order-grid-divider').forEach(function (el) {
+                        el.classList.add('hidden');
+                    });
+                }
             }
         });
 
