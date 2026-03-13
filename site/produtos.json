@@ -1,0 +1,932 @@
+{
+    "categorias": [
+        {
+            "id": "novilho",
+            "nome": "Novilho",
+            "emoji": "🥩",
+            "ordem": 1,
+            "sazonal": false,
+            "visivel": true,
+            "subcategorias": [
+                {
+                    "id": "novilho-preparados",
+                    "nome": "Preparados",
+                    "ordem": 1
+                }
+            ]
+        },
+        {
+            "id": "porco",
+            "nome": "Porco",
+            "emoji": "🐷",
+            "ordem": 2,
+            "sazonal": false,
+            "visivel": true,
+            "subcategorias": [
+                {
+                    "id": "porco-preparados",
+                    "nome": "Preparados",
+                    "ordem": 1
+                }
+            ]
+        },
+        {
+            "id": "aves",
+            "nome": "Aves",
+            "emoji": "🐔",
+            "ordem": 3,
+            "sazonal": false,
+            "visivel": true,
+            "subcategorias": [
+                {
+                    "id": "frango",
+                    "nome": "Frango",
+                    "ordem": 1
+                },
+                {
+                    "id": "frango-preparados",
+                    "nome": "Preparados Frango",
+                    "ordem": 2
+                },
+                {
+                    "id": "peru",
+                    "nome": "Peru",
+                    "ordem": 3
+                },
+                {
+                    "id": "peru-preparados",
+                    "nome": "Preparados Peru",
+                    "ordem": 4
+                }
+            ]
+        },
+        {
+            "id": "cabrito",
+            "nome": "Cabrito",
+            "emoji": "🐐",
+            "ordem": 4,
+            "sazonal": true,
+            "visivel": false,
+            "subcategorias": []
+        },
+        {
+            "id": "borrego",
+            "nome": "Borrego",
+            "emoji": "🐑",
+            "ordem": 5,
+            "sazonal": true,
+            "visivel": false,
+            "subcategorias": []
+        },
+        {
+            "id": "coelho",
+            "nome": "Coelho",
+            "emoji": "🐰",
+            "ordem": 6,
+            "sazonal": false,
+            "visivel": true,
+            "subcategorias": []
+        },
+        {
+            "id": "enchidos",
+            "nome": "Enchidos",
+            "emoji": "🌭",
+            "ordem": 7,
+            "sazonal": false,
+            "visivel": true,
+            "subcategorias": []
+        }
+    ],
+    "produtos": [
+        {
+            "slug": "bife-de-novilho",
+            "nome": "Bife de Novilho",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/novilho/bife-de-novilho.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 1
+        },
+        {
+            "slug": "carne-de-cozer-novilho",
+            "nome": "Carne de Cozer",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/novilho/carne-de-cozer-novilho.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 2
+        },
+        {
+            "slug": "carne-picada-novilho",
+            "nome": "Carne Picada de Novilho",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 3
+        },
+        {
+            "slug": "costoleta-de-novilho",
+            "nome": "Costoleta de Novilho",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/novilho/costela-de-novilho.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 4
+        },
+        {
+            "slug": "dobrada",
+            "nome": "Dobrada",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 5
+        },
+        {
+            "slug": "entremeada-de-novilho",
+            "nome": "Entremeada de Novilho",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/novilho/entremeada-de-novilho.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 6
+        },
+        {
+            "slug": "escalopes-de-novilho",
+            "nome": "Escalopes de Novilho",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 7
+        },
+        {
+            "slug": "ganco-de-novilho",
+            "nome": "Ganço de Novilho",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/novilho/ganco-de-novilho.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 8
+        },
+        {
+            "slug": "guisar-de-novilho",
+            "nome": "Guisar de Novilho",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/novilho/guisar-de-novilho.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 9
+        },
+        {
+            "slug": "lombo-de-novilho",
+            "nome": "Lombo de Novilho",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 10
+        },
+        {
+            "slug": "mao-de-vaca",
+            "nome": "Mão de Vaca",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 11
+        },
+        {
+            "slug": "picanha",
+            "nome": "Picanha",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/novilho/picanha.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 12
+        },
+        {
+            "slug": "rabo-de-boi",
+            "nome": "Rabo de Boi",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 13
+        },
+        {
+            "slug": "strogonoff-de-novilho",
+            "nome": "Strogonoff de Novilho",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 14
+        },
+        {
+            "slug": "vazia-de-novilho",
+            "nome": "Vazia de Novilho",
+            "cat": "novilho",
+            "subcat": null,
+            "img": "produtos/novilho/vazia-de-novilho.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 15
+        },
+        {
+            "slug": "hamburguer-de-novilho",
+            "nome": "Hambúrguer de Novilho",
+            "cat": "novilho",
+            "subcat": "novilho-preparados",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 16
+        },
+        {
+            "slug": "popietes-de-novilho",
+            "nome": "Popietes de Novilho",
+            "cat": "novilho",
+            "subcat": "novilho-preparados",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 17
+        },
+        {
+            "slug": "bife-de-porco",
+            "nome": "Bife de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/bife-de-porco.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 1
+        },
+        {
+            "slug": "bochechas-de-porco",
+            "nome": "Bochechas de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 2
+        },
+        {
+            "slug": "cabeca-de-porco",
+            "nome": "Cabeça de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 3
+        },
+        {
+            "slug": "carne-picada-porco",
+            "nome": "Carne Picada de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 4
+        },
+        {
+            "slug": "chispe-da-mao",
+            "nome": "Chispe da Mão",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/chispe-da-mao.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 5
+        },
+        {
+            "slug": "costoleta-do-fundo",
+            "nome": "Costoleta do Fundo",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/costela-do-fundo-porco.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 6
+        },
+        {
+            "slug": "costoleta-do-lombo",
+            "nome": "Costoleta do Lombo",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 7
+        },
+        {
+            "slug": "costoleta-do-pe",
+            "nome": "Costoleta do Pé",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/costela-do-pe-porco.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 8
+        },
+        {
+            "slug": "entrecosto-de-porco",
+            "nome": "Entrecosto de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/entrecosto-de-porco.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 9
+        },
+        {
+            "slug": "entrecosto-a-italiana",
+            "nome": "Entrecosto à Italiana",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 10
+        },
+        {
+            "slug": "entremeada-de-porco",
+            "nome": "Entremeada de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/entremeada-de-porco.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 11
+        },
+        {
+            "slug": "figado-de-porco",
+            "nome": "Fígado de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 12
+        },
+        {
+            "slug": "guisar-de-porco",
+            "nome": "Guisar de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/guisar-de-porco.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 13
+        },
+        {
+            "slug": "lombinho-de-porco",
+            "nome": "Lombinho de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/lombinho-de-porco.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 14
+        },
+        {
+            "slug": "lombo-de-porco",
+            "nome": "Lombo de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/lombo-de-porco.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 15
+        },
+        {
+            "slug": "orelha-de-porco",
+            "nome": "Orelha de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 16
+        },
+        {
+            "slug": "perna-de-porco-estufar",
+            "nome": "Perna Estufar",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/perna-de-porco-estufar.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 17
+        },
+        {
+            "slug": "pa-de-porco-com-osso",
+            "nome": "Pá c/ Osso",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/pa-de-porco-com-osso.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 18
+        },
+        {
+            "slug": "queixadas-de-porco",
+            "nome": "Queixadas de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 19
+        },
+        {
+            "slug": "rabo-de-porco",
+            "nome": "Rabo de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 20
+        },
+        {
+            "slug": "salsicha-fresca",
+            "nome": "Salsicha Fresca",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/porco/salsicha-fresca.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 21
+        },
+        {
+            "slug": "strogonoff-de-porco",
+            "nome": "Strogonoff de Porco",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 22
+        },
+        {
+            "slug": "tiras-de-entrecosto",
+            "nome": "Tiras de Entrecosto",
+            "cat": "porco",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 23
+        },
+        {
+            "slug": "almondegas",
+            "nome": "Almôndegas",
+            "cat": "porco",
+            "subcat": "porco-preparados",
+            "img": "produtos/porco/almondegas.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 24
+        },
+        {
+            "slug": "espetadas-de-porco-com-bacon",
+            "nome": "Espetadas c/ Bacon",
+            "cat": "porco",
+            "subcat": "porco-preparados",
+            "img": "produtos/porco/espetadas-de-porco-com-bacon.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 25
+        },
+        {
+            "slug": "hamburguer-de-porco",
+            "nome": "Hambúrguer de Porco",
+            "cat": "porco",
+            "subcat": "porco-preparados",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 26
+        },
+        {
+            "slug": "hamburguer-misto",
+            "nome": "Hambúrguer Misto",
+            "cat": "porco",
+            "subcat": "porco-preparados",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 27
+        },
+        {
+            "slug": "lombo-recheado",
+            "nome": "Lombo Recheado c/ Farinheira/Chouriço/Queijo e Bacon",
+            "cat": "porco",
+            "subcat": "porco-preparados",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 28
+        },
+        {
+            "slug": "popietes-de-porco",
+            "nome": "Popietes de Porco",
+            "cat": "porco",
+            "subcat": "porco-preparados",
+            "img": "produtos/porco/popietes.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 29
+        },
+        {
+            "slug": "salame-de-carne-com-queijo-e-bacon",
+            "nome": "Salame c/ Queijo e Bacon",
+            "cat": "porco",
+            "subcat": "porco-preparados",
+            "img": "produtos/porco/salame-de-carne-com-queijo-e-bacon.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 30
+        },
+        {
+            "slug": "carne-picada-frango",
+            "nome": "Carne Picada de Frango",
+            "cat": "aves",
+            "subcat": "frango",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 1
+        },
+        {
+            "slug": "frango",
+            "nome": "Frango",
+            "cat": "aves",
+            "subcat": "frango",
+            "img": "produtos/aves/frango.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 2
+        },
+        {
+            "slug": "frango-do-campo",
+            "nome": "Frango do Campo",
+            "cat": "aves",
+            "subcat": "frango",
+            "img": "produtos/aves/frango-do-campo.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 3
+        },
+        {
+            "slug": "galinha-grande",
+            "nome": "Galinha Grande",
+            "cat": "aves",
+            "subcat": "frango",
+            "img": "produtos/aves/galinha-grande.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 4
+        },
+        {
+            "slug": "miudos-de-frango",
+            "nome": "Miúdos de Frango",
+            "cat": "aves",
+            "subcat": "frango",
+            "img": "produtos/aves/miudos-de-frango.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 5
+        },
+        {
+            "slug": "peito-de-frango",
+            "nome": "Peito de Frango",
+            "cat": "aves",
+            "subcat": "frango",
+            "img": "produtos/aves/peito-de-frango.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 6
+        },
+        {
+            "slug": "pernas-de-frango",
+            "nome": "Pernas de Frango",
+            "cat": "aves",
+            "subcat": "frango",
+            "img": "produtos/aves/pernas-de-frango.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 7
+        },
+        {
+            "slug": "strogonoff-de-frango",
+            "nome": "Strogonoff de Frango",
+            "cat": "aves",
+            "subcat": "frango",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 8
+        },
+        {
+            "slug": "folhados-de-frango",
+            "nome": "Folhados de Frango",
+            "cat": "aves",
+            "subcat": "frango-preparados",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 9
+        },
+        {
+            "slug": "hamburguer-de-frango",
+            "nome": "Hambúrguer de Frango",
+            "cat": "aves",
+            "subcat": "frango-preparados",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 10
+        },
+        {
+            "slug": "panados-de-frango",
+            "nome": "Panados de Frango",
+            "cat": "aves",
+            "subcat": "frango-preparados",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 11
+        },
+        {
+            "slug": "pernas-de-frango-recheadas-com-farinheira",
+            "nome": "Pernas Recheadas c/ Farinheira",
+            "cat": "aves",
+            "subcat": "frango-preparados",
+            "img": "produtos/aves/pernas-de-frango-recheadas-com-farinheira.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 12
+        },
+        {
+            "slug": "popietes-de-frango",
+            "nome": "Popietes de Frango",
+            "cat": "aves",
+            "subcat": "frango-preparados",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 13
+        },
+        {
+            "slug": "asas-de-peru",
+            "nome": "Asas de Perú",
+            "cat": "aves",
+            "subcat": "peru",
+            "img": "produtos/peru/asas-de-peru.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 14
+        },
+        {
+            "slug": "bife-de-peru",
+            "nome": "Bife de Perú",
+            "cat": "aves",
+            "subcat": "peru",
+            "img": "produtos/peru/bife-de-peru-1.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 15
+        },
+        {
+            "slug": "carne-picada-peru",
+            "nome": "Carne Picada de Peru",
+            "cat": "aves",
+            "subcat": "peru",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 16
+        },
+        {
+            "slug": "perna-de-peru",
+            "nome": "Perna de Perú",
+            "cat": "aves",
+            "subcat": "peru",
+            "img": "produtos/peru/perna-de-peru.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 17
+        },
+        {
+            "slug": "strogonoff-de-peru",
+            "nome": "Strogonoff de Peru",
+            "cat": "aves",
+            "subcat": "peru",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 18
+        },
+        {
+            "slug": "espetadas-de-peru",
+            "nome": "Espetadas de Perú",
+            "cat": "aves",
+            "subcat": "peru-preparados",
+            "img": "produtos/peru/espetadas-de-peru-1.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 19
+        },
+        {
+            "slug": "hamburguer-de-peru",
+            "nome": "Hambúrguer de Peru",
+            "cat": "aves",
+            "subcat": "peru-preparados",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 20
+        },
+        {
+            "slug": "popietes-de-peru",
+            "nome": "Popietes de Peru",
+            "cat": "aves",
+            "subcat": "peru-preparados",
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 21
+        },
+        {
+            "slug": "cabrito-inteiro",
+            "nome": "Cabrito Inteiro",
+            "cat": "cabrito",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 1
+        },
+        {
+            "slug": "metades-de-cabrito",
+            "nome": "Metades de Cabrito",
+            "cat": "cabrito",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 2
+        },
+        {
+            "slug": "borrego-inteiro",
+            "nome": "Borrego Inteiro",
+            "cat": "borrego",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 1
+        },
+        {
+            "slug": "metades-de-borrego",
+            "nome": "Metades de Borrego",
+            "cat": "borrego",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 2
+        },
+        {
+            "slug": "quartos-de-borrego",
+            "nome": "Quartos de Borrego",
+            "cat": "borrego",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 3
+        },
+        {
+            "slug": "coelho-pequeno",
+            "nome": "Coelho Pequeno",
+            "cat": "coelho",
+            "subcat": null,
+            "img": "produtos/coelho/coelho-pequeno.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 1
+        },
+        {
+            "slug": "alheira-de-mirandela",
+            "nome": "Alheira de Mirandela",
+            "cat": "enchidos",
+            "subcat": null,
+            "img": "produtos/enchidos/alheira-de-mirandela.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 1
+        },
+        {
+            "slug": "bacon",
+            "nome": "Bacon",
+            "cat": "enchidos",
+            "subcat": null,
+            "img": "produtos/enchidos/bacon.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 2
+        },
+        {
+            "slug": "chourico-alentejano",
+            "nome": "Chouriço Alentejano",
+            "cat": "enchidos",
+            "subcat": null,
+            "img": "produtos/enchidos/chourico-alentejano.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 3
+        },
+        {
+            "slug": "chourico-alentejano-especial",
+            "nome": "Chouriço Alentejano Especial",
+            "cat": "enchidos",
+            "subcat": null,
+            "img": "produtos/enchidos/chourico-alentejano-especial.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 4
+        },
+        {
+            "slug": "chourico-corrente",
+            "nome": "Chouriço Corrente",
+            "cat": "enchidos",
+            "subcat": null,
+            "img": "produtos/enchidos/chourico-corrente.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 5
+        },
+        {
+            "slug": "chourico-de-sangue",
+            "nome": "Chouriço de Sangue",
+            "cat": "enchidos",
+            "subcat": null,
+            "img": "produtos/placeholder.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 6
+        },
+        {
+            "slug": "farinheira",
+            "nome": "Farinheira",
+            "cat": "enchidos",
+            "subcat": null,
+            "img": "produtos/enchidos/farinheira.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 7
+        },
+        {
+            "slug": "morcela-alentejana",
+            "nome": "Morcela Alentejana",
+            "cat": "enchidos",
+            "subcat": null,
+            "img": "produtos/enchidos/morcela-alentejana.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 8
+        },
+        {
+            "slug": "morcela-de-assar",
+            "nome": "Morcela de Assar",
+            "cat": "enchidos",
+            "subcat": null,
+            "img": "produtos/enchidos/morcela-de-assar.jpg",
+            "preco_kg": 0.0,
+            "ativo": true,
+            "ordem": 9
+        }
+    ]
+}
