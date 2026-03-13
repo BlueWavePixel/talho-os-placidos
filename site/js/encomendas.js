@@ -332,7 +332,6 @@
             }
 
             var priceData = PRICES[p.slug] || {};
-            var ut = unitType(p.slug);
             var priceHtml = '';
 
             if (ut === 'dual') {

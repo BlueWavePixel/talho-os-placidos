@@ -4,13 +4,14 @@
  * Endpoints: login, logout, precos (read), guardar (write)
  */
 
+ini_set('session.gc_maxlifetime', 7200);
 session_set_cookie_params([
     'lifetime' => 7200, // 2 hours
     'httponly'  => true,
     'samesite'  => 'Strict',
+    'secure'   => isset($_SERVER['HTTPS']),
 ]);
 session_start();
-ini_set('session.gc_maxlifetime', 7200);
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -150,7 +151,7 @@ switch ($action) {
             copy(CATALOGO_FILE, BACKUP_FILE);
         }
 
-        $ok = file_put_contents(CATALOGO_FILE, json_encode($clean, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        $ok = file_put_contents(CATALOGO_FILE, json_encode($clean, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
         if ($ok === false) json_response(['error' => 'Erro ao guardar ficheiro'], 500);
 
         json_response(['ok' => true, 'count' => count($clean)]);
