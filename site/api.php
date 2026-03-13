@@ -4,6 +4,8 @@
  * Endpoints: login, logout, precos (read), guardar (write)
  */
 
+ini_set('serialize_precision', 14);
+ini_set('precision', 14);
 ini_set('session.gc_maxlifetime', 7200);
 session_set_cookie_params([
     'lifetime' => 7200, // 2 hours
