@@ -16,7 +16,7 @@ session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 /* ---- Config ---- */
-define('ADMIN_USER', 'oplacido');
+define('ADMIN_USER', 'vitorplacido');
 define('ADMIN_HASH', '$2y$12$oGtNcLmi3E8A1Q91jzfOZeDpTNhdvCoinLviigHHgDnTu.Xa95Nhm');
 define('CATALOGO_FILE', __DIR__ . '/catalogo.json');
 define('BACKUP_FILE',   __DIR__ . '/catalogo.backup.json');
