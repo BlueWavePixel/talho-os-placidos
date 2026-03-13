@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Administração — Os Plácidos</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/png" href="assets/images/logo-black.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========================================
+           ADMIN — OS PLÁCIDOS
+           ======================================== */
+
+        /* ---------- RESET & BASE ---------- */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #1A1A1A;
+            --red: #CC0000;
+            --red-dark: #A30000;
+            --white: #FFFFFF;
+            --gray-light: #F5F3F0;
+            --gray: #E8E4E0;
+            --gray-text: #666666;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.15);
+            --radius: 8px;
+            --transition: 0.3s ease;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--gray-light);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+
+        /* ========================================
+           LOGIN VIEW
+           ======================================== */
+        #login-view {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--black);
+            padding: 24px;
+        }
+
+        #login-view.hidden { display: none; }
+
+        .login-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .login-logo-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .login-logo-wrap img {
+            height: 50px;
+            width: auto;
+        }
+
+        .login-logo-wrap h1 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--black);
+            line-height: 1.3;
+            text-align: left;
+        }
+
+        .login-divider {
+            width: 40px;
+            height: 3px;
+            background: var(--red);
+            margin: 0 auto 28px;
+            border-radius: 2px;
+        }
+
+        .login-form label {
+            display: block;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .login-form input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            border: 2px solid var(--gray);
+            border-radius: var(--radius);
+            outline: none;
+            transition: border-color var(--transition);
+            margin-bottom: 16px;
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .login-form input[type="password"]:focus {
+            border-color: var(--black);
+        }
+
+        .login-form input[type="password"].input-error {
+            border-color: var(--red);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: var(--black);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background var(--transition), transform var(--transition);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-login:hover {
+            background: #333;
+            transform: translateY(-1px);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-error {
+            background: #FFF0F0;
+            border: 1px solid #FFCCCC;
+            color: var(--red);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .login-error.visible { display: block; }
+
+        /* ========================================
+           ADMIN VIEW
+           ======================================== */
+        #admin-view {
+            display: none;
+            padding-bottom: 100px; /* space for fixed bottom bar */
+        }
+
+        #admin-view.visible { display: block; }
+
+        /* --- Admin Header --- */
+        .admin-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--black);
+            padding: 0 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+        }
+
+        .admin-header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .admin-header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .admin-header-logo {
+            height: 38px;
+            width: auto;
+        }
+
+        .admin-header h2 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .btn-logout {
+            padding: 8px 18px;
+            background: transparent;
+            color: rgba(255,255,255,0.7);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-logout:hover {
+            color: var(--white);
+            border-color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* --- Products List --- */
+        .admin-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 28px 20px 0;
+        }
+
+        .admin-loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-text);
+            font-size: 1rem;
+        }
+
+        .admin-loading.hidden { display: none; }
+
+        .products-list { display: none; }
+        .products-list.visible { display: block; }
+
+        /* Category group */
+        .cat-group {
+            margin-bottom: 8px;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .cat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: var(--black);
+            cursor: pointer;
+            user-select: none;
+            transition: background var(--transition);
+        }
+
+        .cat-header:hover {
+            background: #2a2a2a;
+        }
+
+        .cat-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--white);
+            flex: 1;
+        }
+
+        .cat-toggle-icon {
+            width: 20px;
+            height: 20px;
+            color: rgba(255,255,255,0.5);
+            transition: transform var(--transition);
+            flex-shrink: 0;
+        }
+
+        .cat-group.collapsed .cat-toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .cat-body {
+            transition: none;
+        }
+
+        .cat-group.collapsed .cat-body {
+            display: none;
+        }
+
+        /* Subcategory header */
+        .subcat-header {
+            padding: 10px 20px 6px;
+            background: var(--gray-light);
+            border-top: 1px solid var(--gray);
+        }
+
+        .subcat-header:first-child {
+            border-top: none;
+        }
+
+        .subcat-header h4 {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--red);
+        }
+
+        /* Product row */
+        .product-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 20px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .product-row:first-child {
+            border-top: none;
+        }
+
+        .product-row-name {
+            flex: 1;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--black);
+            min-width: 0;
+        }
+
+        .product-row-inputs {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .price-input-wrap {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--gray);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: border-color var(--transition);
+            background: var(--white);
+        }
+
+        .price-input-wrap:focus-within {
+            border-color: var(--black);
+        }
+
+        .price-input-wrap input[type="number"] {
+            width: 90px;
+            padding: 10px 8px 10px 12px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            border: none;
+            outline: none;
+            color: var(--black);
+            background: transparent;
+            -moz-appearance: textfield;
+        }
+
+        .price-input-wrap input[type="number"]::-webkit-outer-spin-button,
+        .price-input-wrap input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+        }
+
+        .price-suffix {
+            padding: 10px 10px 10px 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gray-text);
+            white-space: nowrap;
+            background: transparent;
+        }
+
+        /* ========================================
+           FIXED BOTTOM BAR
+           ======================================== */
+        .admin-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 200;
+            background: var(--white);
+            border-top: 1px solid var(--gray);
+            padding: 12px 20px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .admin-bottom-bar.visible { display: block; }
+
+        .admin-bottom-bar-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .btn-save {
+            width: 100%;
+            padding: 16px;
+            background: var(--red);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background var(--transition), transform var(--transition);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-save:hover {
+            background: var(--red-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-save:active { transform: translateY(0); }
+
+        .btn-save:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ========================================
+           TOAST NOTIFICATIONS
+           ======================================== */
+        .toast-container {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .toast {
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast-success { background: #1a7a3c; }
+        .toast-error { background: var(--red); }
+
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 600px) {
+            .login-card {
+                padding: 36px 24px;
+            }
+
+            .login-logo-wrap {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .login-logo-wrap h1 {
+                text-align: center;
+            }
+
+            .admin-header h2 {
+                font-size: 1rem;
+            }
+
+            .admin-header-logo {
+                height: 32px;
+            }
+
+            .product-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                padding: 14px 16px;
+            }
+
+            .product-row-name {
+                font-size: 0.9rem;
+            }
+
+            .product-row-inputs {
+                width: 100%;
+                gap: 6px;
+            }
+
+            .price-input-wrap {
+                flex: 1;
+            }
+
+            .price-input-wrap input[type="number"] {
+                width: 100%;
+            }
+
+            .cat-header {
+                padding: 14px 16px;
+            }
+
+            .cat-header h3 {
+                font-size: 1rem;
+            }
+
+            .admin-content {
+                padding: 20px 12px 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .admin-header h2 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         LOGIN VIEW
+         ========================================== -->
+    <div id="login-view">
+        <div class="login-card">
+            <div class="login-logo-wrap">
+                <img src="assets/images/logo-black.png" alt="Os Plácidos">
+                <h1>Painel de<br>Administração</h1>
+            </div>
+            <div class="login-divider"></div>
+
+            <form class="login-form" id="login-form" novalidate>
+                <div class="login-error" id="login-error" role="alert"></div>
+                <label for="password-input">Password</label>
+                <input
+                    type="password"
+                    id="password-input"
+                    name="password"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                    required
+                >
+                <button type="submit" class="btn-login" id="btn-login">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ADMIN VIEW
+         ========================================== -->
+    <div id="admin-view">
+
+        <header class="admin-header">
+            <div class="admin-header-inner">
+                <div class="admin-header-left">
+                    <img src="assets/images/logo-white.png" alt="Os Plácidos" class="admin-header-logo">
+                    <h2>Gestão de Preços</h2>
+                </div>
+                <button class="btn-logout" id="btn-logout">Sair</button>
+            </div>
+        </header>
+
+        <main class="admin-content">
+            <div class="admin-loading" id="admin-loading">A carregar produtos...</div>
+            <div class="products-list" id="products-list">
+                <!-- Filled by JS -->
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Fixed bottom save bar -->
+    <div class="admin-bottom-bar" id="admin-bottom-bar">
+        <div class="admin-bottom-bar-inner">
+            <button class="btn-save" id="btn-save">Guardar Preços</button>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+    /* =====================================================
+       ADMIN JS — Os Plácidos
+       ===================================================== */
+
+    /* SYNC: This product list is duplicated in admin.html and encomendas.js — update both when changing products */
+    var UNIT_CFG = {
+        'bife-de-novilho': 'dual', 'costoleta-de-novilho': 'dual', 'rabo-de-boi': 'dual',
+        'mao-de-vaca': 'dual', 'hamburguer-de-novilho': 'dual', 'popietes-de-novilho': 'un',
+        'entremeada-de-novilho': 'dual', 'lombinho-de-porco': 'dual',
+        'panados-de-frango': 'un', 'folhados-de-frango': 'un', 'lombo-recheado': 'un',
+        'lombo-de-novilho': 'kg', 'escalopes-de-novilho': 'kg',
+        'strogonoff-de-novilho': 'kg', 'strogonoff-de-frango': 'kg',
+        'strogonoff-de-porco': 'kg', 'strogonoff-de-peru': 'kg',
+        'tiras-de-entrecosto': 'dual', 'entrecosto-a-italiana': 'kg', 'costoleta-do-lombo': 'dual',
+        'bife-de-porco': 'dual', 'costoleta-do-pe': 'dual', 'costoleta-do-fundo': 'dual',
+        'chispe-da-mao': 'dual', 'salsicha-fresca': 'dual', 'orelha-de-porco': 'dual',
+        'bochechas-de-porco': 'dual', 'queixadas-de-porco': 'dual', 'rabo-de-porco': 'dual',
+        'figado-de-porco': 'dual', 'popietes-de-porco': 'un', 'hamburguer-de-porco': 'dual',
+        'hamburguer-misto': 'dual', 'espetadas-de-porco-com-bacon': 'dual',
+        'almondegas': 'dual', 'salame-de-carne-com-queijo-e-bacon': 'un',
+        'frango-do-campo': 'un', 'frango': 'un', 'galinha-grande': 'un',
+        'peito-de-frango': 'dual', 'pernas-de-frango': 'dual',
+        'pernas-de-frango-recheadas-com-farinheira': 'un',
+        'popietes-de-frango': 'un', 'hamburguer-de-frango': 'dual',
+        'perna-de-peru': 'un', 'bife-de-peru': 'dual', 'popietes-de-peru': 'un',
+        'espetadas-de-peru': 'dual', 'hamburguer-de-peru': 'dual',
+        'cabrito-inteiro': 'un', 'metades-de-cabrito': 'un',
+        'borrego-inteiro': 'un', 'metades-de-borrego': 'un', 'quartos-de-borrego': 'un',
+        'coelho-pequeno': 'un',
+        'farinheira': 'un', 'morcela-alentejana': 'un', 'chourico-alentejano': 'un',
+        'morcela-de-assar': 'un', 'chourico-alentejano-especial': 'un',
+        'chourico-corrente': 'un', 'alheira-de-mirandela': 'un',
+        'chourico-de-sangue': 'dual'
+    };
+
+    function unitType(slug) { return UNIT_CFG[slug] || 'kg'; }
+
+    var PRODUCTS = [
+        /* Novilho */
+        { slug: 'bife-de-novilho', nome: 'Bife de Novilho', cat: 'novilho' },
+        { slug: 'vazia-de-novilho', nome: 'Vazia de Novilho', cat: 'novilho' },
+        { slug: 'picanha', nome: 'Picanha', cat: 'novilho' },
+        { slug: 'costoleta-de-novilho', nome: 'Costoleta de Novilho', cat: 'novilho' },
+        { slug: 'entremeada-de-novilho', nome: 'Entremeada de Novilho', cat: 'novilho' },
+        { slug: 'guisar-de-novilho', nome: 'Guisar de Novilho', cat: 'novilho' },
+        { slug: 'carne-de-cozer-novilho', nome: 'Carne de Cozer', cat: 'novilho' },
+        { slug: 'ganco-de-novilho', nome: 'Ganço de Novilho', cat: 'novilho' },
+        { slug: 'rabo-de-boi', nome: 'Rabo de Boi', cat: 'novilho' },
+        { slug: 'mao-de-vaca', nome: 'Mão de Vaca', cat: 'novilho' },
+        { slug: 'dobrada', nome: 'Dobrada', cat: 'novilho' },
+        { slug: 'carne-picada-novilho', nome: 'Carne Picada de Novilho', cat: 'novilho' },
+        { slug: 'hamburguer-de-novilho', nome: 'Hambúrguer de Novilho', cat: 'novilho', subcat: 'novilho-preparados' },
+        { slug: 'popietes-de-novilho', nome: 'Popietes de Novilho', cat: 'novilho', subcat: 'novilho-preparados' },
+        { slug: 'lombo-de-novilho', nome: 'Lombo de Novilho', cat: 'novilho' },
+        { slug: 'escalopes-de-novilho', nome: 'Escalopes de Novilho', cat: 'novilho' },
+        { slug: 'strogonoff-de-novilho', nome: 'Strogonoff de Novilho', cat: 'novilho' },
+        /* Porco */
+        { slug: 'bife-de-porco', nome: 'Bife de Porco', cat: 'porco' },
+        { slug: 'lombo-de-porco', nome: 'Lombo de Porco', cat: 'porco' },
+        { slug: 'lombinho-de-porco', nome: 'Lombinho de Porco', cat: 'porco' },
+        { slug: 'entremeada-de-porco', nome: 'Entremeada de Porco', cat: 'porco' },
+        { slug: 'entrecosto-de-porco', nome: 'Entrecosto de Porco', cat: 'porco' },
+        { slug: 'tiras-de-entrecosto', nome: 'Tiras de Entrecosto', cat: 'porco' },
+        { slug: 'entrecosto-a-italiana', nome: 'Entrecosto à Italiana', cat: 'porco' },
+        { slug: 'costoleta-do-lombo', nome: 'Costoleta do Lombo', cat: 'porco' },
+        { slug: 'costoleta-do-pe', nome: 'Costoleta do Pé', cat: 'porco' },
+        { slug: 'costoleta-do-fundo', nome: 'Costoleta do Fundo', cat: 'porco' },
+        { slug: 'pa-de-porco-com-osso', nome: 'Pá c/ Osso', cat: 'porco' },
+        { slug: 'perna-de-porco-estufar', nome: 'Perna Estufar', cat: 'porco' },
+        { slug: 'chispe-da-mao', nome: 'Chispe da Mão', cat: 'porco' },
+        { slug: 'guisar-de-porco', nome: 'Guisar de Porco', cat: 'porco' },
+        { slug: 'salsicha-fresca', nome: 'Salsicha Fresca', cat: 'porco' },
+        { slug: 'carne-picada-porco', nome: 'Carne Picada de Porco', cat: 'porco' },
+        { slug: 'orelha-de-porco', nome: 'Orelha de Porco', cat: 'porco' },
+        { slug: 'bochechas-de-porco', nome: 'Bochechas de Porco', cat: 'porco' },
+        { slug: 'queixadas-de-porco', nome: 'Queixadas de Porco', cat: 'porco' },
+        { slug: 'rabo-de-porco', nome: 'Rabo de Porco', cat: 'porco' },
+        { slug: 'figado-de-porco', nome: 'Fígado de Porco', cat: 'porco' },
+        { slug: 'cabeca-de-porco', nome: 'Cabeça de Porco', cat: 'porco' },
+        { slug: 'popietes-de-porco', nome: 'Popietes de Porco', cat: 'porco', subcat: 'porco-preparados' },
+        { slug: 'hamburguer-de-porco', nome: 'Hambúrguer de Porco', cat: 'porco', subcat: 'porco-preparados' },
+        { slug: 'hamburguer-misto', nome: 'Hambúrguer Misto', cat: 'porco', subcat: 'porco-preparados' },
+        { slug: 'espetadas-de-porco-com-bacon', nome: 'Espetadas c/ Bacon', cat: 'porco', subcat: 'porco-preparados' },
+        { slug: 'almondegas', nome: 'Almôndegas', cat: 'porco', subcat: 'porco-preparados' },
+        { slug: 'salame-de-carne-com-queijo-e-bacon', nome: 'Salame c/ Queijo e Bacon', cat: 'porco', subcat: 'porco-preparados' },
+        { slug: 'lombo-recheado', nome: 'Lombo Recheado c/ Farinheira/Chouriço/Queijo e Bacon', cat: 'porco', subcat: 'porco-preparados' },
+        { slug: 'strogonoff-de-porco', nome: 'Strogonoff de Porco', cat: 'porco' },
+        /* Aves — Frango */
+        { slug: 'frango-do-campo', nome: 'Frango do Campo', cat: 'aves', subcat: 'frango' },
+        { slug: 'frango', nome: 'Frango', cat: 'aves', subcat: 'frango' },
+        { slug: 'galinha-grande', nome: 'Galinha Grande', cat: 'aves', subcat: 'frango' },
+        { slug: 'peito-de-frango', nome: 'Peito de Frango', cat: 'aves', subcat: 'frango' },
+        { slug: 'pernas-de-frango', nome: 'Pernas de Frango', cat: 'aves', subcat: 'frango' },
+        { slug: 'miudos-de-frango', nome: 'Miúdos de Frango', cat: 'aves', subcat: 'frango' },
+        { slug: 'carne-picada-frango', nome: 'Carne Picada de Frango', cat: 'aves', subcat: 'frango' },
+        { slug: 'popietes-de-frango', nome: 'Popietes de Frango', cat: 'aves', subcat: 'frango-preparados' },
+        { slug: 'hamburguer-de-frango', nome: 'Hambúrguer de Frango', cat: 'aves', subcat: 'frango-preparados' },
+        { slug: 'pernas-de-frango-recheadas-com-farinheira', nome: 'Pernas Recheadas c/ Farinheira', cat: 'aves', subcat: 'frango-preparados' },
+        { slug: 'panados-de-frango', nome: 'Panados de Frango', cat: 'aves', subcat: 'frango-preparados' },
+        { slug: 'folhados-de-frango', nome: 'Folhados de Frango', cat: 'aves', subcat: 'frango-preparados' },
+        { slug: 'strogonoff-de-frango', nome: 'Strogonoff de Frango', cat: 'aves', subcat: 'frango' },
+        /* Aves — Peru */
+        { slug: 'perna-de-peru', nome: 'Perna de Perú', cat: 'aves', subcat: 'peru' },
+        { slug: 'asas-de-peru', nome: 'Asas de Perú', cat: 'aves', subcat: 'peru' },
+        { slug: 'bife-de-peru', nome: 'Bife de Perú', cat: 'aves', subcat: 'peru' },
+        { slug: 'carne-picada-peru', nome: 'Carne Picada de Peru', cat: 'aves', subcat: 'peru' },
+        { slug: 'popietes-de-peru', nome: 'Popietes de Peru', cat: 'aves', subcat: 'peru-preparados' },
+        { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'aves', subcat: 'peru-preparados' },
+        { slug: 'espetadas-de-peru', nome: 'Espetadas de Perú', cat: 'aves', subcat: 'peru-preparados' },
+        { slug: 'strogonoff-de-peru', nome: 'Strogonoff de Peru', cat: 'aves', subcat: 'peru' },
+        /* Cabrito */
+        { slug: 'cabrito-inteiro', nome: 'Cabrito Inteiro', cat: 'cabrito' },
+        { slug: 'metades-de-cabrito', nome: 'Metades de Cabrito', cat: 'cabrito' },
+        /* Borrego */
+        { slug: 'borrego-inteiro', nome: 'Borrego Inteiro', cat: 'borrego' },
+        { slug: 'metades-de-borrego', nome: 'Metades de Borrego', cat: 'borrego' },
+        { slug: 'quartos-de-borrego', nome: 'Quartos de Borrego', cat: 'borrego' },
+        /* Coelho */
+        { slug: 'coelho-pequeno', nome: 'Coelho Pequeno', cat: 'coelho' },
+        /* Enchidos */
+        { slug: 'chourico-alentejano', nome: 'Chouriço Alentejano', cat: 'enchidos' },
+        { slug: 'chourico-alentejano-especial', nome: 'Chouriço Alentejano Especial', cat: 'enchidos' },
+        { slug: 'chourico-corrente', nome: 'Chouriço Corrente', cat: 'enchidos' },
+        { slug: 'farinheira', nome: 'Farinheira', cat: 'enchidos' },
+        { slug: 'morcela-alentejana', nome: 'Morcela Alentejana', cat: 'enchidos' },
+        { slug: 'morcela-de-assar', nome: 'Morcela de Assar', cat: 'enchidos' },
+        { slug: 'alheira-de-mirandela', nome: 'Alheira de Mirandela', cat: 'enchidos' },
+        { slug: 'bacon', nome: 'Bacon', cat: 'enchidos' },
+        { slug: 'chourico-de-sangue', nome: 'Chouriço de Sangue', cat: 'enchidos' }
+    ];
+
+    var CAT_LABELS = {
+        novilho: 'Novilho', porco: 'Porco', aves: 'Aves',
+        cabrito: 'Cabrito', borrego: 'Borrego', coelho: 'Coelho', enchidos: 'Enchidos'
+    };
+
+    var SUBCAT_LABELS = {
+        'frango': 'Frango', 'frango-preparados': 'Frango — Preparados',
+        'peru': 'Peru', 'peru-preparados': 'Peru — Preparados',
+        'novilho-preparados': 'Novilho — Preparados',
+        'porco-preparados': 'Porco — Preparados'
+    };
+
+    /* Category display order */
+    var CAT_ORDER = ['novilho', 'porco', 'aves', 'cabrito', 'borrego', 'coelho', 'enchidos'];
+
+    /* ---- State ---- */
+    var csrfToken = null;
+
+    /* ---- DOM refs ---- */
+    var loginView    = document.getElementById('login-view');
+    var adminView    = document.getElementById('admin-view');
+    var loginForm    = document.getElementById('login-form');
+    var loginError   = document.getElementById('login-error');
+    var btnLogin     = document.getElementById('btn-login');
+    var passwordInput = document.getElementById('password-input');
+    var btnLogout    = document.getElementById('btn-logout');
+    var adminLoading = document.getElementById('admin-loading');
+    var productsList = document.getElementById('products-list');
+    var bottomBar    = document.getElementById('admin-bottom-bar');
+    var btnSave      = document.getElementById('btn-save');
+    var toastContainer = document.getElementById('toast-container');
+
+    /* ====================================================
+       UI HELPERS
+       ==================================================== */
+    function showLogin() {
+        loginView.classList.remove('hidden');
+        adminView.classList.remove('visible');
+        bottomBar.classList.remove('visible');
+        loginError.classList.remove('visible');
+        loginError.textContent = '';
+        passwordInput.classList.remove('input-error');
+        passwordInput.value = '';
+    }
+
+    function showAdmin() {
+        loginView.classList.add('hidden');
+        adminView.classList.add('visible');
+        bottomBar.classList.add('visible');
+    }
+
+    function showLoginError(msg) {
+        loginError.textContent = msg;
+        loginError.classList.add('visible');
+        passwordInput.classList.add('input-error');
+        passwordInput.focus();
+    }
+
+    function showToast(msg, type) {
+        var toast = document.createElement('div');
+        toast.className = 'toast toast-' + (type || 'success');
+        toast.textContent = msg;
+        toastContainer.appendChild(toast);
+
+        // Trigger animation
+        requestAnimationFrame(function() {
+            requestAnimationFrame(function() {
+                toast.classList.add('visible');
+            });
+        });
+
+        // Auto-dismiss after 3s
+        setTimeout(function() {
+            toast.classList.remove('visible');
+            setTimeout(function() {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 350);
+        }, 3000);
+    }
+
+    /* ====================================================
+       PRODUCT LIST RENDERING
+       ==================================================== */
+    function buildProductList(prices) {
+        productsList.innerHTML = '';
+
+        CAT_ORDER.forEach(function(cat) {
+            var catProducts = PRODUCTS.filter(function(p) { return p.cat === cat; });
+            if (!catProducts.length) return;
+
+            var group = document.createElement('div');
+            group.className = 'cat-group';
+            group.dataset.cat = cat;
+
+            /* Category header (collapsible) */
+            var header = document.createElement('div');
+            header.className = 'cat-header';
+            header.setAttribute('role', 'button');
+            header.setAttribute('aria-expanded', 'true');
+            header.innerHTML =
+                '<h3>' + CAT_LABELS[cat] + '</h3>' +
+                '<svg class="cat-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">' +
+                    '<path d="M18 15l-6-6-6 6"/>' +
+                '</svg>';
+
+            header.addEventListener('click', function() {
+                var collapsed = group.classList.toggle('collapsed');
+                header.setAttribute('aria-expanded', String(!collapsed));
+            });
+
+            group.appendChild(header);
+
+            var body = document.createElement('div');
+            body.className = 'cat-body';
+
+            /* For "aves", group by subcat */
+            if (cat === 'aves') {
+                var avesSubcats = ['frango', 'frango-preparados', 'peru', 'peru-preparados'];
+                avesSubcats.forEach(function(sub) {
+                    var subProducts = catProducts.filter(function(p) { return p.subcat === sub; });
+                    if (!subProducts.length) return;
+
+                    var subHeader = document.createElement('div');
+                    subHeader.className = 'subcat-header';
+                    subHeader.innerHTML = '<h4>' + (SUBCAT_LABELS[sub] || sub) + '</h4>';
+                    body.appendChild(subHeader);
+
+                    subProducts.forEach(function(p) {
+                        body.appendChild(buildProductRow(p, prices));
+                    });
+                });
+            } else {
+                /* For other cats: first render products WITHOUT subcat, then subcat groups */
+                var mainProducts = catProducts.filter(function(p) { return !p.subcat; });
+                var subcatProducts = catProducts.filter(function(p) { return p.subcat; });
+
+                mainProducts.forEach(function(p) {
+                    body.appendChild(buildProductRow(p, prices));
+                });
+
+                /* Collect unique subcats in order */
+                var seenSubs = [];
+                subcatProducts.forEach(function(p) {
+                    if (seenSubs.indexOf(p.subcat) === -1) seenSubs.push(p.subcat);
+                });
+
+                seenSubs.forEach(function(sub) {
+                    var subProducts = subcatProducts.filter(function(p) { return p.subcat === sub; });
+
+                    var subHeader = document.createElement('div');
+                    subHeader.className = 'subcat-header';
+                    subHeader.innerHTML = '<h4>' + (SUBCAT_LABELS[sub] || sub) + '</h4>';
+                    body.appendChild(subHeader);
+
+                    subProducts.forEach(function(p) {
+                        body.appendChild(buildProductRow(p, prices));
+                    });
+                });
+            }
+
+            group.appendChild(body);
+            productsList.appendChild(group);
+        });
+    }
+
+    function buildProductRow(product, prices) {
+        var slug = product.slug;
+        var type = unitType(slug);
+        var entry = prices[slug] || {};
+        var kgVal = entry.preco_kg != null ? entry.preco_kg : '';
+        var unVal = entry.preco_un != null ? entry.preco_un : '';
+
+        var row = document.createElement('div');
+        row.className = 'product-row';
+
+        var nameEl = document.createElement('span');
+        nameEl.className = 'product-row-name';
+        nameEl.textContent = product.nome;
+        row.appendChild(nameEl);
+
+        var inputsWrap = document.createElement('div');
+        inputsWrap.className = 'product-row-inputs';
+
+        if (type === 'kg' || type === 'dual') {
+            inputsWrap.appendChild(buildPriceInput(slug, 'kg', kgVal !== '' ? kgVal : ''));
+        }
+        if (type === 'un' || type === 'dual') {
+            inputsWrap.appendChild(buildPriceInput(slug, 'un', unVal !== '' ? unVal : ''));
+        }
+
+        row.appendChild(inputsWrap);
+        return row;
+    }
+
+    function buildPriceInput(slug, unit, val) {
+        var wrap = document.createElement('div');
+        wrap.className = 'price-input-wrap';
+
+        var input = document.createElement('input');
+        input.type = 'number';
+        input.step = '0.01';
+        input.min = '0';
+        input.placeholder = '0.00';
+        input.dataset.slug = slug;
+        input.dataset.unit = unit;
+        input.id = 'price-' + slug + '-' + unit;
+        if (val !== '' && val !== null && val !== undefined) {
+            input.value = parseFloat(val) > 0 ? parseFloat(val).toFixed(2) : '';
+        }
+        input.setAttribute('aria-label', unit === 'kg' ? 'Preço por kg' : 'Preço por unidade');
+
+        var suffix = document.createElement('span');
+        suffix.className = 'price-suffix';
+        suffix.textContent = unit === 'kg' ? '€/kg' : '€/un';
+
+        wrap.appendChild(input);
+        wrap.appendChild(suffix);
+        return wrap;
+    }
+
+    /* ====================================================
+       API CALLS
+       ==================================================== */
+    function checkStatus() {
+        fetch('api.php?action=status')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data.authed) {
+                    csrfToken = data.csrf_token;
+                    showAdmin();
+                    loadPrices();
+                } else {
+                    showLogin();
+                }
+            })
+            .catch(function() {
+                showLogin();
+            });
+    }
+
+    function doLogin(password) {
+        btnLogin.disabled = true;
+        btnLogin.textContent = 'A entrar...';
+        loginError.classList.remove('visible');
+        passwordInput.classList.remove('input-error');
+
+        var formData = new FormData();
+        formData.append('password', password);
+
+        fetch('api.php?action=login', { method: 'POST', body: formData })
+            .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
+            .then(function(res) {
+                if (res.ok && res.data.ok) {
+                    csrfToken = res.data.csrf_token;
+                    showAdmin();
+                    loadPrices();
+                } else {
+                    showLoginError(res.data.error || 'Erro ao entrar. Tente novamente.');
+                }
+            })
+            .catch(function() {
+                showLoginError('Erro de ligação. Verifique a sua rede e tente novamente.');
+            })
+            .finally(function() {
+                btnLogin.disabled = false;
+                btnLogin.textContent = 'Entrar';
+            });
+    }
+
+    function doLogout() {
+        fetch('api.php?action=logout', { method: 'POST' })
+            .catch(function() {})
+            .finally(function() {
+                csrfToken = null;
+                productsList.innerHTML = '';
+                productsList.classList.remove('visible');
+                adminLoading.classList.remove('hidden');
+                showLogin();
+            });
+    }
+
+    function loadPrices() {
+        adminLoading.textContent = 'A carregar produtos...';
+        adminLoading.classList.remove('hidden');
+        productsList.classList.remove('visible');
+
+        fetch('api.php?action=precos')
+            .then(function(r) { return r.json(); })
+            .then(function(prices) {
+                buildProductList(prices);
+                adminLoading.classList.add('hidden');
+                productsList.classList.add('visible');
+            })
+            .catch(function() {
+                adminLoading.textContent = 'Erro ao carregar produtos. Recarregue a página.';
+            });
+    }
+
+    function savePrices() {
+        /* Collect all input values */
+        var data = {};
+        var inputs = document.querySelectorAll('#products-list input[type="number"]');
+        inputs.forEach(function(input) {
+            var slug = input.dataset.slug;
+            var unit = input.dataset.unit;
+            if (!data[slug]) data[slug] = { preco_kg: 0, preco_un: 0, ativo: true };
+            var val = parseFloat(input.value);
+            if (isNaN(val) || val < 0) val = 0;
+            if (unit === 'kg') data[slug].preco_kg = val;
+            if (unit === 'un') data[slug].preco_un = val;
+        });
+
+        btnSave.disabled = true;
+        btnSave.textContent = 'A guardar...';
+
+        fetch('api.php?action=guardar', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken || ''
+            },
+            body: JSON.stringify(data)
+        })
+            .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
+            .then(function(res) {
+                if (res.ok && res.data.ok) {
+                    showToast('Preços guardados com sucesso!', 'success');
+                } else {
+                    showToast(res.data.error || 'Erro ao guardar preços.', 'error');
+                    /* Refresh CSRF token if session expired */
+                    if (res.data.error && res.data.error.indexOf('CSRF') !== -1) {
+                        checkStatus();
+                    }
+                }
+            })
+            .catch(function() {
+                showToast('Erro de ligação. Tente novamente.', 'error');
+            })
+            .finally(function() {
+                btnSave.disabled = false;
+                btnSave.textContent = 'Guardar Preços';
+            });
+    }
+
+    /* ====================================================
+       EVENT LISTENERS
+       ==================================================== */
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var pw = passwordInput.value.trim();
+        if (!pw) {
+            showLoginError('Introduza a password.');
+            return;
+        }
+        doLogin(pw);
+    });
+
+    btnLogout.addEventListener('click', function() {
+        doLogout();
+    });
+
+    btnSave.addEventListener('click', function() {
+        savePrices();
+    });
+
+    /* ====================================================
+       INIT
+       ==================================================== */
+    checkStatus();
+    </script>
+</body>
+</html>
