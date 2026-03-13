@@ -24,10 +24,12 @@
         'frango-preparados': String.fromCodePoint(0x1F414) + ' Frango \u2014 Preparados',
         'peru': String.fromCodePoint(0x1F983) + ' Peru',
         'peru-preparados': String.fromCodePoint(0x1F983) + ' Peru \u2014 Preparados',
-        'preparados': String.fromCodePoint(0x1F468, 0x200D, 0x1F373) + ' Preparados'
+        'novilho-preparados': String.fromCodePoint(0x1F969) + ' Novilho \u2014 Preparados',
+        'porco-preparados': String.fromCodePoint(0x1F969) + ' Porco \u2014 Preparados'
     };
 
     /* ---- Unidade base: 'un' = só unidade, 'kg' = só kg, 'dual' = ambos un + kg ---- */
+    /* SYNC: This product list is duplicated in admin.html and encomendas.js — update both when changing products */
     var UNIT_CFG = {
         /* Novilho */
         'bife-de-novilho': 'dual',
@@ -36,6 +38,10 @@
         'mao-de-vaca': 'dual',
         'hamburguer-de-novilho': 'dual',
         'popietes-de-novilho': 'un',
+        'entremeada-de-novilho': 'dual',
+        'lombo-de-novilho': 'kg',
+        'escalopes-de-novilho': 'kg',
+        'strogonoff-de-novilho': 'kg',
         /* Porco */
         'bife-de-porco': 'dual',
         'costoleta-do-pe': 'dual',
@@ -53,6 +59,12 @@
         'espetadas-de-porco-com-bacon': 'dual',
         'almondegas': 'dual',
         'salame-de-carne-com-queijo-e-bacon': 'un',
+        'lombinho-de-porco': 'dual',
+        'tiras-de-entrecosto': 'dual',
+        'entrecosto-a-italiana': 'kg',
+        'costoleta-do-lombo': 'dual',
+        'lombo-recheado': 'un',
+        'strogonoff-de-porco': 'kg',
         /* Aves */
         'frango-do-campo': 'un',
         'frango': 'un',
@@ -62,10 +74,15 @@
         'pernas-de-frango-recheadas-com-farinheira': 'un',
         'popietes-de-frango': 'un',
         'hamburguer-de-frango': 'dual',
+        'panados-de-frango': 'un',
+        'folhados-de-frango': 'un',
+        'strogonoff-de-frango': 'kg',
         'perna-de-peru': 'un',
         'bife-de-peru': 'dual',
+        'popietes-de-peru': 'un',
         'espetadas-de-peru': 'dual',
         'hamburguer-de-peru': 'dual',
+        'strogonoff-de-peru': 'kg',
         /* Cabrito */
         'cabrito-inteiro': 'un',
         'metades-de-cabrito': 'un',
@@ -125,6 +142,7 @@
     }
 
     /* ---- PRODUTOS ---- */
+    /* SYNC: This product list is duplicated in admin.html and encomendas.js — update both when changing products */
     var PRODUCTS = [
         /* ══════ NOVILHO ══════ */
         { slug: 'bife-de-novilho', nome: 'Bife de Novilho', cat: 'novilho', img: 'produtos/novilho/bife-de-novilho.jpg' },
@@ -140,8 +158,11 @@
         { slug: 'dobrada', nome: 'Dobrada', cat: 'novilho', img: PH },
         { slug: 'carne-picada-novilho', nome: 'Carne Picada de Novilho', cat: 'novilho', img: PH },
         /* Novilho — Preparados */
-        { slug: 'hamburguer-de-novilho', nome: 'Hambúrguer de Novilho', cat: 'novilho', subcat: 'preparados', img: PH },
-        { slug: 'popietes-de-novilho', nome: 'Popietes de Novilho', cat: 'novilho', subcat: 'preparados', img: PH },
+        { slug: 'hamburguer-de-novilho', nome: 'Hambúrguer de Novilho', cat: 'novilho', subcat: 'novilho-preparados', img: PH },
+        { slug: 'popietes-de-novilho', nome: 'Popietes de Novilho', cat: 'novilho', subcat: 'novilho-preparados', img: PH },
+        { slug: 'lombo-de-novilho', nome: 'Lombo de Novilho', cat: 'novilho', img: PH },
+        { slug: 'escalopes-de-novilho', nome: 'Escalopes de Novilho', cat: 'novilho', img: PH },
+        { slug: 'strogonoff-de-novilho', nome: 'Strogonoff de Novilho', cat: 'novilho', img: PH },
 
         /* ══════ PORCO ══════ */
         { slug: 'bife-de-porco', nome: 'Bife de Porco', cat: 'porco', img: 'produtos/porco/bife-de-porco.jpg' },
@@ -149,6 +170,9 @@
         { slug: 'lombinho-de-porco', nome: 'Lombinho de Porco', cat: 'porco', img: 'produtos/porco/lombinho-de-porco.jpg' },
         { slug: 'entremeada-de-porco', nome: 'Entremeada de Porco', cat: 'porco', img: 'produtos/porco/entremeada-de-porco.jpg' },
         { slug: 'entrecosto-de-porco', nome: 'Entrecosto de Porco', cat: 'porco', img: 'produtos/porco/entrecosto-de-porco.jpg' },
+        { slug: 'tiras-de-entrecosto', nome: 'Tiras de Entrecosto', cat: 'porco', img: PH },
+        { slug: 'entrecosto-a-italiana', nome: 'Entrecosto à Italiana', cat: 'porco', img: PH },
+        { slug: 'costoleta-do-lombo', nome: 'Costoleta do Lombo', cat: 'porco', img: PH },
         { slug: 'costoleta-do-pe', nome: 'Costoleta do Pé', cat: 'porco', img: 'produtos/porco/costela-do-pe-porco.jpg' },
         { slug: 'costoleta-do-fundo', nome: 'Costoleta do Fundo', cat: 'porco', img: 'produtos/porco/costela-do-fundo-porco.jpg' },
         { slug: 'pa-de-porco-com-osso', nome: 'Pá c/ Osso', cat: 'porco', img: 'produtos/porco/pa-de-porco-com-osso.jpg' },
@@ -164,12 +188,14 @@
         { slug: 'figado-de-porco', nome: 'Fígado de Porco', cat: 'porco', img: PH },
         { slug: 'cabeca-de-porco', nome: 'Cabeça de Porco', cat: 'porco', img: PH },
         /* Porco — Preparados */
-        { slug: 'popietes-de-porco', nome: 'Popietes de Porco', cat: 'porco', subcat: 'preparados', img: 'produtos/porco/popietes.jpg' },
-        { slug: 'hamburguer-de-porco', nome: 'Hambúrguer de Porco', cat: 'porco', subcat: 'preparados', img: PH },
-        { slug: 'hamburguer-misto', nome: 'Hambúrguer Misto', cat: 'porco', subcat: 'preparados', img: PH },
-        { slug: 'espetadas-de-porco-com-bacon', nome: 'Espetadas c/ Bacon', cat: 'porco', subcat: 'preparados', img: 'produtos/porco/espetadas-de-porco-com-bacon.jpg' },
-        { slug: 'almondegas', nome: 'Almôndegas', cat: 'porco', subcat: 'preparados', img: 'produtos/porco/almondegas.jpg' },
-        { slug: 'salame-de-carne-com-queijo-e-bacon', nome: 'Salame c/ Queijo e Bacon', cat: 'porco', subcat: 'preparados', img: 'produtos/porco/salame-de-carne-com-queijo-e-bacon.jpg' },
+        { slug: 'popietes-de-porco', nome: 'Popietes de Porco', cat: 'porco', subcat: 'porco-preparados', img: 'produtos/porco/popietes.jpg' },
+        { slug: 'hamburguer-de-porco', nome: 'Hambúrguer de Porco', cat: 'porco', subcat: 'porco-preparados', img: PH },
+        { slug: 'hamburguer-misto', nome: 'Hambúrguer Misto', cat: 'porco', subcat: 'porco-preparados', img: PH },
+        { slug: 'espetadas-de-porco-com-bacon', nome: 'Espetadas c/ Bacon', cat: 'porco', subcat: 'porco-preparados', img: 'produtos/porco/espetadas-de-porco-com-bacon.jpg' },
+        { slug: 'almondegas', nome: 'Almôndegas', cat: 'porco', subcat: 'porco-preparados', img: 'produtos/porco/almondegas.jpg' },
+        { slug: 'salame-de-carne-com-queijo-e-bacon', nome: 'Salame c/ Queijo e Bacon', cat: 'porco', subcat: 'porco-preparados', img: 'produtos/porco/salame-de-carne-com-queijo-e-bacon.jpg' },
+        { slug: 'lombo-recheado', nome: 'Lombo Recheado c/ Farinheira/Chouriço/Queijo e Bacon', cat: 'porco', subcat: 'porco-preparados', img: PH },
+        { slug: 'strogonoff-de-porco', nome: 'Strogonoff de Porco', cat: 'porco', img: PH },
 
         /* ══════ AVES — FRANGO ══════ */
         { slug: 'frango-do-campo', nome: 'Frango do Campo', cat: 'aves', subcat: 'frango', img: 'produtos/aves/frango-do-campo.jpg' },
@@ -183,6 +209,9 @@
         { slug: 'popietes-de-frango', nome: 'Popietes de Frango', cat: 'aves', subcat: 'frango-preparados', img: PH },
         { slug: 'hamburguer-de-frango', nome: 'Hambúrguer de Frango', cat: 'aves', subcat: 'frango-preparados', img: PH },
         { slug: 'pernas-de-frango-recheadas-com-farinheira', nome: 'Pernas Recheadas c/ Farinheira', cat: 'aves', subcat: 'frango-preparados', img: 'produtos/aves/pernas-de-frango-recheadas-com-farinheira.jpg' },
+        { slug: 'panados-de-frango', nome: 'Panados de Frango', cat: 'aves', subcat: 'frango-preparados', img: PH },
+        { slug: 'folhados-de-frango', nome: 'Folhados de Frango', cat: 'aves', subcat: 'frango-preparados', img: PH },
+        { slug: 'strogonoff-de-frango', nome: 'Strogonoff de Frango', cat: 'aves', subcat: 'frango', img: PH },
 
         /* ══════ AVES — PERU ══════ */
         { slug: 'perna-de-peru', nome: 'Perna de Perú', cat: 'aves', subcat: 'peru', img: 'produtos/peru/perna-de-peru.jpg' },
@@ -190,8 +219,10 @@
         { slug: 'bife-de-peru', nome: 'Bife de Perú', cat: 'aves', subcat: 'peru', img: 'produtos/peru/bife-de-peru-1.jpg' },
         { slug: 'carne-picada-peru', nome: 'Carne Picada de Peru', cat: 'aves', subcat: 'peru', img: PH },
         /* Peru — Preparados */
+        { slug: 'popietes-de-peru', nome: 'Popietes de Peru', cat: 'aves', subcat: 'peru-preparados', img: PH },
         { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'aves', subcat: 'peru-preparados', img: PH },
         { slug: 'espetadas-de-peru', nome: 'Espetadas de Perú', cat: 'aves', subcat: 'peru-preparados', img: 'produtos/peru/espetadas-de-peru-1.jpg' },
+        { slug: 'strogonoff-de-peru', nome: 'Strogonoff de Peru', cat: 'aves', subcat: 'peru', img: PH },
 
         /* ══════ CABRITO (Páscoa / Natal) ══════ */
         { slug: 'cabrito-inteiro', nome: 'Cabrito Inteiro', cat: 'cabrito', img: PH },
