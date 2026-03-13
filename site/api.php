@@ -152,6 +152,8 @@ switch ($action) {
         break;
 
     case 'logout':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+        verify_csrf();
         session_destroy();
         json_response(['ok' => true]);
         break;
