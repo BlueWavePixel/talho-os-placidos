@@ -332,30 +332,10 @@
             }
 
             var priceData = PRICES[p.slug] || {};
-            var priceHtml = '';
-
-            if (ut === 'dual') {
-                var pkgVal = priceData.preco_kg || 0;
-                var punVal = priceData.preco_un || 0;
-                if (pkgVal > 0 || punVal > 0) {
-                    var parts = [];
-                    if (pkgVal > 0) parts.push(pkgVal.toFixed(2) + ' \u20ac/kg');
-                    if (punVal > 0) parts.push(punVal.toFixed(2) + ' \u20ac/un');
-                    priceHtml = '<div class="order-product-price">' + parts.join(' &bull; ') + '</div>';
-                } else {
-                    priceHtml = '<div class="order-product-price price-consulta">Pre\u00e7o sob consulta</div>';
-                }
-            } else if (ut === 'kg') {
-                var pVal = priceData.preco_kg || 0;
-                priceHtml = pVal > 0
-                    ? '<div class="order-product-price">' + pVal.toFixed(2) + ' \u20ac/kg</div>'
-                    : '<div class="order-product-price price-consulta">Pre\u00e7o sob consulta</div>';
-            } else {
-                var pVal = priceData.preco_un || 0;
-                priceHtml = pVal > 0
-                    ? '<div class="order-product-price">' + pVal.toFixed(2) + ' \u20ac/un</div>'
-                    : '<div class="order-product-price price-consulta">Pre\u00e7o sob consulta</div>';
-            }
+            var pVal = priceData.preco_kg || 0;
+            var priceHtml = pVal > 0
+                ? '<div class="order-product-price">' + pVal.toFixed(2) + ' \u20ac/kg</div>'
+                : '<div class="order-product-price price-consulta">Pre\u00e7o sob consulta</div>';
 
             html += '<div class="order-product" data-category="' + p.cat + '" data-subcat="' + (p.subcat || '') + '" data-slug="' + p.slug + '" data-name="' + p.nome.toLowerCase() + '">' +
                 '<img class="order-product-img" src="assets/images/' + p.img + '" alt="' + p.nome + '" loading="lazy">' +

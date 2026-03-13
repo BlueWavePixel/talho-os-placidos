@@ -236,6 +236,31 @@
             color: var(--white);
         }
 
+        .admin-nav {
+            display: flex;
+            gap: 8px;
+            margin-left: auto;
+            margin-right: 12px;
+        }
+
+        .admin-nav-link {
+            padding: 6px 14px;
+            color: rgba(255,255,255,0.6);
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            transition: all var(--transition);
+        }
+
+        .admin-nav-link:hover {
+            color: var(--white);
+            border-color: rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.06);
+        }
+
         .btn-logout {
             padding: 8px 18px;
             background: transparent;
@@ -565,6 +590,13 @@
             }
         }
 
+        @media (max-width: 480px) {
+            .admin-nav-link {
+                padding: 5px 10px;
+                font-size: 0.72rem;
+            }
+        }
+
         @media (max-width: 400px) {
             .admin-header h2 {
                 display: none;
@@ -621,6 +653,10 @@
                     <img src="assets/images/logo-white.png" alt="Os Plácidos" class="admin-header-logo">
                     <h2>Gestão de Preços</h2>
                 </div>
+                <nav class="admin-nav">
+                    <a href="index.html" class="admin-nav-link">Site</a>
+                    <a href="encomendas.html" class="admin-nav-link">Encomendas</a>
+                </nav>
                 <button class="btn-logout" id="btn-logout">Sair</button>
             </div>
         </header>
@@ -944,10 +980,8 @@
 
     function buildProductRow(product, prices) {
         var slug = product.slug;
-        var type = unitType(slug);
         var entry = prices[slug] || {};
         var kgVal = entry.preco_kg != null ? entry.preco_kg : '';
-        var unVal = entry.preco_un != null ? entry.preco_un : '';
 
         var row = document.createElement('div');
         row.className = 'product-row';
@@ -960,12 +994,7 @@
         var inputsWrap = document.createElement('div');
         inputsWrap.className = 'product-row-inputs';
 
-        if (type === 'kg' || type === 'dual') {
-            inputsWrap.appendChild(buildPriceInput(slug, 'kg', kgVal !== '' ? kgVal : ''));
-        }
-        if (type === 'un' || type === 'dual') {
-            inputsWrap.appendChild(buildPriceInput(slug, 'un', unVal !== '' ? unVal : ''));
-        }
+        inputsWrap.appendChild(buildPriceInput(slug, 'kg', kgVal !== '' ? kgVal : ''));
 
         row.appendChild(inputsWrap);
         return row;
