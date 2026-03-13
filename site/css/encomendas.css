@@ -477,6 +477,21 @@
     display: none;
 }
 
+/* ---------- PRODUCT PRICE ---------- */
+.order-product-price {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 8px;
+}
+
+.order-product-price.price-consulta {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gray-text);
+    font-style: italic;
+}
+
 /* ---------- CART ---------- */
 .order-cart {
     position: sticky;

@@ -105,6 +105,21 @@
 
     function unitType(slug) { return UNIT_CFG[slug] || 'kg'; }
 
+    var PRICES = {};
+
+    function loadPrices(callback) {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', 'catalogo.json?t=' + Date.now(), true);
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                try { PRICES = JSON.parse(xhr.responseText); } catch (e) { PRICES = {}; }
+            }
+            callback();
+        };
+        xhr.onerror = function () { callback(); };
+        xhr.send();
+    }
+
     /* ---- Categorias sazonais (Páscoa + Natal) ---- */
     var SEASONAL_CATS = { cabrito: true, borrego: true };
 
@@ -316,10 +331,38 @@
                     '</div>';
             }
 
+            var priceData = PRICES[p.slug] || {};
+            var ut = unitType(p.slug);
+            var priceHtml = '';
+
+            if (ut === 'dual') {
+                var pkgVal = priceData.preco_kg || 0;
+                var punVal = priceData.preco_un || 0;
+                if (pkgVal > 0 || punVal > 0) {
+                    var parts = [];
+                    if (pkgVal > 0) parts.push(pkgVal.toFixed(2) + ' \u20ac/kg');
+                    if (punVal > 0) parts.push(punVal.toFixed(2) + ' \u20ac/un');
+                    priceHtml = '<div class="order-product-price">' + parts.join(' &bull; ') + '</div>';
+                } else {
+                    priceHtml = '<div class="order-product-price price-consulta">Pre\u00e7o sob consulta</div>';
+                }
+            } else if (ut === 'kg') {
+                var pVal = priceData.preco_kg || 0;
+                priceHtml = pVal > 0
+                    ? '<div class="order-product-price">' + pVal.toFixed(2) + ' \u20ac/kg</div>'
+                    : '<div class="order-product-price price-consulta">Pre\u00e7o sob consulta</div>';
+            } else {
+                var pVal = priceData.preco_un || 0;
+                priceHtml = pVal > 0
+                    ? '<div class="order-product-price">' + pVal.toFixed(2) + ' \u20ac/un</div>'
+                    : '<div class="order-product-price price-consulta">Pre\u00e7o sob consulta</div>';
+            }
+
             html += '<div class="order-product" data-category="' + p.cat + '" data-subcat="' + (p.subcat || '') + '" data-slug="' + p.slug + '" data-name="' + p.nome.toLowerCase() + '">' +
                 '<img class="order-product-img" src="assets/images/' + p.img + '" alt="' + p.nome + '" loading="lazy">' +
                 '<div class="order-product-body">' +
                     '<div class="order-product-name">' + p.nome + '</div>' +
+                    priceHtml +
                     '<div class="order-product-controls">' + controls + '</div>' +
                 '</div>' +
             '</div>';
@@ -458,6 +501,7 @@
 
     /* ---- Init ---- */
     document.addEventListener('DOMContentLoaded', function () {
+        loadPrices(function () {
         /* ?seasonal=1 na URL força mostrar categorias sazonais (para preview) */
         var seasonal = isSeasonalActive() || window.location.search.indexOf('seasonal=1') !== -1;
         renderGrid(seasonal);
@@ -643,5 +687,6 @@
             var msg = buildMessage();
             window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
         });
+        }); // end loadPrices
     });
 })();
