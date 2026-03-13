@@ -119,6 +119,7 @@
             margin-bottom: 8px;
         }
 
+        .login-form input[type="text"],
         .login-form input[type="password"] {
             width: 100%;
             padding: 14px 16px;
@@ -133,10 +134,12 @@
             color: var(--black);
         }
 
+        .login-form input[type="text"]:focus,
         .login-form input[type="password"]:focus {
             border-color: var(--black);
         }
 
+        .login-form input[type="text"].input-error,
         .login-form input[type="password"].input-error {
             border-color: var(--red);
         }
@@ -584,6 +587,15 @@
 
             <form class="login-form" id="login-form" novalidate>
                 <div class="login-error" id="login-error" role="alert"></div>
+                <label for="username-input">Utilizador</label>
+                <input
+                    type="text"
+                    id="username-input"
+                    name="username"
+                    placeholder="Utilizador"
+                    autocomplete="username"
+                    required
+                >
                 <label for="password-input">Password</label>
                 <input
                     type="password"
@@ -788,6 +800,7 @@
     var loginForm    = document.getElementById('login-form');
     var loginError   = document.getElementById('login-error');
     var btnLogin     = document.getElementById('btn-login');
+    var usernameInput = document.getElementById('username-input');
     var passwordInput = document.getElementById('password-input');
     var btnLogout    = document.getElementById('btn-logout');
     var adminLoading = document.getElementById('admin-loading');
@@ -818,8 +831,8 @@
     function showLoginError(msg) {
         loginError.textContent = msg;
         loginError.classList.add('visible');
+        usernameInput.classList.add('input-error');
         passwordInput.classList.add('input-error');
-        passwordInput.focus();
     }
 
     function showToast(msg, type) {
@@ -1004,13 +1017,15 @@
             });
     }
 
-    function doLogin(password) {
+    function doLogin(username, password) {
         btnLogin.disabled = true;
         btnLogin.textContent = 'A entrar...';
         loginError.classList.remove('visible');
+        usernameInput.classList.remove('input-error');
         passwordInput.classList.remove('input-error');
 
         var formData = new FormData();
+        formData.append('username', username);
         formData.append('password', password);
 
         fetch('api.php?action=login', { method: 'POST', body: formData })
@@ -1113,12 +1128,13 @@
        ==================================================== */
     loginForm.addEventListener('submit', function(e) {
         e.preventDefault();
+        var user = usernameInput.value.trim();
         var pw = passwordInput.value.trim();
-        if (!pw) {
-            showLoginError('Introduza a password.');
+        if (!user || !pw) {
+            showLoginError('Introduza o utilizador e a password.');
             return;
         }
-        doLogin(pw);
+        doLogin(user, pw);
     });
 
     btnLogout.addEventListener('click', function() {

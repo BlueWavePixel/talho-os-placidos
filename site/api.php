@@ -16,8 +16,8 @@ session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 /* ---- Config ---- */
-// Password hash — generate with: php -r "echo password_hash('YOUR_PASSWORD', PASSWORD_BCRYPT);"
-define('ADMIN_HASH', '$2y$10$PLACEHOLDER_HASH_CHANGE_ME_BEFORE_DEPLOY');
+define('ADMIN_USER', 'oplacido');
+define('ADMIN_HASH', '$2y$12$oGtNcLmi3E8A1Q91jzfOZeDpTNhdvCoinLviigHHgDnTu.Xa95Nhm');
 define('CATALOGO_FILE', __DIR__ . '/catalogo.json');
 define('BACKUP_FILE',   __DIR__ . '/catalogo.backup.json');
 define('ATTEMPTS_FILE', __DIR__ . '/login_attempts.json');
@@ -104,14 +104,15 @@ switch ($action) {
     case 'login':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
         if (is_locked_out()) json_response(['error' => 'Demasiadas tentativas. Tente novamente em ' . LOCKOUT_MINS . ' minutos.'], 429);
+        $username = $_POST['username'] ?? '';
         $password = $_POST['password'] ?? '';
-        if (password_verify($password, ADMIN_HASH)) {
+        if ($username === ADMIN_USER && password_verify($password, ADMIN_HASH)) {
             $_SESSION['admin_authed'] = true;
             clear_attempts();
             json_response(['ok' => true, 'csrf_token' => get_csrf_token()]);
         }
         record_attempt();
-        json_response(['error' => 'Password incorreta'], 401);
+        json_response(['error' => 'Utilizador ou password incorretos'], 401);
         break;
 
     case 'logout':
