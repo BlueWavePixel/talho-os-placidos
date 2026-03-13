@@ -13,6 +13,16 @@ Website e materiais do cliente Talho Os Plácidos. Projeto cliente BlueWavePixel
   ```
 - **NUNCA** fazer push para outro repositório que não seja `Talho-Os-Placidos`.
 
+## Deploy (FTP)
+
+- **Servidor:** `ftp://94.126.169.39` — user `admin@talhoosplacidos.pt`
+- **Destino:** `public_html/`
+- **NUNCA fazer upload de:**
+  - `site/plano.html` — documento interno da proposta, NÃO deve estar online
+  - `site/migrate.php` — script de migração temporário
+  - `site/catalogo.json` / `site/catalogo.legacy.json` — formatos antigos
+  - Ficheiros `.md`, `.sh`, ou de documentação
+
 ## Estrutura
 
 - `site/` - Website (HTML/CSS/JS)
