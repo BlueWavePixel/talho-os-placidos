@@ -431,10 +431,18 @@
             font-weight: 500;
         }
 
+        .price-inputs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
         .price-input-wrap {
             display: flex;
             align-items: center;
             gap: 4px;
+            flex-shrink: 0;
         }
 
         .price-input-wrap span {
@@ -1276,11 +1284,27 @@
             for (var j = 0; j < prods.length; j++) {
                 var p = prods[j];
                 var cls = p.ativo ? '' : ' inactive';
+                var ut = p.unidade || 'kg';
+                var utLabel = ut === 'dual' ? 'kg+un' : ut;
                 html += '<div class="price-row' + cls + '">';
-                html += '<span class="price-name">' + esc(p.nome) + '</span>';
-                html += '<div class="price-input-wrap">';
-                html += '<input type="number" class="price-input" data-slug="' + esc(p.slug) + '" value="' + (p.preco_kg || '') + '" step="0.01" min="0" placeholder="0.00">';
-                html += '<span>&euro;/kg</span>';
+                html += '<span class="price-name">' + esc(p.nome) + ' <small style="color:var(--gray-light)">(' + utLabel + ')</small></span>';
+                html += '<div class="price-inputs">';
+                if (ut === 'kg' || ut === 'dual') {
+                    html += '<div class="price-input-wrap">';
+                    html += '<input type="number" class="price-input" data-slug="' + esc(p.slug) + '" data-field="preco_kg" value="' + (p.preco_kg || '') + '" step="0.01" min="0" placeholder="0.00">';
+                    html += '<span>&euro;/kg</span>';
+                    html += '</div>';
+                }
+                if (ut === 'un' || ut === 'dual') {
+                    html += '<div class="price-input-wrap">';
+                    html += '<input type="number" class="price-input" data-slug="' + esc(p.slug) + '" data-field="preco_un_min" value="' + (p.preco_un_min || '') + '" step="0.01" min="0" placeholder="mín">';
+                    html += '<span>&euro;/un m&iacute;n</span>';
+                    html += '</div>';
+                    html += '<div class="price-input-wrap">';
+                    html += '<input type="number" class="price-input" data-slug="' + esc(p.slug) + '" data-field="preco_un_max" value="' + (p.preco_un_max || '') + '" step="0.01" min="0" placeholder="máx">';
+                    html += '<span>&euro;/un m&aacute;x</span>';
+                    html += '</div>';
+                }
                 html += '</div>';
                 html += '</div>';
             }
@@ -1297,10 +1321,11 @@
         var data = {};
         for (var i = 0; i < inputs.length; i++) {
             var slug = inputs[i].getAttribute('data-slug');
+            var field = inputs[i].getAttribute('data-field');
             var val = parseFloat(inputs[i].value);
-            data[slug] = isNaN(val) ? 0 : val;
+            if (!data[slug]) data[slug] = {};
+            data[slug][field] = isNaN(val) ? 0 : val;
         }
-
         apiPost('guardar-precos', data, function(err, res) {
             if (err) { showToast(err, 'error'); return; }
             showToast('Precos guardados com sucesso!', 'success');
@@ -1337,7 +1362,20 @@
                 var p = prods[j];
                 var cls = p.ativo ? '' : ' inactive';
                 var imgSrc = p.img ? 'assets/images/' + p.img : 'assets/images/produtos/placeholder.jpg';
-                var priceStr = p.preco_kg > 0 ? (p.preco_kg.toFixed(2) + ' &euro;/kg') : 'sob consulta';
+                var ut = p.unidade || 'kg';
+                var priceStr = '';
+                if ((ut === 'kg' || ut === 'dual') && p.preco_kg > 0) {
+                    priceStr += p.preco_kg.toFixed(2) + ' &euro;/kg';
+                }
+                if ((ut === 'un' || ut === 'dual') && (p.preco_un_min > 0 || p.preco_un_max > 0)) {
+                    if (priceStr) priceStr += ' &middot; ';
+                    if (p.preco_un_min === p.preco_un_max || !p.preco_un_max) {
+                        priceStr += (p.preco_un_min || 0).toFixed(2) + ' &euro;/un';
+                    } else {
+                        priceStr += (p.preco_un_min || 0).toFixed(2) + '&ndash;' + (p.preco_un_max || 0).toFixed(2) + ' &euro;/un';
+                    }
+                }
+                if (!priceStr) priceStr = 'sob consulta';
                 var dotCls = p.ativo ? 'active' : 'inactive';
 
                 html += '<div class="product-row' + cls + '">';
@@ -1433,6 +1471,9 @@
             cat: prod.cat,
             subcat: prod.subcat,
             preco_kg: prod.preco_kg,
+            unidade: prod.unidade || 'kg',
+            preco_un_min: prod.preco_un_min || 0,
+            preco_un_max: prod.preco_un_max || 0,
             ativo: newAtivo
         }, function(err) {
             if (err) { showToast(err, 'error'); return; }
@@ -1489,7 +1530,18 @@
         html += '<div class="form-group"><label>Nome *</label><input type="text" class="form-input" id="modal-prod-nome" value="' + esc(prod ? prod.nome : '') + '"></div>';
         html += '<div class="form-group"><label>Categoria *</label><select class="form-select" id="modal-prod-cat">' + catOptions + '</select></div>';
         html += '<div class="form-group"><label>Subcategoria</label><select class="form-select" id="modal-prod-subcat">' + subcatOptions + '</select></div>';
-        html += '<div class="form-group"><label>Preco &euro;/kg</label><input type="number" class="form-input" id="modal-prod-preco" value="' + (prod ? prod.preco_kg : '') + '" step="0.01" min="0" placeholder="0.00"></div>';
+        html += '<div class="form-group"><label>Unidade</label><select class="form-select" id="modal-prod-unidade">';
+        html += '<option value="kg"' + (prod && prod.unidade === 'kg' ? ' selected' : (!prod ? ' selected' : '')) + '>S&oacute; kg</option>';
+        html += '<option value="un"' + (prod && prod.unidade === 'un' ? ' selected' : '') + '>S&oacute; unidade</option>';
+        html += '<option value="dual"' + (prod && prod.unidade === 'dual' ? ' selected' : '') + '>Ambos (kg + un)</option>';
+        html += '</select></div>';
+
+        html += '<div class="form-group" id="wrap-preco-kg"><label>Pre&ccedil;o &euro;/kg</label><input type="number" class="form-input" id="modal-prod-preco" value="' + (prod ? prod.preco_kg : '') + '" step="0.01" min="0" placeholder="0.00"></div>';
+
+        html += '<div class="form-group" id="wrap-preco-un-min"><label>Pre&ccedil;o &euro;/un (m&iacute;nimo)</label><input type="number" class="form-input" id="modal-prod-preco-un-min" value="' + (prod ? (prod.preco_un_min || '') : '') + '" step="0.01" min="0" placeholder="0.00"></div>';
+
+        html += '<div class="form-group" id="wrap-preco-un-max"><label>Pre&ccedil;o &euro;/un (m&aacute;ximo)</label><input type="number" class="form-input" id="modal-prod-preco-un-max" value="' + (prod ? (prod.preco_un_max || '') : '') + '" step="0.01" min="0" placeholder="0.00"></div>';
+
         html += '<div class="form-group"><label>Foto</label><input type="file" id="modal-prod-file" accept="image/jpeg,image/png,image/webp">';
         if (imgSrc) {
             html += '<img class="img-preview" id="modal-prod-preview" src="' + esc(imgSrc) + '" onerror="this.style.display=\'none\'">';
@@ -1513,6 +1565,22 @@
                         subcatSel.innerHTML = buildSubcatOptions(catSel.value, null);
                     }
                 });
+            }
+
+            // Unit price field visibility
+            var unidadeSel = document.getElementById('modal-prod-unidade');
+            if (unidadeSel) {
+                function updatePriceVisibility() {
+                    var ut = unidadeSel.value;
+                    var wrapKg = document.getElementById('wrap-preco-kg');
+                    var wrapUnMin = document.getElementById('wrap-preco-un-min');
+                    var wrapUnMax = document.getElementById('wrap-preco-un-max');
+                    if (wrapKg) wrapKg.style.display = (ut === 'kg' || ut === 'dual') ? '' : 'none';
+                    if (wrapUnMin) wrapUnMin.style.display = (ut === 'un' || ut === 'dual') ? '' : 'none';
+                    if (wrapUnMax) wrapUnMax.style.display = (ut === 'un' || ut === 'dual') ? '' : 'none';
+                }
+                unidadeSel.addEventListener('change', updatePriceVisibility);
+                updatePriceVisibility();
             }
 
             // File preview
@@ -1551,6 +1619,9 @@
         var cat = document.getElementById('modal-prod-cat').value;
         var subcat = document.getElementById('modal-prod-subcat').value || null;
         var preco = parseFloat(document.getElementById('modal-prod-preco').value);
+        var unidade = document.getElementById('modal-prod-unidade').value;
+        var precoUnMin = parseFloat(document.getElementById('modal-prod-preco-un-min').value);
+        var precoUnMax = parseFloat(document.getElementById('modal-prod-preco-un-max').value);
         var ativo = document.getElementById('modal-prod-ativo').checked;
         var fileInput = document.getElementById('modal-prod-file');
 
@@ -1562,6 +1633,9 @@
             cat: cat,
             subcat: subcat,
             preco_kg: isNaN(preco) ? 0 : preco,
+            unidade: unidade,
+            preco_un_min: isNaN(precoUnMin) ? 0 : precoUnMin,
+            preco_un_max: isNaN(precoUnMax) ? 0 : precoUnMax,
             ativo: ativo
         };
         if (existingSlug) payload.slug = existingSlug;

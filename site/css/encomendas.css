@@ -846,6 +846,152 @@
     font-size: 1rem;
 }
 
+/* ---------- SEND BUTTONS (WhatsApp + Email) ---------- */
+.cart-send-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-send-email {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    background: var(--gray-light);
+    border: 2px solid var(--gray);
+    border-radius: var(--radius);
+    color: var(--gray-text);
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.badge-brevemente {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--white);
+    background: #CC0000;
+    padding: 2px 8px;
+    border-radius: 50px;
+    line-height: 1.4;
+}
+
+/* ---------- CART ESTIMATE ---------- */
+.cart-estimate {
+    padding: 12px 0;
+    margin-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem;
+    color: #ccc;
+    text-align: right;
+}
+.cart-estimate-label {
+    color: #999;
+}
+.cart-estimate-value {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ---------- PICKUP METHOD ---------- */
+.cart-pickup-wrap {
+    margin-bottom: 12px;
+}
+
+.cart-pickup-wrap > label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gray-text);
+    margin-bottom: 6px;
+}
+
+.cart-pickup-options {
+    display: flex;
+    gap: 10px;
+}
+
+.cart-pickup-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--gray-light);
+    border: 2px solid var(--gray);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all var(--transition);
+    position: relative;
+}
+
+.cart-pickup-option:has(input:checked) {
+    border-color: var(--red);
+    background: #FFF5F5;
+}
+
+.cart-pickup-option input[type="radio"] {
+    accent-color: var(--red);
+}
+
+.cart-pickup-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cart-pickup-label strong {
+    font-size: 0.85rem;
+    color: var(--black);
+}
+
+.cart-pickup-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.cart-pickup-soon {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--white);
+    background: #CC0000;
+    padding: 2px 8px;
+    border-radius: 50px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* ---------- SATURDAY–TUESDAY NOTICE ---------- */
+.policy-notice-saturday {
+    background: #FFFBEA;
+    border-color: #F0DC82;
+    border-left: 4px solid #D4A017;
+}
+
+.policy-notice-saturday svg {
+    color: #B8860B;
+}
+
+.policy-notice-saturday p {
+    color: #5A4010;
+}
+
+.policy-notice-sub {
+    margin-top: 4px !important;
+    font-size: 0.8rem !important;
+    color: #7A5520 !important;
+}
+
 /* ---------- MOBILE CART FAB (floating action button) ---------- */
 .cart-fab {
     display: none;
@@ -1037,6 +1183,10 @@
     }
 
     .cart-payment-options {
+        flex-wrap: wrap;
+    }
+
+    .cart-pickup-options {
         flex-wrap: wrap;
     }
 }

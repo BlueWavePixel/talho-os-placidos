@@ -197,9 +197,13 @@ switch ($action) {
         $preco   = isset($input['preco_kg']) ? floatval($input['preco_kg'])    : null;
         $ativo   = isset($input['ativo'])    ? (bool)$input['ativo']           : true;
         $slug_in = trim($input['slug'] ?? '');
+        $unidade      = trim($input['unidade'] ?? 'kg');
+        $preco_un_min = isset($input['preco_un_min']) ? floatval($input['preco_un_min']) : 0.0;
+        $preco_un_max = isset($input['preco_un_max']) ? floatval($input['preco_un_max']) : 0.0;
 
         if ($nome === '') json_response(['error' => 'Nome obrigatório'], 400);
         if ($cat  === '') json_response(['error' => 'Categoria obrigatória'], 400);
+        if (!in_array($unidade, ['kg', 'un', 'dual'])) json_response(['error' => 'Unidade inválida'], 400);
 
         $data      = read_data();
         $cat_ids   = array_column($data['categorias'], 'id');
@@ -230,6 +234,9 @@ switch ($action) {
                 $p['subcat'] = $subcat;
                 if ($preco !== null) $p['preco_kg'] = round($preco, 2);
                 $p['ativo'] = $ativo;
+                $p['unidade'] = $unidade;
+                $p['preco_un_min'] = round($preco_un_min, 2);
+                $p['preco_un_max'] = round($preco_un_max, 2);
 
                 // Move image if category changed and image is not placeholder
                 if ($old_cat !== $cat && $p['img'] !== 'produtos/placeholder.jpg') {
@@ -270,9 +277,12 @@ switch ($action) {
                 'cat'      => $cat,
                 'subcat'   => $subcat,
                 'img'      => 'produtos/placeholder.jpg',
-                'preco_kg' => $preco !== null ? round($preco, 2) : 0.0,
-                'ativo'    => $ativo,
-                'ordem'    => $max_ordem + 1,
+                'preco_kg'     => $preco !== null ? round($preco, 2) : 0.0,
+                'unidade'      => $unidade,
+                'preco_un_min' => round($preco_un_min, 2),
+                'preco_un_max' => round($preco_un_max, 2),
+                'ativo'        => $ativo,
+                'ordem'        => $max_ordem + 1,
             ];
 
             write_data($data);
@@ -366,9 +376,16 @@ switch ($action) {
         foreach ($data['produtos'] as &$p) {
             $slug = $p['slug'];
             if (!array_key_exists($slug, $input)) continue;
-            $preco = floatval($input[$slug]);
-            if ($preco < 0) $preco = 0;
-            $p['preco_kg'] = round($preco, 2);
+            $prices = $input[$slug];
+            if (is_array($prices)) {
+                if (isset($prices['preco_kg'])) $p['preco_kg'] = round(max(0, floatval($prices['preco_kg'])), 2);
+                if (isset($prices['preco_un_min'])) $p['preco_un_min'] = round(max(0, floatval($prices['preco_un_min'])), 2);
+                if (isset($prices['preco_un_max'])) $p['preco_un_max'] = round(max(0, floatval($prices['preco_un_max'])), 2);
+            } else {
+                // Backwards compatible: plain number = preco_kg
+                $preco = max(0, floatval($prices));
+                $p['preco_kg'] = round($preco, 2);
+            }
             $count++;
         }
         unset($p);

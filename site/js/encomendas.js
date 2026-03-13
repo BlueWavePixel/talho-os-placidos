@@ -14,82 +14,12 @@
     var SUBCAT_LABELS = {};
     var CATEGORY_EMOJI = {};
 
-    /* ---- Unidade base: 'un' = só unidade, 'kg' = só kg, 'dual' = ambos un + kg ---- */
-    /* SYNC: This product list is duplicated in admin.html and encomendas.js — update both when changing products */
-    var UNIT_CFG = {
-        /* Novilho */
-        'bife-de-novilho': 'dual',
-        'costoleta-de-novilho': 'dual',
-        'rabo-de-boi': 'dual',
-        'mao-de-vaca': 'dual',
-        'hamburguer-de-novilho': 'dual',
-        'popietes-de-novilho': 'un',
-        'entremeada-de-novilho': 'dual',
-        'lombo-de-novilho': 'kg',
-        'escalopes-de-novilho': 'kg',
-        'strogonoff-de-novilho': 'kg',
-        /* Porco */
-        'bife-de-porco': 'dual',
-        'costoleta-do-pe': 'dual',
-        'costoleta-do-fundo': 'dual',
-        'chispe-da-mao': 'dual',
-        'salsicha-fresca': 'dual',
-        'orelha-de-porco': 'dual',
-        'bochechas-de-porco': 'dual',
-        'queixadas-de-porco': 'dual',
-        'rabo-de-porco': 'dual',
-        'figado-de-porco': 'dual',
-        'popietes-de-porco': 'un',
-        'hamburguer-de-porco': 'dual',
-        'hamburguer-misto': 'dual',
-        'espetadas-de-porco-com-bacon': 'dual',
-        'almondegas': 'dual',
-        'salame-de-carne-com-queijo-e-bacon': 'un',
-        'lombinho-de-porco': 'dual',
-        'tiras-de-entrecosto': 'dual',
-        'entrecosto-a-italiana': 'kg',
-        'costoleta-do-lombo': 'dual',
-        'lombo-recheado': 'un',
-        'strogonoff-de-porco': 'kg',
-        /* Aves */
-        'frango-do-campo': 'un',
-        'frango': 'un',
-        'galinha-grande': 'un',
-        'peito-de-frango': 'dual',
-        'pernas-de-frango': 'dual',
-        'pernas-de-frango-recheadas-com-farinheira': 'un',
-        'popietes-de-frango': 'un',
-        'hamburguer-de-frango': 'dual',
-        'panados-de-frango': 'un',
-        'folhados-de-frango': 'un',
-        'strogonoff-de-frango': 'kg',
-        'perna-de-peru': 'un',
-        'bife-de-peru': 'dual',
-        'popietes-de-peru': 'un',
-        'espetadas-de-peru': 'dual',
-        'hamburguer-de-peru': 'dual',
-        'strogonoff-de-peru': 'kg',
-        /* Cabrito */
-        'cabrito-inteiro': 'un',
-        'metades-de-cabrito': 'un',
-        /* Borrego */
-        'borrego-inteiro': 'un',
-        'metades-de-borrego': 'un',
-        'quartos-de-borrego': 'un',
-        /* Coelho */
-        'coelho-pequeno': 'un',
-        /* Enchidos */
-        'farinheira': 'un',
-        'morcela-alentejana': 'un',
-        'chourico-alentejano': 'un',
-        'morcela-de-assar': 'un',
-        'chourico-alentejano-especial': 'un',
-        'chourico-corrente': 'un',
-        'alheira-de-mirandela': 'un',
-        'chourico-de-sangue': 'dual'
-    };
-
-    function unitType(slug) { return UNIT_CFG[slug] || 'kg'; }
+    function unitType(slug) {
+        for (var i = 0; i < PRODUCTS.length; i++) {
+            if (PRODUCTS[i].slug === slug) return PRODUCTS[i].unidade || 'kg';
+        }
+        return 'kg';
+    }
 
     function loadProdutos(cb) {
         var isSeasonalPreview = window.location.search.indexOf('seasonal=1') !== -1;
@@ -164,7 +94,7 @@
                 lastSubcat = '';
             }
 
-            var ut = unitType(p.slug);
+            var ut = p.unidade || 'kg';
             var controls = '';
 
             if (ut === 'dual') {
@@ -195,10 +125,28 @@
                     '</div>';
             }
 
-            var pVal = p.preco_kg || 0;
-            var priceHtml = pVal > 0
-                ? '<div class="order-product-price">' + pVal.toFixed(2) + ' \u20ac/kg</div>'
-                : '<div class="order-product-price price-consulta">Pre\u00e7o sob consulta</div>';
+            var priceHtml = '';
+            var hasPriceKg = (ut === 'kg' || ut === 'dual') && p.preco_kg > 0;
+            var hasPriceUn = (ut === 'un' || ut === 'dual') && (p.preco_un_min > 0 || p.preco_un_max > 0);
+
+            if (hasPriceKg || hasPriceUn) {
+                priceHtml = '<div class="order-product-price">';
+                var parts = [];
+                if (hasPriceKg) {
+                    parts.push(p.preco_kg.toFixed(2) + ' \u20ac/kg');
+                }
+                if (hasPriceUn) {
+                    if (p.preco_un_min === p.preco_un_max || !p.preco_un_max) {
+                        parts.push((p.preco_un_min || 0).toFixed(2) + ' \u20ac/un');
+                    } else {
+                        parts.push((p.preco_un_min || 0).toFixed(2) + '\u2013' + (p.preco_un_max || 0).toFixed(2) + ' \u20ac/un');
+                    }
+                }
+                priceHtml += parts.join(' \u00b7 ');
+                priceHtml += '</div>';
+            } else {
+                priceHtml = '<div class="order-product-price price-consulta">Pre\u00e7o sob consulta</div>';
+            }
 
             html += '<div class="order-product" data-category="' + p.cat + '" data-subcat="' + (p.subcat || '') + '" data-slug="' + p.slug + '" data-name="' + p.nome.toLowerCase() + '">' +
                 '<img class="order-product-img" src="assets/images/' + p.img + '" alt="' + p.nome + '" loading="lazy">' +
@@ -277,6 +225,42 @@
             '</div>';
         }
 
+        // Calculate estimated total
+        var totalMin = 0;
+        var totalMax = 0;
+        var hasEstimate = false;
+
+        for (var s in cart) {
+            var ci = cart[s];
+            if (!cartHasItems(s)) continue;
+            var product = PRODUCTS.find(function(p) { return p.slug === s; });
+            if (!product) continue;
+            var ut = product.unidade || 'kg';
+
+            if (ci.kg > 0 && product.preco_kg > 0) {
+                var kgTotal = ci.kg * product.preco_kg;
+                totalMin += kgTotal;
+                totalMax += kgTotal;
+                hasEstimate = true;
+            }
+            if (ci.un > 0 && (product.preco_un_min > 0 || product.preco_un_max > 0)) {
+                totalMin += ci.un * (product.preco_un_min || 0);
+                totalMax += ci.un * (product.preco_un_max || product.preco_un_min || 0);
+                hasEstimate = true;
+            }
+        }
+
+        if (hasEstimate) {
+            html += '<div class="cart-estimate">';
+            html += '<span class="cart-estimate-label">Estimativa:</span> ';
+            if (Math.abs(totalMin - totalMax) < 0.01) {
+                html += '<span class="cart-estimate-value">' + totalMin.toFixed(2) + ' \u20ac</span>';
+            } else {
+                html += '<span class="cart-estimate-value">' + totalMin.toFixed(2) + ' \u20ac \u2014 ' + totalMax.toFixed(2) + ' \u20ac</span>';
+            }
+            html += '</div>';
+        }
+
         cartItems.innerHTML = html;
     }
 
@@ -328,10 +312,45 @@
 
         if (note) msg += '\nObserva\u00e7\u00f5es: ' + note;
 
+        var totalMin = 0;
+        var totalMax = 0;
+        var hasEstimate = false;
+
+        for (var slug2 in cart) {
+            var c2 = cart[slug2];
+            if (!cartHasItems(slug2)) continue;
+            var prod2 = PRODUCTS.find(function(p) { return p.slug === slug2; });
+            if (!prod2) continue;
+            if (c2.kg > 0 && prod2.preco_kg > 0) {
+                totalMin += c2.kg * prod2.preco_kg;
+                totalMax += c2.kg * prod2.preco_kg;
+                hasEstimate = true;
+            }
+            if (c2.un > 0 && (prod2.preco_un_min > 0 || prod2.preco_un_max > 0)) {
+                totalMin += c2.un * (prod2.preco_un_min || 0);
+                totalMax += c2.un * (prod2.preco_un_max || prod2.preco_un_min || 0);
+                hasEstimate = true;
+            }
+        }
+
+        if (hasEstimate) {
+            msg += '\n';
+            if (Math.abs(totalMin - totalMax) < 0.01) {
+                msg += 'Estimativa: ' + totalMin.toFixed(2) + ' \u20ac';
+            } else {
+                msg += 'Estimativa: ' + totalMin.toFixed(2) + ' \u20ac \u2014 ' + totalMax.toFixed(2) + ' \u20ac';
+            }
+        }
+
         var paymentEl = document.querySelector('input[name="payment-method"]:checked');
         var payment = paymentEl ? paymentEl.value : 'dinheiro';
         var paymentLabel = payment === 'mb' ? 'Multibanco (MB)' : 'Dinheiro';
         msg += '\n\nPagamento: ' + paymentLabel;
+
+        var pickupEl = document.querySelector('input[name="pickup-method"]:checked');
+        var pickup = pickupEl ? pickupEl.value : 'loja';
+        var pickupLabel = pickup === 'domicilio' ? 'Entrega ao domic\u00edlio' : 'Recolha em loja';
+        msg += '\nRecolha: ' + pickupLabel;
 
         if (orderType === '48h') {
             msg += '\n\nEstou ciente de que os pre\u00e7os podem sofrer altera\u00e7\u00f5es devido aos fornecedores.';
