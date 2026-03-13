@@ -1,3 +1,7 @@
+# Upload limits
+php_value upload_max_filesize 6M
+php_value post_max_size 7M
+
 # Páginas de erro personalizadas
 ErrorDocument 400 /400.html
 ErrorDocument 401 /401.html

@@ -1,14 +1,14 @@
 <?php
 /**
  * API — Os Plácidos Admin
- * Endpoints: login, logout, precos (read), guardar (write)
+ * Endpoints: login, logout, status, produtos (read/write), categorias (read/write), upload-imagem
  */
 
 ini_set('serialize_precision', 14);
 ini_set('precision', 14);
 ini_set('session.gc_maxlifetime', 7200);
 session_set_cookie_params([
-    'lifetime' => 7200, // 2 hours
+    'lifetime' => 7200,
     'httponly'  => true,
     'samesite'  => 'Strict',
     'secure'   => isset($_SERVER['HTTPS']),
@@ -18,15 +18,17 @@ session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 /* ---- Config ---- */
-define('ADMIN_USER', 'vitorplacido');
-define('ADMIN_HASH', '$2y$12$oGtNcLmi3E8A1Q91jzfOZeDpTNhdvCoinLviigHHgDnTu.Xa95Nhm');
-define('CATALOGO_FILE', __DIR__ . '/catalogo.json');
-define('BACKUP_FILE',   __DIR__ . '/catalogo.backup.json');
-define('ATTEMPTS_FILE', __DIR__ . '/login_attempts.json');
-define('MAX_ATTEMPTS',  5);
-define('LOCKOUT_MINS',  15);
+define('ADMIN_USER',      'vitorplacido');
+define('ADMIN_HASH',      '$2y$12$oGtNcLmi3E8A1Q91jzfOZeDpTNhdvCoinLviigHHgDnTu.Xa95Nhm');
+define('DATA_FILE',       __DIR__ . '/produtos.json');
+define('BACKUP_FILE',     __DIR__ . '/produtos.backup.json');
+define('ATTEMPTS_FILE',   __DIR__ . '/login_attempts.json');
+define('IMAGES_DIR',      __DIR__ . '/assets/images/produtos/');
+define('MAX_ATTEMPTS',    5);
+define('LOCKOUT_MINS',    15);
+define('MAX_UPLOAD_SIZE', 5 * 1024 * 1024);
 
-/* ---- Helpers ---- */
+/* ---- Auth helpers ---- */
 function json_response($data, $code = 200) {
     http_response_code($code);
     echo json_encode($data, JSON_UNESCAPED_UNICODE);
@@ -92,16 +94,48 @@ function verify_csrf() {
     }
 }
 
-function read_catalogo() {
-    if (!file_exists(CATALOGO_FILE)) return [];
-    $data = json_decode(file_get_contents(CATALOGO_FILE), true);
-    return is_array($data) ? $data : [];
+/* ---- Data helpers ---- */
+function read_data() {
+    if (!file_exists(DATA_FILE)) return ['categorias' => [], 'produtos' => []];
+    $data = json_decode(file_get_contents(DATA_FILE), true);
+    if (!is_array($data)) return ['categorias' => [], 'produtos' => []];
+    if (!isset($data['categorias'])) $data['categorias'] = [];
+    if (!isset($data['produtos']))   $data['produtos']   = [];
+    return $data;
+}
+
+function write_data($data) {
+    if (file_exists(DATA_FILE)) {
+        copy(DATA_FILE, BACKUP_FILE);
+    }
+    $ok = file_put_contents(DATA_FILE, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+    if ($ok === false) json_response(['error' => 'Erro ao guardar ficheiro'], 500);
+}
+
+function slugify($text) {
+    $text = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $text);
+    $text = strtolower($text);
+    $text = preg_replace('/[^a-z0-9\s\-]/', '', $text);
+    $text = preg_replace('/[\s\-]+/', '-', $text);
+    $text = trim($text, '-');
+    return $text;
+}
+
+function unique_slug($base, $existing) {
+    if (!in_array($base, $existing)) return $base;
+    $i = 2;
+    while (in_array($base . '-' . $i, $existing)) {
+        $i++;
+    }
+    return $base . '-' . $i;
 }
 
 /* ---- Routing ---- */
 $action = $_GET['action'] ?? '';
 
 switch ($action) {
+
+    /* ===================== AUTH ===================== */
 
     case 'login':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
@@ -122,47 +156,511 @@ switch ($action) {
         json_response(['ok' => true]);
         break;
 
-    case 'precos':
-        json_response(read_catalogo());
+    case 'status':
+        json_response(['authed' => is_authed(), 'csrf_token' => is_authed() ? get_csrf_token() : null]);
         break;
 
-    case 'guardar':
+    /* ===================== READ PRODUCTS ===================== */
+
+    case 'produtos':
+        // PUBLIC: return only visible categories + active products
+        // ?all=1 returns everything (for seasonal preview)
+        $all  = ($_GET['all'] ?? '') === '1';
+        $data = read_data();
+
+        if ($all) {
+            json_response($data);
+        }
+
+        $cats = array_values(array_filter($data['categorias'], fn($c) => !empty($c['visivel'])));
+        $visible_ids = array_column($cats, 'id');
+        $prods = array_values(array_filter($data['produtos'], fn($p) => !empty($p['ativo']) && in_array($p['cat'], $visible_ids)));
+
+        json_response(['categorias' => $cats, 'produtos' => $prods]);
+        break;
+
+    case 'produtos-admin':
+        require_auth();
+        json_response(read_data());
+        break;
+
+    /* ===================== PRODUCT CRUD ===================== */
+
+    case 'produto-guardar':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
         require_auth();
         verify_csrf();
 
-        $input = file_get_contents('php://input');
-        $data = json_decode($input, true);
-        if (!is_array($data)) json_response(['error' => 'Dados inválidos'], 400);
+        $input = json_decode(file_get_contents('php://input'), true);
+        if (!is_array($input)) json_response(['error' => 'Dados inválidos'], 400);
 
-        $clean = [];
-        foreach ($data as $slug => $entry) {
-            if (!is_string($slug) || !preg_match('/^[a-z0-9\-]+$/', $slug)) continue;
-            $preco_kg = isset($entry['preco_kg']) ? floatval($entry['preco_kg']) : 0;
-            $preco_un = isset($entry['preco_un']) ? floatval($entry['preco_un']) : 0;
-            $ativo    = isset($entry['ativo']) ? (bool)$entry['ativo'] : true;
-            if ($preco_kg < 0) $preco_kg = 0;
-            if ($preco_un < 0) $preco_un = 0;
-            $clean[$slug] = [
-                'preco_kg' => round($preco_kg, 2),
-                'preco_un' => round($preco_un, 2),
+        $nome  = trim($input['nome'] ?? '');
+        $cat   = trim($input['cat']  ?? '');
+        $subcat  = isset($input['subcat'])   ? (trim($input['subcat']) ?: null) : null;
+        $preco   = isset($input['preco_kg']) ? floatval($input['preco_kg'])    : null;
+        $ativo   = isset($input['ativo'])    ? (bool)$input['ativo']           : true;
+        $slug_in = trim($input['slug'] ?? '');
+
+        if ($nome === '') json_response(['error' => 'Nome obrigatório'], 400);
+        if ($cat  === '') json_response(['error' => 'Categoria obrigatória'], 400);
+
+        $data      = read_data();
+        $cat_ids   = array_column($data['categorias'], 'id');
+        $subcat_ids = [];
+        foreach ($data['categorias'] as $c) {
+            foreach (($c['subcategorias'] ?? []) as $s) {
+                $subcat_ids[] = $s['id'];
+            }
+        }
+
+        if (!in_array($cat, $cat_ids)) json_response(['error' => 'Categoria inválida'], 400);
+        if ($subcat !== null && !in_array($subcat, $subcat_ids)) json_response(['error' => 'Subcategoria inválida'], 400);
+
+        $existing_slugs = array_column($data['produtos'], 'slug');
+
+        $is_edit = $slug_in !== '' && in_array($slug_in, $existing_slugs);
+
+        if ($is_edit) {
+            // Validate slug format
+            if (!preg_match('/^[a-z0-9\-]+$/', $slug_in)) json_response(['error' => 'Slug inválido'], 400);
+
+            foreach ($data['produtos'] as &$p) {
+                if ($p['slug'] !== $slug_in) continue;
+
+                $old_cat = $p['cat'];
+                $p['nome']  = $nome;
+                $p['cat']   = $cat;
+                $p['subcat'] = $subcat;
+                if ($preco !== null) $p['preco_kg'] = round($preco, 2);
+                $p['ativo'] = $ativo;
+
+                // Move image if category changed and image is not placeholder
+                if ($old_cat !== $cat && $p['img'] !== 'produtos/placeholder.jpg') {
+                    $old_img_path = __DIR__ . '/assets/images/' . $p['img'];
+                    $new_img_name = basename($p['img']);
+                    $new_dir      = IMAGES_DIR . $cat . '/';
+                    if (!is_dir($new_dir)) mkdir($new_dir, 0755, true);
+                    $new_img_path = $new_dir . $new_img_name;
+                    if (file_exists($old_img_path)) {
+                        rename($old_img_path, $new_img_path);
+                    }
+                    $p['img'] = 'produtos/' . $cat . '/' . $new_img_name;
+                }
+                break;
+            }
+            unset($p);
+
+            write_data($data);
+            json_response(['ok' => true, 'slug' => $slug_in]);
+
+        } else {
+            // New product
+            $base_slug = slugify($nome);
+            if ($base_slug === '') json_response(['error' => 'Não foi possível gerar slug a partir do nome'], 400);
+            $slug = unique_slug($base_slug, $existing_slugs);
+
+            // ordem = max+1 within same category
+            $max_ordem = 0;
+            foreach ($data['produtos'] as $p) {
+                if ($p['cat'] === $cat && $p['ordem'] > $max_ordem) {
+                    $max_ordem = $p['ordem'];
+                }
+            }
+
+            $data['produtos'][] = [
+                'slug'     => $slug,
+                'nome'     => $nome,
+                'cat'      => $cat,
+                'subcat'   => $subcat,
+                'img'      => 'produtos/placeholder.jpg',
+                'preco_kg' => $preco !== null ? round($preco, 2) : 0.0,
                 'ativo'    => $ativo,
+                'ordem'    => $max_ordem + 1,
             ];
+
+            write_data($data);
+            json_response(['ok' => true, 'slug' => $slug]);
         }
-
-        if (file_exists(CATALOGO_FILE)) {
-            copy(CATALOGO_FILE, BACKUP_FILE);
-        }
-
-        $ok = file_put_contents(CATALOGO_FILE, json_encode($clean, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
-        if ($ok === false) json_response(['error' => 'Erro ao guardar ficheiro'], 500);
-
-        json_response(['ok' => true, 'count' => count($clean)]);
         break;
 
-    case 'status':
-        json_response(['authed' => is_authed(), 'csrf_token' => is_authed() ? get_csrf_token() : null]);
+    case 'produto-apagar':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+        require_auth();
+        verify_csrf();
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $slug  = trim($input['slug'] ?? '');
+        if (!preg_match('/^[a-z0-9\-]+$/', $slug)) json_response(['error' => 'Slug inválido'], 400);
+
+        $data = read_data();
+        $found = false;
+        $img_to_delete = null;
+
+        foreach ($data['produtos'] as $key => $p) {
+            if ($p['slug'] === $slug) {
+                $found = true;
+                if ($p['img'] !== 'produtos/placeholder.jpg') {
+                    $img_to_delete = __DIR__ . '/assets/images/' . $p['img'];
+                }
+                array_splice($data['produtos'], $key, 1);
+                break;
+            }
+        }
+
+        if (!$found) json_response(['error' => 'Produto não encontrado'], 404);
+
+        write_data($data);
+
+        if ($img_to_delete && file_exists($img_to_delete)) {
+            unlink($img_to_delete);
+        }
+
+        json_response(['ok' => true]);
         break;
+
+    case 'produtos-ordem':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+        require_auth();
+        verify_csrf();
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $slugs = $input['slugs'] ?? null;
+        if (!is_array($slugs)) json_response(['error' => 'slugs deve ser array'], 400);
+
+        $data = read_data();
+        $slug_map = [];
+        foreach ($data['produtos'] as $p) {
+            $slug_map[$p['slug']] = true;
+        }
+
+        foreach ($slugs as $s) {
+            if (!preg_match('/^[a-z0-9\-]+$/', $s)) json_response(['error' => 'Slug inválido: ' . $s], 400);
+            if (!isset($slug_map[$s])) json_response(['error' => 'Produto não encontrado: ' . $s], 404);
+        }
+
+        // Build ordem by position in slugs array
+        $ordem_map = [];
+        foreach ($slugs as $pos => $s) {
+            $ordem_map[$s] = $pos + 1;
+        }
+
+        foreach ($data['produtos'] as &$p) {
+            if (isset($ordem_map[$p['slug']])) {
+                $p['ordem'] = $ordem_map[$p['slug']];
+            }
+        }
+        unset($p);
+
+        write_data($data);
+        json_response(['ok' => true]);
+        break;
+
+    case 'guardar-precos':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+        require_auth();
+        verify_csrf();
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        if (!is_array($input)) json_response(['error' => 'Dados inválidos'], 400);
+
+        $data  = read_data();
+        $count = 0;
+
+        foreach ($data['produtos'] as &$p) {
+            $slug = $p['slug'];
+            if (!array_key_exists($slug, $input)) continue;
+            $preco = floatval($input[$slug]);
+            if ($preco < 0) $preco = 0;
+            $p['preco_kg'] = round($preco, 2);
+            $count++;
+        }
+        unset($p);
+
+        write_data($data);
+        json_response(['ok' => true, 'count' => $count]);
+        break;
+
+    /* ===================== CATEGORY CRUD ===================== */
+
+    case 'categoria-guardar':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+        require_auth();
+        verify_csrf();
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        if (!is_array($input)) json_response(['error' => 'Dados inválidos'], 400);
+
+        $id_in    = trim($input['id']    ?? '');
+        $nome     = trim($input['nome']  ?? '');
+        $emoji    = $input['emoji']      ?? null;
+        $sazonal  = isset($input['sazonal'])  ? (bool)$input['sazonal']  : false;
+        $visivel  = isset($input['visivel'])  ? (bool)$input['visivel']  : true;
+        $subcats  = isset($input['subcategorias']) && is_array($input['subcategorias'])
+                        ? $input['subcategorias'] : null;
+
+        if ($nome === '') json_response(['error' => 'Nome obrigatório'], 400);
+
+        $data    = read_data();
+        $cat_ids = array_column($data['categorias'], 'id');
+
+        $is_edit = $id_in !== '' && in_array($id_in, $cat_ids);
+
+        if ($is_edit) {
+            if (!preg_match('/^[a-z0-9\-]+$/', $id_in)) json_response(['error' => 'ID inválido'], 400);
+
+            foreach ($data['categorias'] as &$c) {
+                if ($c['id'] !== $id_in) continue;
+
+                $c['nome']    = $nome;
+                if ($emoji !== null) $c['emoji'] = $emoji;
+                $c['sazonal'] = $sazonal;
+                $c['visivel'] = $visivel;
+
+                if ($subcats !== null) {
+                    // Validate that removed subcats have no products
+                    $existing_subcat_ids = array_column($c['subcategorias'] ?? [], 'id');
+                    $new_subcat_ids      = array_column($subcats, 'id');
+                    $removed = array_diff($existing_subcat_ids, $new_subcat_ids);
+
+                    foreach ($removed as $removed_id) {
+                        foreach ($data['produtos'] as $p) {
+                            if ($p['subcat'] === $removed_id) {
+                                json_response(['error' => 'Não é possível remover subcategoria com produtos: ' . $removed_id], 400);
+                            }
+                        }
+                    }
+                    $c['subcategorias'] = $subcats;
+                }
+                break;
+            }
+            unset($c);
+
+            write_data($data);
+            json_response(['ok' => true, 'id' => $id_in]);
+
+        } else {
+            // New category
+            $base_id = slugify($nome);
+            if ($base_id === '') json_response(['error' => 'Não foi possível gerar ID a partir do nome'], 400);
+            $cat_id = unique_slug($base_id, $cat_ids);
+
+            $max_ordem = 0;
+            foreach ($data['categorias'] as $c) {
+                if ($c['ordem'] > $max_ordem) $max_ordem = $c['ordem'];
+            }
+
+            $data['categorias'][] = [
+                'id'            => $cat_id,
+                'nome'          => $nome,
+                'emoji'         => $emoji ?? '',
+                'ordem'         => $max_ordem + 1,
+                'sazonal'       => $sazonal,
+                'visivel'       => $visivel,
+                'subcategorias' => $subcats ?? [],
+            ];
+
+            // Create image directory
+            $img_dir = IMAGES_DIR . $cat_id . '/';
+            if (!is_dir($img_dir)) mkdir($img_dir, 0755, true);
+
+            write_data($data);
+            json_response(['ok' => true, 'id' => $cat_id]);
+        }
+        break;
+
+    case 'categoria-apagar':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+        require_auth();
+        verify_csrf();
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $id    = trim($input['id'] ?? '');
+        if (!preg_match('/^[a-z0-9\-]+$/', $id)) json_response(['error' => 'ID inválido'], 400);
+
+        $data  = read_data();
+        $found = false;
+
+        foreach ($data['categorias'] as $c) {
+            if ($c['id'] === $id) { $found = true; break; }
+        }
+        if (!$found) json_response(['error' => 'Categoria não encontrada'], 404);
+
+        // Fail if any products belong to this category
+        foreach ($data['produtos'] as $p) {
+            if ($p['cat'] === $id) {
+                json_response(['error' => 'Não é possível apagar categoria com produtos'], 400);
+            }
+        }
+
+        $data['categorias'] = array_values(array_filter($data['categorias'], fn($c) => $c['id'] !== $id));
+        write_data($data);
+
+        // Remove empty image directory
+        $img_dir = IMAGES_DIR . $id . '/';
+        if (is_dir($img_dir)) {
+            $files = array_diff(scandir($img_dir), ['.', '..']);
+            if (count($files) === 0) rmdir($img_dir);
+        }
+
+        json_response(['ok' => true]);
+        break;
+
+    case 'categorias-ordem':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+        require_auth();
+        verify_csrf();
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $ids   = $input['ids'] ?? null;
+        if (!is_array($ids)) json_response(['error' => 'ids deve ser array'], 400);
+
+        $data    = read_data();
+        $cat_ids = array_column($data['categorias'], 'id');
+
+        foreach ($ids as $cid) {
+            if (!preg_match('/^[a-z0-9\-]+$/', $cid)) json_response(['error' => 'ID inválido: ' . $cid], 400);
+            if (!in_array($cid, $cat_ids)) json_response(['error' => 'Categoria não encontrada: ' . $cid], 404);
+        }
+
+        $ordem_map = [];
+        foreach ($ids as $pos => $cid) {
+            $ordem_map[$cid] = $pos + 1;
+        }
+
+        foreach ($data['categorias'] as &$c) {
+            if (isset($ordem_map[$c['id']])) {
+                $c['ordem'] = $ordem_map[$c['id']];
+            }
+        }
+        unset($c);
+
+        write_data($data);
+        json_response(['ok' => true]);
+        break;
+
+    case 'categoria-visibilidade':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+        require_auth();
+        verify_csrf();
+
+        $input   = json_decode(file_get_contents('php://input'), true);
+        $id      = trim($input['id'] ?? '');
+        $visivel = isset($input['visivel']) ? (bool)$input['visivel'] : null;
+
+        if (!preg_match('/^[a-z0-9\-]+$/', $id)) json_response(['error' => 'ID inválido'], 400);
+        if ($visivel === null) json_response(['error' => 'visivel obrigatório'], 400);
+
+        $data  = read_data();
+        $found = false;
+
+        foreach ($data['categorias'] as &$c) {
+            if ($c['id'] === $id) {
+                $c['visivel'] = $visivel;
+                $found = true;
+                break;
+            }
+        }
+        unset($c);
+
+        if (!$found) json_response(['error' => 'Categoria não encontrada'], 404);
+
+        write_data($data);
+        json_response(['ok' => true]);
+        break;
+
+    /* ===================== IMAGE UPLOAD ===================== */
+
+    case 'upload-imagem':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+        require_auth();
+        verify_csrf();
+
+        $slug = trim($_POST['slug'] ?? '');
+        if (!preg_match('/^[a-z0-9\-]+$/', $slug)) json_response(['error' => 'Slug inválido'], 400);
+
+        if (!isset($_FILES['file']) || $_FILES['file']['error'] !== UPLOAD_ERR_OK) {
+            $err = $_FILES['file']['error'] ?? -1;
+            json_response(['error' => 'Erro no upload: código ' . $err], 400);
+        }
+
+        if ($_FILES['file']['size'] > MAX_UPLOAD_SIZE) {
+            json_response(['error' => 'Ficheiro demasiado grande (máx. 5MB)'], 400);
+        }
+
+        // MIME validation via getimagesize (not trusting Content-Type)
+        $img_info = @getimagesize($_FILES['file']['tmp_name']);
+        if (!$img_info) json_response(['error' => 'Ficheiro não é uma imagem válida'], 400);
+
+        $allowed_mime = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!in_array($img_info['mime'], $allowed_mime)) {
+            json_response(['error' => 'Tipo de imagem não permitido. Use JPG, PNG ou WebP'], 400);
+        }
+
+        // Find the product to get its category
+        $data  = read_data();
+        $prod  = null;
+        $p_idx = null;
+        foreach ($data['produtos'] as $i => $p) {
+            if ($p['slug'] === $slug) { $prod = $p; $p_idx = $i; break; }
+        }
+        if ($prod === null) json_response(['error' => 'Produto não encontrado'], 404);
+
+        $cat     = $prod['cat'];
+        $img_dir = IMAGES_DIR . $cat . '/';
+        if (!is_dir($img_dir)) mkdir($img_dir, 0755, true);
+
+        $dest_path = $img_dir . $slug . '.jpg';
+        $dest_rel  = 'produtos/' . $cat . '/' . $slug . '.jpg';
+
+        // Load source image via GD
+        switch ($img_info['mime']) {
+            case 'image/jpeg': $src = imagecreatefromjpeg($_FILES['file']['tmp_name']); break;
+            case 'image/png':  $src = imagecreatefrompng($_FILES['file']['tmp_name']); break;
+            case 'image/webp': $src = imagecreatefromwebp($_FILES['file']['tmp_name']); break;
+            default: json_response(['error' => 'Formato de imagem não suportado'], 400);
+        }
+
+        if (!$src) json_response(['error' => 'Não foi possível processar a imagem'], 500);
+
+        $orig_w = imagesx($src);
+        $orig_h = imagesy($src);
+        $target = 400;
+
+        // Crop center to square, then resize to 400x400
+        $min_dim = min($orig_w, $orig_h);
+        $src_x   = (int)(($orig_w - $min_dim) / 2);
+        $src_y   = (int)(($orig_h - $min_dim) / 2);
+
+        $dst = imagecreatetruecolor($target, $target);
+
+        // Preserve background for PNG transparency
+        $bg = imagecolorallocate($dst, 255, 255, 255);
+        imagefilledrectangle($dst, 0, 0, $target, $target, $bg);
+
+        imagecopyresampled($dst, $src, 0, 0, $src_x, $src_y, $target, $target, $min_dim, $min_dim);
+        imagedestroy($src);
+
+        // Remove old image if different path
+        $old_img = $prod['img'];
+        if ($old_img !== 'produtos/placeholder.jpg' && $old_img !== $dest_rel) {
+            $old_abs = __DIR__ . '/assets/images/' . $old_img;
+            if (file_exists($old_abs)) unlink($old_abs);
+        }
+
+        // Save as JPEG quality 85
+        $saved = imagejpeg($dst, $dest_path, 85);
+        imagedestroy($dst);
+
+        if (!$saved) json_response(['error' => 'Não foi possível guardar a imagem'], 500);
+
+        // Update product img path in JSON
+        $data['produtos'][$p_idx]['img'] = $dest_rel;
+        write_data($data);
+
+        json_response(['ok' => true, 'img' => $dest_rel]);
+        break;
+
+    /* ===================== DEFAULT ===================== */
 
     default:
         json_response(['error' => 'Ação desconhecida'], 400);
