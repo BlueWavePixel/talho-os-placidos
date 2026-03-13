@@ -13,7 +13,7 @@
 
     <style>
         /* ========================================
-           ADMIN — OS PLÁCIDOS
+           ADMIN SPA — OS PLÁCIDOS
            ======================================== */
 
         /* ---------- RESET & BASE ---------- */
@@ -24,1160 +24,2040 @@
         }
 
         :root {
-            --black: #1A1A1A;
+            --bg: #0d0d0d;
+            --card: #1a1a1a;
+            --card-hover: #222222;
             --red: #CC0000;
             --red-dark: #A30000;
             --white: #FFFFFF;
-            --gray-light: #F5F3F0;
-            --gray: #E8E4E0;
-            --gray-text: #666666;
+            --gray: #999999;
+            --gray-light: #666666;
+            --border: #333333;
+            --success: #2ecc40;
+            --error: #CC0000;
             --font-display: 'Playfair Display', Georgia, serif;
             --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.15);
             --radius: 8px;
-            --transition: 0.3s ease;
+            --transition: 0.2s ease;
+            --sidebar-w: 200px;
+            --header-h: 60px;
         }
 
         html { scroll-behavior: smooth; }
 
         body {
             font-family: var(--font-body);
-            font-size: 16px;
-            line-height: 1.6;
-            color: var(--black);
-            background: var(--gray-light);
-            -webkit-font-smoothing: antialiased;
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--white);
+            background: var(--bg);
             min-height: 100vh;
         }
 
-        img { max-width: 100%; height: auto; display: block; }
-        a { text-decoration: none; color: inherit; }
+        a { color: var(--red); text-decoration: none; }
+        a:hover { text-decoration: underline; }
 
-        /* ========================================
-           LOGIN VIEW
-           ======================================== */
+        /* ---------- SCROLLBAR ---------- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gray-light); }
+
+        /* ---------- LOGIN ---------- */
         #login-view {
-            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--black);
-            padding: 24px;
+            min-height: 100vh;
+            padding: 20px;
         }
 
-        #login-view.hidden { display: none; }
-
-        .login-card {
-            background: var(--white);
-            border-radius: 16px;
-            padding: 48px 40px;
+        .login-box {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 40px;
             width: 100%;
             max-width: 400px;
-            box-shadow: var(--shadow-lg);
             text-align: center;
         }
 
-        .login-logo-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 32px;
+        .login-box img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 16px;
+            border-radius: 50%;
         }
 
-        .login-logo-wrap img {
-            height: 50px;
-            width: auto;
-        }
-
-        .login-logo-wrap h1 {
+        .login-box h1 {
             font-family: var(--font-display);
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--black);
-            line-height: 1.3;
-            text-align: left;
-        }
-
-        .login-divider {
-            width: 40px;
-            height: 3px;
-            background: var(--red);
-            margin: 0 auto 28px;
-            border-radius: 2px;
-        }
-
-        .login-form label {
-            display: block;
-            text-align: left;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--gray-text);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-size: 24px;
             margin-bottom: 8px;
         }
 
-        .login-form input[type="text"],
-        .login-form input[type="password"] {
-            width: 100%;
-            padding: 14px 16px;
-            font-family: var(--font-body);
-            font-size: 1rem;
-            border: 2px solid var(--gray);
-            border-radius: var(--radius);
-            outline: none;
-            transition: border-color var(--transition);
+        .login-box p {
+            color: var(--gray);
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .login-box .form-group {
             margin-bottom: 16px;
-            background: var(--white);
-            color: var(--black);
+            text-align: left;
         }
 
-        .login-form input[type="text"]:focus,
-        .login-form input[type="password"]:focus {
-            border-color: var(--black);
+        .login-box label {
+            display: block;
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 6px;
+            font-weight: 500;
         }
 
-        .login-form input[type="text"].input-error,
-        .login-form input[type="password"].input-error {
+        .login-box input[type="text"],
+        .login-box input[type="password"] {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 14px;
+            outline: none;
+            transition: border var(--transition);
+        }
+
+        .login-box input:focus {
             border-color: var(--red);
         }
 
-        .btn-login {
-            width: 100%;
-            padding: 15px;
-            background: var(--black);
-            color: var(--white);
-            font-family: var(--font-body);
-            font-size: 1rem;
-            font-weight: 700;
+        .login-error {
+            color: var(--red);
+            font-size: 13px;
+            margin-bottom: 12px;
+            min-height: 20px;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
             border: none;
             border-radius: var(--radius);
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
-            transition: background var(--transition), transform var(--transition);
-            letter-spacing: 0.5px;
+            transition: all var(--transition);
+            text-decoration: none;
+            line-height: 1.3;
         }
 
-        .btn-login:hover {
-            background: #333;
-            transform: translateY(-1px);
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+        }
+        .btn-primary:hover { background: var(--red-dark); }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { background: var(--card-hover); border-color: var(--gray); }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
         }
 
-        .btn-login:active {
-            transform: translateY(0);
-        }
-
-        .btn-login:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .login-error {
-            background: #FFF0F0;
-            border: 1px solid #FFCCCC;
-            color: var(--red);
+        .btn-icon {
+            padding: 6px 8px;
+            font-size: 14px;
+            background: transparent;
+            color: var(--gray);
+            border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 12px 16px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 16px;
-            display: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            line-height: 1;
         }
+        .btn-icon:hover { color: var(--white); border-color: var(--gray); }
+        .btn-icon:disabled { opacity: 0.3; cursor: not-allowed; }
 
-        .login-error.visible { display: block; }
+        .btn-danger { background: transparent; color: var(--red); border: 1px solid var(--red); }
+        .btn-danger:hover { background: var(--red); color: var(--white); }
 
-        /* ========================================
-           ADMIN VIEW
-           ======================================== */
-        #admin-view {
-            display: none;
-            padding-bottom: 100px; /* space for fixed bottom bar */
-        }
+        /* ---------- HEADER ---------- */
+        #admin-view { display: none; }
 
-        #admin-view.visible { display: block; }
-
-        /* --- Admin Header --- */
         .admin-header {
-            position: sticky;
+            position: fixed;
             top: 0;
-            z-index: 100;
-            background: var(--black);
-            padding: 0 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.25);
-        }
-
-        .admin-header-inner {
-            max-width: 900px;
-            margin: 0 auto;
-            height: 64px;
+            left: 0;
+            right: 0;
+            height: var(--header-h);
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            padding: 0 20px;
+            z-index: 100;
         }
 
         .admin-header-left {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
         }
 
-        .admin-header-logo {
-            height: 38px;
-            width: auto;
+        .admin-header-left img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
         }
 
-        .admin-header h2 {
+        .admin-header-left span {
             font-family: var(--font-display);
-            font-size: 1.15rem;
+            font-size: 18px;
             font-weight: 700;
-            color: var(--white);
         }
 
-        .admin-nav {
+        .admin-header-right {
             display: flex;
-            gap: 8px;
-            margin-left: auto;
-            margin-right: 12px;
+            align-items: center;
+            gap: 12px;
         }
 
-        .admin-nav-link {
-            padding: 6px 14px;
-            color: rgba(255,255,255,0.6);
-            font-family: var(--font-body);
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-decoration: none;
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 50px;
+        .admin-header-right a {
+            color: var(--gray);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius);
             transition: all var(--transition);
+            cursor: pointer;
+            text-decoration: none;
         }
-
-        .admin-nav-link:hover {
-            color: var(--white);
-            border-color: rgba(255,255,255,0.4);
-            background: rgba(255,255,255,0.06);
-        }
+        .admin-header-right a:hover { color: var(--white); background: var(--card-hover); }
 
         .btn-logout {
-            padding: 8px 18px;
-            background: transparent;
-            color: rgba(255,255,255,0.7);
-            font-family: var(--font-body);
-            font-size: 0.85rem;
-            font-weight: 600;
-            border: 1px solid rgba(255,255,255,0.25);
-            border-radius: 50px;
+            color: var(--red) !important;
+        }
+
+        /* ---------- SIDEBAR ---------- */
+        .admin-body {
+            display: flex;
+            margin-top: var(--header-h);
+            min-height: calc(100vh - var(--header-h));
+        }
+
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--card);
+            border-right: 1px solid var(--border);
+            padding: 16px 0;
+            position: fixed;
+            top: var(--header-h);
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            color: var(--gray);
+            font-size: 14px;
+            font-weight: 500;
             cursor: pointer;
             transition: all var(--transition);
-            white-space: nowrap;
+            border-left: 3px solid transparent;
         }
 
-        .btn-logout:hover {
+        .sidebar-item:hover {
             color: var(--white);
-            border-color: rgba(255,255,255,0.6);
-            background: rgba(255,255,255,0.08);
+            background: var(--card-hover);
         }
 
-        /* --- Products List --- */
-        .admin-content {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 28px 20px 0;
+        .sidebar-item.active {
+            color: var(--white);
+            background: rgba(204, 0, 0, 0.1);
+            border-left-color: var(--red);
         }
 
-        .admin-loading {
+        .sidebar-item .icon {
+            font-size: 18px;
+            width: 24px;
             text-align: center;
-            padding: 60px 20px;
-            color: var(--gray-text);
-            font-size: 1rem;
         }
 
-        .admin-loading.hidden { display: none; }
+        /* ---------- MAIN CONTENT ---------- */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-w);
+            padding: 24px;
+            max-width: 1200px;
+        }
 
-        .products-list { display: none; }
-        .products-list.visible { display: block; }
+        .view-panel { display: none; }
+        .view-panel.active { display: block; }
 
-        /* Category group */
-        .cat-group {
-            margin-bottom: 8px;
-            background: var(--white);
-            border-radius: 12px;
+        .view-title {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .view-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* ---------- CATEGORY SECTIONS (collapsible) ---------- */
+        .cat-section {
+            background: var(--card);
+            border-radius: var(--radius);
+            margin-bottom: 12px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
 
         .cat-header {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 16px 20px;
-            background: var(--black);
+            gap: 10px;
+            padding: 14px 18px;
             cursor: pointer;
-            user-select: none;
             transition: background var(--transition);
+            user-select: none;
         }
+        .cat-header:hover { background: var(--card-hover); }
 
-        .cat-header:hover {
-            background: #2a2a2a;
-        }
-
-        .cat-header h3 {
-            font-family: var(--font-display);
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--white);
-            flex: 1;
-        }
-
-        .cat-toggle-icon {
-            width: 20px;
-            height: 20px;
-            color: rgba(255,255,255,0.5);
+        .cat-header .chevron {
             transition: transform var(--transition);
-            flex-shrink: 0;
+            color: var(--gray);
+            font-size: 12px;
+        }
+        .cat-header.collapsed .chevron { transform: rotate(-90deg); }
+
+        .cat-header .cat-emoji { font-size: 20px; }
+        .cat-header .cat-name { font-weight: 600; font-size: 15px; flex: 1; }
+        .cat-header .cat-count {
+            background: var(--border);
+            color: var(--gray);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
         }
 
-        .cat-group.collapsed .cat-toggle-icon {
-            transform: rotate(-90deg);
-        }
+        .cat-body { padding: 0 18px 14px; }
+        .cat-header.collapsed + .cat-body { display: none; }
 
-        .cat-body {
-            transition: none;
-        }
-
-        .cat-group.collapsed .cat-body {
-            display: none;
-        }
-
-        /* Subcategory header */
-        .subcat-header {
-            padding: 10px 20px 6px;
-            background: var(--gray-light);
-            border-top: 1px solid var(--gray);
-        }
-
-        .subcat-header:first-child {
-            border-top: none;
-        }
-
-        .subcat-header h4 {
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--red);
-        }
-
-        /* Product row */
+        /* ---------- PRODUCT ROWS ---------- */
         .product-row {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 13px 20px;
-            border-top: 1px solid var(--gray-light);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
         }
+        .product-row:last-child { border-bottom: none; }
 
-        .product-row:first-child {
-            border-top: none;
-        }
+        .product-row.inactive { opacity: 0.5; }
 
-        .product-row-name {
-            flex: 1;
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--black);
-            min-width: 0;
-        }
-
-        .product-row-inputs {
-            display: flex;
-            gap: 8px;
+        .product-thumb {
+            width: 50px;
+            height: 50px;
+            border-radius: 6px;
+            object-fit: cover;
+            background: var(--bg);
             flex-shrink: 0;
+        }
+
+        .product-info { flex: 1; min-width: 0; }
+        .product-info .product-name {
+            font-weight: 500;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .product-info .product-price {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all var(--transition);
+            flex-shrink: 0;
+        }
+        .status-dot.active { background: var(--success); }
+        .status-dot.inactive { background: var(--gray-light); }
+
+        .product-actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        /* ---------- PRICE INPUT (Precos view) ---------- */
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(51,51,51,0.5);
+        }
+        .price-row:last-child { border-bottom: none; }
+        .price-row.inactive { opacity: 0.5; }
+
+        .price-row .price-name {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
         }
 
         .price-input-wrap {
             display: flex;
             align-items: center;
-            border: 2px solid var(--gray);
+            gap: 4px;
+        }
+
+        .price-input-wrap span {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        .price-input {
+            width: 80px;
+            padding: 6px 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
             border-radius: var(--radius);
-            overflow: hidden;
-            transition: border-color var(--transition);
-            background: var(--white);
-        }
-
-        .price-input-wrap:focus-within {
-            border-color: var(--black);
-        }
-
-        .price-input-wrap input[type="number"] {
-            width: 90px;
-            padding: 10px 8px 10px 12px;
-            font-family: var(--font-body);
-            font-size: 0.95rem;
-            font-weight: 500;
-            border: none;
-            outline: none;
-            color: var(--black);
-            background: transparent;
-            -moz-appearance: textfield;
-        }
-
-        .price-input-wrap input[type="number"]::-webkit-outer-spin-button,
-        .price-input-wrap input[type="number"]::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-        }
-
-        .price-suffix {
-            padding: 10px 10px 10px 4px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--gray-text);
-            white-space: nowrap;
-            background: transparent;
-        }
-
-        /* ========================================
-           FIXED BOTTOM BAR
-           ======================================== */
-        .admin-bottom-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            z-index: 200;
-            background: var(--white);
-            border-top: 1px solid var(--gray);
-            padding: 12px 20px;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
-            display: none;
-        }
-
-        .admin-bottom-bar.visible { display: block; }
-
-        .admin-bottom-bar-inner {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .btn-save {
-            width: 100%;
-            padding: 16px;
-            background: var(--red);
             color: var(--white);
             font-family: var(--font-body);
-            font-size: 1.05rem;
-            font-weight: 700;
-            border: none;
+            font-size: 14px;
+            text-align: right;
+            outline: none;
+            transition: border var(--transition);
+        }
+        .price-input:focus { border-color: var(--red); }
+
+        /* ---------- SAVE BAR ---------- */
+        .save-bar {
+            position: sticky;
+            bottom: 0;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 14px 18px;
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 16px;
             border-radius: var(--radius);
+        }
+
+        /* ---------- CATEGORY LIST (Categorias view) ---------- */
+        .cat-list-item {
+            background: var(--card);
+            border-radius: var(--radius);
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .cat-list-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
             cursor: pointer;
-            transition: background var(--transition), transform var(--transition);
-            letter-spacing: 0.3px;
+            transition: background var(--transition);
+        }
+        .cat-list-header:hover { background: var(--card-hover); }
+
+        .cat-list-header .cat-emoji { font-size: 20px; }
+        .cat-list-header .cat-name { font-weight: 600; flex: 1; }
+
+        .badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .badge-count { background: var(--border); color: var(--gray); }
+        .badge-sazonal { background: rgba(46,204,64,0.15); color: var(--success); }
+
+        .cat-list-actions {
+            display: flex;
+            gap: 4px;
+            align-items: center;
         }
 
-        .btn-save:hover {
-            background: var(--red-dark);
-            transform: translateY(-1px);
+        .cat-list-body {
+            padding: 0 16px 12px;
+            border-top: 1px solid var(--border);
         }
 
-        .btn-save:active { transform: translateY(0); }
+        .subcat-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            padding-left: 12px;
+            border-bottom: 1px solid rgba(51,51,51,0.5);
+            font-size: 14px;
+        }
+        .subcat-row:last-child { border-bottom: none; }
+        .subcat-row .subcat-name { flex: 1; color: var(--gray); }
 
-        .btn-save:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
+        /* ---------- SAZONAIS VIEW ---------- */
+        .season-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            overflow: hidden;
         }
 
-        /* ========================================
-           TOAST NOTIFICATIONS
-           ======================================== */
+        .season-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .season-header .cat-emoji { font-size: 24px; }
+        .season-header .cat-name { font-weight: 600; font-size: 16px; flex: 1; }
+
+        .season-body { padding: 12px 18px; }
+
+        .season-products { margin-top: 12px; }
+        .season-products .product-row { padding: 8px 0; }
+
+        /* ---------- TOGGLE SWITCH ---------- */
+        .toggle-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-label {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            position: absolute;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--gray-light);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: var(--white);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .toggle input:checked + .toggle-slider {
+            background: var(--red);
+        }
+
+        .toggle input:checked + .toggle-slider::before {
+            transform: translateX(20px);
+        }
+
+        /* ---------- MODAL ---------- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal-box {
+            background: var(--card);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            font-family: var(--font-display);
+            font-size: 18px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 22px;
+            cursor: pointer;
+            padding: 4px;
+            line-height: 1;
+        }
+        .modal-close:hover { color: var(--white); }
+
+        .modal-body { padding: 20px; }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ---------- FORM ELEMENTS ---------- */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 14px;
+            outline: none;
+            transition: border var(--transition);
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: var(--red);
+        }
+
+        .form-select option {
+            background: var(--card);
+            color: var(--white);
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .form-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--red);
+            cursor: pointer;
+        }
+
+        .form-checkbox span {
+            font-size: 14px;
+        }
+
+        .img-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius);
+            object-fit: cover;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            margin-top: 8px;
+        }
+
+        .file-input-wrap {
+            position: relative;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        /* ---------- TOAST ---------- */
         .toast-container {
             position: fixed;
-            bottom: 90px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 500;
+            top: 80px;
+            right: 20px;
+            z-index: 300;
             display: flex;
             flex-direction: column;
             gap: 8px;
-            align-items: center;
-            pointer-events: none;
         }
 
         .toast {
-            padding: 14px 24px;
-            border-radius: 50px;
-            font-size: 0.95rem;
-            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
             color: var(--white);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-            opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            white-space: nowrap;
-            pointer-events: none;
+            animation: toastIn 0.3s ease;
+            max-width: 350px;
         }
 
-        .toast.visible {
-            opacity: 1;
-            transform: translateY(0);
+        .toast-success { background: var(--success); color: #000; }
+        .toast-error { background: var(--error); }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
-        .toast-success { background: #1a7a3c; }
-        .toast-error { background: var(--red); }
+        /* ---------- CONFIRM DIALOG ---------- */
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 250;
+            padding: 20px;
+        }
+        .confirm-overlay.open { display: flex; }
 
-        /* ========================================
-           RESPONSIVE
-           ======================================== */
-        @media (max-width: 600px) {
-            .login-card {
-                padding: 36px 24px;
-            }
+        .confirm-box {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
 
-            .login-logo-wrap {
-                flex-direction: column;
-                gap: 12px;
-            }
+        .confirm-box p {
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
 
-            .login-logo-wrap h1 {
-                text-align: center;
-            }
+        .confirm-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
 
-            .admin-header h2 {
-                font-size: 1rem;
-            }
+        /* ---------- LOADING ---------- */
+        .loading-spinner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: var(--gray);
+        }
 
-            .admin-header-logo {
-                height: 32px;
-            }
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--border);
+            border-top-color: var(--red);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 10px;
+        }
 
-            .product-row {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-                padding: 14px 16px;
-            }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
 
-            .product-row-name {
-                font-size: 0.9rem;
-            }
+        /* ---------- EMPTY STATE ---------- */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
 
-            .product-row-inputs {
+        .empty-state .empty-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        /* ---------- DROPDOWN ---------- */
+        .dropdown-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            min-width: 220px;
+            z-index: 50;
+            display: none;
+            margin-top: 4px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .dropdown-menu.open { display: block; }
+
+        .dropdown-item {
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dropdown-item:hover { background: var(--card-hover); }
+
+        /* ---------- RESPONSIVE (mobile <=768px) ---------- */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                top: auto;
+                bottom: 0;
+                left: 0;
+                right: 0;
                 width: 100%;
-                gap: 6px;
+                height: auto;
+                border-right: none;
+                border-top: 1px solid var(--border);
+                display: flex;
+                padding: 0;
+                z-index: 99;
+                overflow-x: auto;
             }
 
-            .price-input-wrap {
+            .sidebar-item {
                 flex: 1;
+                flex-direction: column;
+                gap: 4px;
+                padding: 10px 8px;
+                font-size: 11px;
+                text-align: center;
+                border-left: none;
+                border-top: 3px solid transparent;
+                white-space: nowrap;
             }
 
-            .price-input-wrap input[type="number"] {
-                width: 100%;
+            .sidebar-item.active {
+                border-left-color: transparent;
+                border-top-color: var(--red);
             }
 
-            .cat-header {
-                padding: 14px 16px;
+            .sidebar-item .icon { font-size: 20px; }
+
+            .main-content {
+                margin-left: 0;
+                padding: 16px;
+                padding-bottom: 80px;
             }
 
-            .cat-header h3 {
-                font-size: 1rem;
-            }
+            .admin-header-left span { font-size: 15px; }
 
-            .admin-content {
-                padding: 20px 12px 0;
-            }
-        }
+            .product-row { flex-wrap: wrap; }
+            .product-actions { width: 100%; justify-content: flex-end; margin-top: 4px; }
 
-        @media (max-width: 480px) {
-            .admin-nav-link {
-                padding: 5px 10px;
-                font-size: 0.72rem;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .admin-header h2 {
-                display: none;
-            }
+            .view-toolbar { flex-direction: column; align-items: stretch; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ==========================================
-         LOGIN VIEW
-         ========================================== -->
-    <div id="login-view">
-        <div class="login-card">
-            <div class="login-logo-wrap">
-                <img src="assets/images/logo-black.png" alt="Os Plácidos">
-                <h1>Painel de<br>Administração</h1>
-            </div>
-            <div class="login-divider"></div>
+<!-- ========== LOGIN VIEW ========== -->
+<div id="login-view">
+    <div class="login-box">
+        <img src="assets/images/logo-black.png" alt="Os Plácidos">
+        <h1>Os Plácidos</h1>
+        <p>Painel de Administração</p>
 
-            <form class="login-form" id="login-form" novalidate>
-                <div class="login-error" id="login-error" role="alert"></div>
-                <label for="username-input">Utilizador</label>
-                <input
-                    type="text"
-                    id="username-input"
-                    name="username"
-                    placeholder="Utilizador"
-                    autocomplete="username"
-                    required
-                >
-                <label for="password-input">Password</label>
-                <input
-                    type="password"
-                    id="password-input"
-                    name="password"
-                    placeholder="••••••••"
-                    autocomplete="current-password"
-                    required
-                >
-                <button type="submit" class="btn-login" id="btn-login">Entrar</button>
-            </form>
-        </div>
+        <div id="login-error" class="login-error"></div>
+
+        <form id="login-form" autocomplete="off">
+            <div class="form-group">
+                <label for="login-user">Utilizador</label>
+                <input type="text" id="login-user" name="username" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="login-pass">Password</label>
+                <input type="password" id="login-pass" name="password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;">Entrar</button>
+        </form>
     </div>
+</div>
 
-    <!-- ==========================================
-         ADMIN VIEW
-         ========================================== -->
-    <div id="admin-view">
+<!-- ========== ADMIN VIEW ========== -->
+<div id="admin-view">
 
-        <header class="admin-header">
-            <div class="admin-header-inner">
-                <div class="admin-header-left">
-                    <img src="assets/images/logo-white.png" alt="Os Plácidos" class="admin-header-logo">
-                    <h2>Gestão de Preços</h2>
-                </div>
-                <nav class="admin-nav">
-                    <a href="index.html" class="admin-nav-link">Site</a>
-                    <a href="encomendas.html" class="admin-nav-link">Encomendas</a>
-                </nav>
-                <button class="btn-logout" id="btn-logout">Sair</button>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="admin-header-left">
+            <img src="assets/images/logo-black.png" alt="Logo">
+            <span>Gestão</span>
+        </div>
+        <div class="admin-header-right">
+            <a href="index.html" target="_blank">Site</a>
+            <a href="#" class="btn-logout" id="btn-logout">Sair</a>
+        </div>
+    </header>
+
+    <div class="admin-body">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-item active" data-view="precos">
+                <span class="icon">&#128176;</span>
+                <span>Precos</span>
             </div>
-        </header>
-
-        <main class="admin-content">
-            <div class="admin-loading" id="admin-loading">A carregar produtos...</div>
-            <div class="products-list" id="products-list">
-                <!-- Filled by JS -->
+            <div class="sidebar-item" data-view="produtos">
+                <span class="icon">&#128230;</span>
+                <span>Produtos</span>
             </div>
+            <div class="sidebar-item" data-view="categorias">
+                <span class="icon">&#128194;</span>
+                <span>Categorias</span>
+            </div>
+            <div class="sidebar-item" data-view="sazonais">
+                <span class="icon">&#127807;</span>
+                <span>Sazonais</span>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <div id="view-precos" class="view-panel active"></div>
+            <div id="view-produtos" class="view-panel"></div>
+            <div id="view-categorias" class="view-panel"></div>
+            <div id="view-sazonais" class="view-panel"></div>
         </main>
-
     </div>
+</div>
 
-    <!-- Fixed bottom save bar -->
-    <div class="admin-bottom-bar" id="admin-bottom-bar">
-        <div class="admin-bottom-bar-inner">
-            <button class="btn-save" id="btn-save">Guardar Preços</button>
+<!-- ========== MODAL ========== -->
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 id="modal-title"></h2>
+            <button class="modal-close" id="modal-close">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="modal-cancel">Cancelar</button>
+            <button class="btn btn-primary" id="modal-save">Guardar</button>
         </div>
     </div>
+</div>
 
-    <!-- Toast container -->
-    <div class="toast-container" id="toast-container"></div>
+<!-- ========== CONFIRM ========== -->
+<div class="confirm-overlay" id="confirm-overlay">
+    <div class="confirm-box">
+        <p id="confirm-message"></p>
+        <div class="confirm-actions">
+            <button class="btn btn-secondary" id="confirm-cancel">Cancelar</button>
+            <button class="btn btn-danger" id="confirm-ok">Confirmar</button>
+        </div>
+    </div>
+</div>
 
-    <script>
-    /* =====================================================
-       ADMIN JS — Os Plácidos
-       ===================================================== */
+<!-- ========== TOAST CONTAINER ========== -->
+<div class="toast-container" id="toast-container"></div>
 
-    /* SYNC: This product list is duplicated in admin.html and encomendas.js — update both when changing products */
-    var UNIT_CFG = {
-        'bife-de-novilho': 'dual', 'costoleta-de-novilho': 'dual', 'rabo-de-boi': 'dual',
-        'mao-de-vaca': 'dual', 'hamburguer-de-novilho': 'dual', 'popietes-de-novilho': 'un',
-        'entremeada-de-novilho': 'dual', 'lombinho-de-porco': 'dual',
-        'panados-de-frango': 'un', 'folhados-de-frango': 'un', 'lombo-recheado': 'un',
-        'lombo-de-novilho': 'kg', 'escalopes-de-novilho': 'kg',
-        'strogonoff-de-novilho': 'kg', 'strogonoff-de-frango': 'kg',
-        'strogonoff-de-porco': 'kg', 'strogonoff-de-peru': 'kg',
-        'tiras-de-entrecosto': 'dual', 'entrecosto-a-italiana': 'kg', 'costoleta-do-lombo': 'dual',
-        'bife-de-porco': 'dual', 'costoleta-do-pe': 'dual', 'costoleta-do-fundo': 'dual',
-        'chispe-da-mao': 'dual', 'salsicha-fresca': 'dual', 'orelha-de-porco': 'dual',
-        'bochechas-de-porco': 'dual', 'queixadas-de-porco': 'dual', 'rabo-de-porco': 'dual',
-        'figado-de-porco': 'dual', 'popietes-de-porco': 'un', 'hamburguer-de-porco': 'dual',
-        'hamburguer-misto': 'dual', 'espetadas-de-porco-com-bacon': 'dual',
-        'almondegas': 'dual', 'salame-de-carne-com-queijo-e-bacon': 'un',
-        'frango-do-campo': 'un', 'frango': 'un', 'galinha-grande': 'un',
-        'peito-de-frango': 'dual', 'pernas-de-frango': 'dual',
-        'pernas-de-frango-recheadas-com-farinheira': 'un',
-        'popietes-de-frango': 'un', 'hamburguer-de-frango': 'dual',
-        'perna-de-peru': 'un', 'bife-de-peru': 'dual', 'popietes-de-peru': 'un',
-        'espetadas-de-peru': 'dual', 'hamburguer-de-peru': 'dual',
-        'cabrito-inteiro': 'un', 'metades-de-cabrito': 'un',
-        'borrego-inteiro': 'un', 'metades-de-borrego': 'un', 'quartos-de-borrego': 'un',
-        'coelho-pequeno': 'un',
-        'farinheira': 'un', 'morcela-alentejana': 'un', 'chourico-alentejano': 'un',
-        'morcela-de-assar': 'un', 'chourico-alentejano-especial': 'un',
-        'chourico-corrente': 'un', 'alheira-de-mirandela': 'un',
-        'chourico-de-sangue': 'dual'
-    };
+<script>
+(function() {
+    'use strict';
 
-    function unitType(slug) { return UNIT_CFG[slug] || 'kg'; }
+    /* ============ STATE ============ */
+    var csrfToken = '';
+    var adminData = null;
+    var currentView = 'precos';
+    var modalSaveCallback = null;
+    var confirmCallback = null;
 
-    var PRODUCTS = [
-        /* Novilho */
-        { slug: 'bife-de-novilho', nome: 'Bife de Novilho', cat: 'novilho' },
-        { slug: 'vazia-de-novilho', nome: 'Vazia de Novilho', cat: 'novilho' },
-        { slug: 'picanha', nome: 'Picanha', cat: 'novilho' },
-        { slug: 'costoleta-de-novilho', nome: 'Costoleta de Novilho', cat: 'novilho' },
-        { slug: 'entremeada-de-novilho', nome: 'Entremeada de Novilho', cat: 'novilho' },
-        { slug: 'guisar-de-novilho', nome: 'Guisar de Novilho', cat: 'novilho' },
-        { slug: 'carne-de-cozer-novilho', nome: 'Carne de Cozer', cat: 'novilho' },
-        { slug: 'ganco-de-novilho', nome: 'Ganço de Novilho', cat: 'novilho' },
-        { slug: 'rabo-de-boi', nome: 'Rabo de Boi', cat: 'novilho' },
-        { slug: 'mao-de-vaca', nome: 'Mão de Vaca', cat: 'novilho' },
-        { slug: 'dobrada', nome: 'Dobrada', cat: 'novilho' },
-        { slug: 'carne-picada-novilho', nome: 'Carne Picada de Novilho', cat: 'novilho' },
-        { slug: 'hamburguer-de-novilho', nome: 'Hambúrguer de Novilho', cat: 'novilho', subcat: 'novilho-preparados' },
-        { slug: 'popietes-de-novilho', nome: 'Popietes de Novilho', cat: 'novilho', subcat: 'novilho-preparados' },
-        { slug: 'lombo-de-novilho', nome: 'Lombo de Novilho', cat: 'novilho' },
-        { slug: 'escalopes-de-novilho', nome: 'Escalopes de Novilho', cat: 'novilho' },
-        { slug: 'strogonoff-de-novilho', nome: 'Strogonoff de Novilho', cat: 'novilho' },
-        /* Porco */
-        { slug: 'bife-de-porco', nome: 'Bife de Porco', cat: 'porco' },
-        { slug: 'lombo-de-porco', nome: 'Lombo de Porco', cat: 'porco' },
-        { slug: 'lombinho-de-porco', nome: 'Lombinho de Porco', cat: 'porco' },
-        { slug: 'entremeada-de-porco', nome: 'Entremeada de Porco', cat: 'porco' },
-        { slug: 'entrecosto-de-porco', nome: 'Entrecosto de Porco', cat: 'porco' },
-        { slug: 'tiras-de-entrecosto', nome: 'Tiras de Entrecosto', cat: 'porco' },
-        { slug: 'entrecosto-a-italiana', nome: 'Entrecosto à Italiana', cat: 'porco' },
-        { slug: 'costoleta-do-lombo', nome: 'Costoleta do Lombo', cat: 'porco' },
-        { slug: 'costoleta-do-pe', nome: 'Costoleta do Pé', cat: 'porco' },
-        { slug: 'costoleta-do-fundo', nome: 'Costoleta do Fundo', cat: 'porco' },
-        { slug: 'pa-de-porco-com-osso', nome: 'Pá c/ Osso', cat: 'porco' },
-        { slug: 'perna-de-porco-estufar', nome: 'Perna Estufar', cat: 'porco' },
-        { slug: 'chispe-da-mao', nome: 'Chispe da Mão', cat: 'porco' },
-        { slug: 'guisar-de-porco', nome: 'Guisar de Porco', cat: 'porco' },
-        { slug: 'salsicha-fresca', nome: 'Salsicha Fresca', cat: 'porco' },
-        { slug: 'carne-picada-porco', nome: 'Carne Picada de Porco', cat: 'porco' },
-        { slug: 'orelha-de-porco', nome: 'Orelha de Porco', cat: 'porco' },
-        { slug: 'bochechas-de-porco', nome: 'Bochechas de Porco', cat: 'porco' },
-        { slug: 'queixadas-de-porco', nome: 'Queixadas de Porco', cat: 'porco' },
-        { slug: 'rabo-de-porco', nome: 'Rabo de Porco', cat: 'porco' },
-        { slug: 'figado-de-porco', nome: 'Fígado de Porco', cat: 'porco' },
-        { slug: 'cabeca-de-porco', nome: 'Cabeça de Porco', cat: 'porco' },
-        { slug: 'popietes-de-porco', nome: 'Popietes de Porco', cat: 'porco', subcat: 'porco-preparados' },
-        { slug: 'hamburguer-de-porco', nome: 'Hambúrguer de Porco', cat: 'porco', subcat: 'porco-preparados' },
-        { slug: 'hamburguer-misto', nome: 'Hambúrguer Misto', cat: 'porco', subcat: 'porco-preparados' },
-        { slug: 'espetadas-de-porco-com-bacon', nome: 'Espetadas c/ Bacon', cat: 'porco', subcat: 'porco-preparados' },
-        { slug: 'almondegas', nome: 'Almôndegas', cat: 'porco', subcat: 'porco-preparados' },
-        { slug: 'salame-de-carne-com-queijo-e-bacon', nome: 'Salame c/ Queijo e Bacon', cat: 'porco', subcat: 'porco-preparados' },
-        { slug: 'lombo-recheado', nome: 'Lombo Recheado c/ Farinheira/Chouriço/Queijo e Bacon', cat: 'porco', subcat: 'porco-preparados' },
-        { slug: 'strogonoff-de-porco', nome: 'Strogonoff de Porco', cat: 'porco' },
-        /* Aves — Frango */
-        { slug: 'frango-do-campo', nome: 'Frango do Campo', cat: 'aves', subcat: 'frango' },
-        { slug: 'frango', nome: 'Frango', cat: 'aves', subcat: 'frango' },
-        { slug: 'galinha-grande', nome: 'Galinha Grande', cat: 'aves', subcat: 'frango' },
-        { slug: 'peito-de-frango', nome: 'Peito de Frango', cat: 'aves', subcat: 'frango' },
-        { slug: 'pernas-de-frango', nome: 'Pernas de Frango', cat: 'aves', subcat: 'frango' },
-        { slug: 'miudos-de-frango', nome: 'Miúdos de Frango', cat: 'aves', subcat: 'frango' },
-        { slug: 'carne-picada-frango', nome: 'Carne Picada de Frango', cat: 'aves', subcat: 'frango' },
-        { slug: 'popietes-de-frango', nome: 'Popietes de Frango', cat: 'aves', subcat: 'frango-preparados' },
-        { slug: 'hamburguer-de-frango', nome: 'Hambúrguer de Frango', cat: 'aves', subcat: 'frango-preparados' },
-        { slug: 'pernas-de-frango-recheadas-com-farinheira', nome: 'Pernas Recheadas c/ Farinheira', cat: 'aves', subcat: 'frango-preparados' },
-        { slug: 'panados-de-frango', nome: 'Panados de Frango', cat: 'aves', subcat: 'frango-preparados' },
-        { slug: 'folhados-de-frango', nome: 'Folhados de Frango', cat: 'aves', subcat: 'frango-preparados' },
-        { slug: 'strogonoff-de-frango', nome: 'Strogonoff de Frango', cat: 'aves', subcat: 'frango' },
-        /* Aves — Peru */
-        { slug: 'perna-de-peru', nome: 'Perna de Perú', cat: 'aves', subcat: 'peru' },
-        { slug: 'asas-de-peru', nome: 'Asas de Perú', cat: 'aves', subcat: 'peru' },
-        { slug: 'bife-de-peru', nome: 'Bife de Perú', cat: 'aves', subcat: 'peru' },
-        { slug: 'carne-picada-peru', nome: 'Carne Picada de Peru', cat: 'aves', subcat: 'peru' },
-        { slug: 'popietes-de-peru', nome: 'Popietes de Peru', cat: 'aves', subcat: 'peru-preparados' },
-        { slug: 'hamburguer-de-peru', nome: 'Hambúrguer de Peru', cat: 'aves', subcat: 'peru-preparados' },
-        { slug: 'espetadas-de-peru', nome: 'Espetadas de Perú', cat: 'aves', subcat: 'peru-preparados' },
-        { slug: 'strogonoff-de-peru', nome: 'Strogonoff de Peru', cat: 'aves', subcat: 'peru' },
-        /* Cabrito */
-        { slug: 'cabrito-inteiro', nome: 'Cabrito Inteiro', cat: 'cabrito' },
-        { slug: 'metades-de-cabrito', nome: 'Metades de Cabrito', cat: 'cabrito' },
-        /* Borrego */
-        { slug: 'borrego-inteiro', nome: 'Borrego Inteiro', cat: 'borrego' },
-        { slug: 'metades-de-borrego', nome: 'Metades de Borrego', cat: 'borrego' },
-        { slug: 'quartos-de-borrego', nome: 'Quartos de Borrego', cat: 'borrego' },
-        /* Coelho */
-        { slug: 'coelho-pequeno', nome: 'Coelho Pequeno', cat: 'coelho' },
-        /* Enchidos */
-        { slug: 'chourico-alentejano', nome: 'Chouriço Alentejano', cat: 'enchidos' },
-        { slug: 'chourico-alentejano-especial', nome: 'Chouriço Alentejano Especial', cat: 'enchidos' },
-        { slug: 'chourico-corrente', nome: 'Chouriço Corrente', cat: 'enchidos' },
-        { slug: 'farinheira', nome: 'Farinheira', cat: 'enchidos' },
-        { slug: 'morcela-alentejana', nome: 'Morcela Alentejana', cat: 'enchidos' },
-        { slug: 'morcela-de-assar', nome: 'Morcela de Assar', cat: 'enchidos' },
-        { slug: 'alheira-de-mirandela', nome: 'Alheira de Mirandela', cat: 'enchidos' },
-        { slug: 'bacon', nome: 'Bacon', cat: 'enchidos' },
-        { slug: 'chourico-de-sangue', nome: 'Chouriço de Sangue', cat: 'enchidos' }
-    ];
+    /* ============ DOM REFS ============ */
+    var $loginView = document.getElementById('login-view');
+    var $adminView = document.getElementById('admin-view');
+    var $loginForm = document.getElementById('login-form');
+    var $loginError = document.getElementById('login-error');
+    var $sidebar = document.getElementById('sidebar');
 
-    var CAT_LABELS = {
-        novilho: 'Novilho', porco: 'Porco', aves: 'Aves',
-        cabrito: 'Cabrito', borrego: 'Borrego', coelho: 'Coelho', enchidos: 'Enchidos'
-    };
-
-    var SUBCAT_LABELS = {
-        'frango': 'Frango', 'frango-preparados': 'Frango — Preparados',
-        'peru': 'Peru', 'peru-preparados': 'Peru — Preparados',
-        'novilho-preparados': 'Novilho — Preparados',
-        'porco-preparados': 'Porco — Preparados'
-    };
-
-    /* Category display order */
-    var CAT_ORDER = ['novilho', 'porco', 'aves', 'cabrito', 'borrego', 'coelho', 'enchidos'];
-
-    /* ---- State ---- */
-    var csrfToken = null;
-
-    /* ---- DOM refs ---- */
-    var loginView    = document.getElementById('login-view');
-    var adminView    = document.getElementById('admin-view');
-    var loginForm    = document.getElementById('login-form');
-    var loginError   = document.getElementById('login-error');
-    var btnLogin     = document.getElementById('btn-login');
-    var usernameInput = document.getElementById('username-input');
-    var passwordInput = document.getElementById('password-input');
-    var btnLogout    = document.getElementById('btn-logout');
-    var adminLoading = document.getElementById('admin-loading');
-    var productsList = document.getElementById('products-list');
-    var bottomBar    = document.getElementById('admin-bottom-bar');
-    var btnSave      = document.getElementById('btn-save');
-    var toastContainer = document.getElementById('toast-container');
-
-    /* ====================================================
-       UI HELPERS
-       ==================================================== */
-    function showLogin() {
-        loginView.classList.remove('hidden');
-        adminView.classList.remove('visible');
-        bottomBar.classList.remove('visible');
-        loginError.classList.remove('visible');
-        loginError.textContent = '';
-        passwordInput.classList.remove('input-error');
-        passwordInput.value = '';
-    }
-
-    function showAdmin() {
-        loginView.classList.add('hidden');
-        adminView.classList.add('visible');
-        bottomBar.classList.add('visible');
-    }
-
-    function showLoginError(msg) {
-        loginError.textContent = msg;
-        loginError.classList.add('visible');
-        usernameInput.classList.add('input-error');
-        passwordInput.classList.add('input-error');
-    }
-
-    function showToast(msg, type) {
-        var toast = document.createElement('div');
-        toast.className = 'toast toast-' + (type || 'success');
-        toast.textContent = msg;
-        toastContainer.appendChild(toast);
-
-        // Trigger animation
-        requestAnimationFrame(function() {
-            requestAnimationFrame(function() {
-                toast.classList.add('visible');
-            });
-        });
-
-        // Auto-dismiss after 3s
-        setTimeout(function() {
-            toast.classList.remove('visible');
-            setTimeout(function() {
-                if (toast.parentNode) toast.parentNode.removeChild(toast);
-            }, 350);
-        }, 3000);
-    }
-
-    /* ====================================================
-       PRODUCT LIST RENDERING
-       ==================================================== */
-    function buildProductList(prices) {
-        productsList.innerHTML = '';
-
-        CAT_ORDER.forEach(function(cat) {
-            var catProducts = PRODUCTS.filter(function(p) { return p.cat === cat; });
-            if (!catProducts.length) return;
-
-            var group = document.createElement('div');
-            group.className = 'cat-group';
-            group.dataset.cat = cat;
-
-            /* Category header (collapsible) */
-            var header = document.createElement('div');
-            header.className = 'cat-header';
-            header.setAttribute('role', 'button');
-            header.setAttribute('aria-expanded', 'true');
-            header.innerHTML =
-                '<h3>' + CAT_LABELS[cat] + '</h3>' +
-                '<svg class="cat-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">' +
-                    '<path d="M18 15l-6-6-6 6"/>' +
-                '</svg>';
-
-            header.addEventListener('click', function() {
-                var collapsed = group.classList.toggle('collapsed');
-                header.setAttribute('aria-expanded', String(!collapsed));
-            });
-
-            group.appendChild(header);
-
-            var body = document.createElement('div');
-            body.className = 'cat-body';
-
-            /* For "aves", group by subcat */
-            if (cat === 'aves') {
-                var avesSubcats = ['frango', 'frango-preparados', 'peru', 'peru-preparados'];
-                avesSubcats.forEach(function(sub) {
-                    var subProducts = catProducts.filter(function(p) { return p.subcat === sub; });
-                    if (!subProducts.length) return;
-
-                    var subHeader = document.createElement('div');
-                    subHeader.className = 'subcat-header';
-                    subHeader.innerHTML = '<h4>' + (SUBCAT_LABELS[sub] || sub) + '</h4>';
-                    body.appendChild(subHeader);
-
-                    subProducts.forEach(function(p) {
-                        body.appendChild(buildProductRow(p, prices));
-                    });
-                });
-            } else {
-                /* For other cats: first render products WITHOUT subcat, then subcat groups */
-                var mainProducts = catProducts.filter(function(p) { return !p.subcat; });
-                var subcatProducts = catProducts.filter(function(p) { return p.subcat; });
-
-                mainProducts.forEach(function(p) {
-                    body.appendChild(buildProductRow(p, prices));
-                });
-
-                /* Collect unique subcats in order */
-                var seenSubs = [];
-                subcatProducts.forEach(function(p) {
-                    if (seenSubs.indexOf(p.subcat) === -1) seenSubs.push(p.subcat);
-                });
-
-                seenSubs.forEach(function(sub) {
-                    var subProducts = subcatProducts.filter(function(p) { return p.subcat === sub; });
-
-                    var subHeader = document.createElement('div');
-                    subHeader.className = 'subcat-header';
-                    subHeader.innerHTML = '<h4>' + (SUBCAT_LABELS[sub] || sub) + '</h4>';
-                    body.appendChild(subHeader);
-
-                    subProducts.forEach(function(p) {
-                        body.appendChild(buildProductRow(p, prices));
-                    });
-                });
-            }
-
-            group.appendChild(body);
-            productsList.appendChild(group);
-        });
-    }
-
-    function buildProductRow(product, prices) {
-        var slug = product.slug;
-        var entry = prices[slug] || {};
-        var kgVal = entry.preco_kg != null ? entry.preco_kg : '';
-
-        var row = document.createElement('div');
-        row.className = 'product-row';
-
-        var nameEl = document.createElement('span');
-        nameEl.className = 'product-row-name';
-        nameEl.textContent = product.nome;
-        row.appendChild(nameEl);
-
-        var inputsWrap = document.createElement('div');
-        inputsWrap.className = 'product-row-inputs';
-
-        inputsWrap.appendChild(buildPriceInput(slug, 'kg', kgVal !== '' ? kgVal : ''));
-
-        row.appendChild(inputsWrap);
-        return row;
-    }
-
-    function buildPriceInput(slug, unit, val) {
-        var wrap = document.createElement('div');
-        wrap.className = 'price-input-wrap';
-
-        var input = document.createElement('input');
-        input.type = 'number';
-        input.step = '0.01';
-        input.min = '0';
-        input.placeholder = '0.00';
-        input.dataset.slug = slug;
-        input.dataset.unit = unit;
-        input.id = 'price-' + slug + '-' + unit;
-        if (val !== '' && val !== null && val !== undefined) {
-            input.value = parseFloat(val) > 0 ? parseFloat(val).toFixed(2) : '';
-        }
-        input.setAttribute('aria-label', unit === 'kg' ? 'Preço por kg' : 'Preço por unidade');
-
-        var suffix = document.createElement('span');
-        suffix.className = 'price-suffix';
-        suffix.textContent = unit === 'kg' ? '€/kg' : '€/un';
-
-        wrap.appendChild(input);
-        wrap.appendChild(suffix);
-        return wrap;
-    }
-
-    /* ====================================================
-       API CALLS
-       ==================================================== */
-    function checkStatus() {
-        fetch('api.php?action=status')
+    /* ============ API HELPERS ============ */
+    function apiGet(action, cb) {
+        var url = 'api.php?action=' + encodeURIComponent(action);
+        fetch(url, { credentials: 'same-origin' })
             .then(function(r) { return r.json(); })
-            .then(function(data) {
-                if (data.authed) {
-                    csrfToken = data.csrf_token;
-                    showAdmin();
-                    loadPrices();
-                } else {
-                    showLogin();
-                }
-            })
-            .catch(function() {
-                showLogin();
-            });
+            .then(function(d) { cb(null, d); })
+            .catch(function(e) { cb(e.message || 'Erro de rede'); });
     }
 
-    function doLogin(username, password) {
-        btnLogin.disabled = true;
-        btnLogin.textContent = 'A entrar...';
-        loginError.classList.remove('visible');
-        usernameInput.classList.remove('input-error');
-        passwordInput.classList.remove('input-error');
-
-        var formData = new FormData();
-        formData.append('username', username);
-        formData.append('password', password);
-
-        fetch('api.php?action=login', { method: 'POST', body: formData })
-            .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
-            .then(function(res) {
-                if (res.ok && res.data.ok) {
-                    csrfToken = res.data.csrf_token;
-                    showAdmin();
-                    loadPrices();
-                } else {
-                    showLoginError(res.data.error || 'Erro ao entrar. Tente novamente.');
-                }
-            })
-            .catch(function() {
-                showLoginError('Erro de ligação. Verifique a sua rede e tente novamente.');
-            })
-            .finally(function() {
-                btnLogin.disabled = false;
-                btnLogin.textContent = 'Entrar';
-            });
-    }
-
-    function doLogout() {
-        fetch('api.php?action=logout', { method: 'POST' })
-            .catch(function() {})
-            .finally(function() {
-                csrfToken = null;
-                productsList.innerHTML = '';
-                productsList.classList.remove('visible');
-                adminLoading.classList.remove('hidden');
-                showLogin();
-            });
-    }
-
-    function loadPrices() {
-        adminLoading.textContent = 'A carregar produtos...';
-        adminLoading.classList.remove('hidden');
-        productsList.classList.remove('visible');
-
-        fetch('api.php?action=precos')
-            .then(function(r) { return r.json(); })
-            .then(function(prices) {
-                buildProductList(prices);
-                adminLoading.classList.add('hidden');
-                productsList.classList.add('visible');
-            })
-            .catch(function() {
-                adminLoading.textContent = 'Erro ao carregar produtos. Recarregue a página.';
-            });
-    }
-
-    function savePrices() {
-        /* Collect all input values */
-        var data = {};
-        var inputs = document.querySelectorAll('#products-list input[type="number"]');
-        inputs.forEach(function(input) {
-            var slug = input.dataset.slug;
-            var unit = input.dataset.unit;
-            if (!data[slug]) data[slug] = { preco_kg: 0, preco_un: 0, ativo: true };
-            var val = parseFloat(input.value);
-            if (isNaN(val) || val < 0) val = 0;
-            if (unit === 'kg') data[slug].preco_kg = val;
-            if (unit === 'un') data[slug].preco_un = val;
-        });
-
-        btnSave.disabled = true;
-        btnSave.textContent = 'A guardar...';
-
-        fetch('api.php?action=guardar', {
+    function apiPost(action, data, cb) {
+        fetch('api.php?action=' + encodeURIComponent(action), {
             method: 'POST',
+            credentials: 'same-origin',
             headers: {
                 'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': csrfToken || ''
+                'X-CSRF-Token': csrfToken
             },
             body: JSON.stringify(data)
         })
-            .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
-            .then(function(res) {
-                if (res.ok && res.data.ok) {
-                    showToast('Preços guardados com sucesso!', 'success');
-                } else {
-                    showToast(res.data.error || 'Erro ao guardar preços.', 'error');
-                    /* Refresh CSRF token if session expired */
-                    if (res.data.error && res.data.error.indexOf('CSRF') !== -1) {
-                        checkStatus();
-                    }
-                }
-            })
-            .catch(function() {
-                showToast('Erro de ligação. Tente novamente.', 'error');
-            })
-            .finally(function() {
-                btnSave.disabled = false;
-                btnSave.textContent = 'Guardar Preços';
-            });
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            if (d.error) cb(d.error);
+            else cb(null, d);
+        })
+        .catch(function(e) { cb(e.message || 'Erro de rede'); });
     }
 
-    /* ====================================================
-       EVENT LISTENERS
-       ==================================================== */
-    loginForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        var user = usernameInput.value.trim();
-        var pw = passwordInput.value.trim();
-        if (!user || !pw) {
-            showLoginError('Introduza o utilizador e a password.');
+    function apiUpload(action, formData, cb) {
+        fetch('api.php?action=' + encodeURIComponent(action), {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'X-CSRF-Token': csrfToken },
+            body: formData
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            if (d.error) cb(d.error);
+            else cb(null, d);
+        })
+        .catch(function(e) { cb(e.message || 'Erro de rede'); });
+    }
+
+    function apiLogin(username, password, cb) {
+        var fd = new FormData();
+        fd.append('username', username);
+        fd.append('password', password);
+        fetch('api.php?action=login', {
+            method: 'POST',
+            credentials: 'same-origin',
+            body: fd
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            if (d.error) cb(d.error);
+            else cb(null, d);
+        })
+        .catch(function(e) { cb(e.message || 'Erro de rede'); });
+    }
+
+    /* ============ DATA ============ */
+    function loadAdminData(cb) {
+        apiGet('produtos-admin', function(err, d) {
+            if (err) {
+                if (typeof err === 'object' && err.error) { showToast(err.error, 'error'); }
+                else if (typeof err === 'string') { showToast(err, 'error'); }
+                if (cb) cb();
+                return;
+            }
+            adminData = d;
+            if (cb) cb();
+        });
+    }
+
+    function getCategoriesSorted() {
+        if (!adminData || !adminData.categorias) return [];
+        return adminData.categorias.slice().sort(function(a, b) { return a.ordem - b.ordem; });
+    }
+
+    function getProductsByCategory(catId) {
+        if (!adminData || !adminData.produtos) return [];
+        return adminData.produtos
+            .filter(function(p) { return p.cat === catId; })
+            .sort(function(a, b) { return a.ordem - b.ordem; });
+    }
+
+    function getCategoryById(catId) {
+        if (!adminData || !adminData.categorias) return null;
+        for (var i = 0; i < adminData.categorias.length; i++) {
+            if (adminData.categorias[i].id === catId) return adminData.categorias[i];
+        }
+        return null;
+    }
+
+    function countProductsInCategory(catId) {
+        if (!adminData || !adminData.produtos) return 0;
+        var c = 0;
+        for (var i = 0; i < adminData.produtos.length; i++) {
+            if (adminData.produtos[i].cat === catId) c++;
+        }
+        return c;
+    }
+
+    function countProductsInSubcategory(subcatId) {
+        if (!adminData || !adminData.produtos) return 0;
+        var c = 0;
+        for (var i = 0; i < adminData.produtos.length; i++) {
+            if (adminData.produtos[i].subcat === subcatId) c++;
+        }
+        return c;
+    }
+
+    /* ============ TOAST ============ */
+    function showToast(msg, type) {
+        var container = document.getElementById('toast-container');
+        var t = document.createElement('div');
+        t.className = 'toast toast-' + (type || 'success');
+        t.textContent = msg;
+        container.appendChild(t);
+        setTimeout(function() {
+            t.style.opacity = '0';
+            t.style.transition = 'opacity 0.3s';
+            setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 300);
+        }, 3000);
+    }
+
+    /* ============ MODAL ============ */
+    function openModal(title, bodyHtml, onSave) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = bodyHtml;
+        modalSaveCallback = onSave;
+        document.getElementById('modal-overlay').classList.add('open');
+    }
+
+    function closeModal() {
+        document.getElementById('modal-overlay').classList.remove('open');
+        modalSaveCallback = null;
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-cancel').addEventListener('click', closeModal);
+    document.getElementById('modal-save').addEventListener('click', function() {
+        if (modalSaveCallback) modalSaveCallback();
+    });
+
+    document.getElementById('modal-overlay').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    /* ============ CONFIRM ============ */
+    function confirmAction(message, onConfirm) {
+        document.getElementById('confirm-message').textContent = message;
+        confirmCallback = onConfirm;
+        document.getElementById('confirm-overlay').classList.add('open');
+    }
+
+    function closeConfirm() {
+        document.getElementById('confirm-overlay').classList.remove('open');
+        confirmCallback = null;
+    }
+
+    document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
+    document.getElementById('confirm-ok').addEventListener('click', function() {
+        if (confirmCallback) confirmCallback();
+        closeConfirm();
+    });
+    document.getElementById('confirm-overlay').addEventListener('click', function(e) {
+        if (e.target === this) closeConfirm();
+    });
+
+    /* ============ VIEW SWITCHING ============ */
+    function switchView(name) {
+        currentView = name;
+        var items = $sidebar.querySelectorAll('.sidebar-item');
+        for (var i = 0; i < items.length; i++) {
+            items[i].classList.toggle('active', items[i].getAttribute('data-view') === name);
+        }
+        var panels = document.querySelectorAll('.view-panel');
+        for (var j = 0; j < panels.length; j++) {
+            panels[j].classList.toggle('active', panels[j].id === 'view-' + name);
+        }
+        renderCurrentView();
+    }
+
+    function renderCurrentView() {
+        switch (currentView) {
+            case 'precos': renderPrecos(); break;
+            case 'produtos': renderProdutos(); break;
+            case 'categorias': renderCategorias(); break;
+            case 'sazonais': renderSazonais(); break;
+        }
+    }
+
+    $sidebar.addEventListener('click', function(e) {
+        var item = e.target.closest('.sidebar-item');
+        if (item) switchView(item.getAttribute('data-view'));
+    });
+
+    /* ============ COLLAPSIBLE HELPER ============ */
+    function toggleCollapse(e) {
+        var header = e.currentTarget;
+        header.classList.toggle('collapsed');
+        var body = header.nextElementSibling;
+        if (body) {
+            body.style.display = header.classList.contains('collapsed') ? 'none' : '';
+        }
+    }
+
+    /* ============ HTML ESCAPING ============ */
+    function esc(str) {
+        var d = document.createElement('div');
+        d.appendChild(document.createTextNode(str || ''));
+        return d.innerHTML;
+    }
+
+    /* ============ VIEW 1: PRECOS ============ */
+    function renderPrecos() {
+        var panel = document.getElementById('view-precos');
+        if (!adminData) { panel.innerHTML = '<div class="loading-spinner"><div class="spinner"></div> A carregar...</div>'; return; }
+
+        var cats = getCategoriesSorted();
+        var html = '<h1 class="view-title">Precos</h1>';
+
+        for (var i = 0; i < cats.length; i++) {
+            var cat = cats[i];
+            var prods = getProductsByCategory(cat.id);
+            if (prods.length === 0) continue;
+
+            html += '<div class="cat-section">';
+            html += '<div class="cat-header" onclick="this.classList.toggle(\'collapsed\');var b=this.nextElementSibling;b.style.display=this.classList.contains(\'collapsed\')?\'none\':\'\'">';
+            html += '<span class="chevron">&#9660;</span>';
+            html += '<span class="cat-emoji">' + esc(cat.emoji) + '</span>';
+            html += '<span class="cat-name">' + esc(cat.nome) + '</span>';
+            html += '<span class="cat-count">' + prods.length + '</span>';
+            html += '</div>';
+            html += '<div class="cat-body">';
+
+            for (var j = 0; j < prods.length; j++) {
+                var p = prods[j];
+                var cls = p.ativo ? '' : ' inactive';
+                html += '<div class="price-row' + cls + '">';
+                html += '<span class="price-name">' + esc(p.nome) + '</span>';
+                html += '<div class="price-input-wrap">';
+                html += '<input type="number" class="price-input" data-slug="' + esc(p.slug) + '" value="' + (p.preco_kg || '') + '" step="0.01" min="0" placeholder="0.00">';
+                html += '<span>&euro;/kg</span>';
+                html += '</div>';
+                html += '</div>';
+            }
+
+            html += '</div></div>';
+        }
+
+        html += '<div class="save-bar"><button class="btn btn-primary" id="btn-save-precos">Guardar Precos</button></div>';
+        panel.innerHTML = html;
+    }
+
+    function savePrecos() {
+        var inputs = document.querySelectorAll('#view-precos .price-input');
+        var data = {};
+        for (var i = 0; i < inputs.length; i++) {
+            var slug = inputs[i].getAttribute('data-slug');
+            var val = parseFloat(inputs[i].value);
+            data[slug] = isNaN(val) ? 0 : val;
+        }
+
+        apiPost('guardar-precos', data, function(err, res) {
+            if (err) { showToast(err, 'error'); return; }
+            showToast('Precos guardados com sucesso!', 'success');
+            loadAdminData(renderCurrentView);
+        });
+    }
+
+    /* ============ VIEW 2: PRODUTOS ============ */
+    function renderProdutos() {
+        var panel = document.getElementById('view-produtos');
+        if (!adminData) { panel.innerHTML = '<div class="loading-spinner"><div class="spinner"></div> A carregar...</div>'; return; }
+
+        var cats = getCategoriesSorted();
+        var html = '<div class="view-toolbar">';
+        html += '<h1 class="view-title" style="margin-bottom:0">Produtos</h1>';
+        html += '<button class="btn btn-primary" id="btn-add-produto">+ Adicionar Produto</button>';
+        html += '</div>';
+
+        for (var i = 0; i < cats.length; i++) {
+            var cat = cats[i];
+            var prods = getProductsByCategory(cat.id);
+            if (prods.length === 0) continue;
+
+            html += '<div class="cat-section">';
+            html += '<div class="cat-header" onclick="this.classList.toggle(\'collapsed\');var b=this.nextElementSibling;b.style.display=this.classList.contains(\'collapsed\')?\'none\':\'\'">';
+            html += '<span class="chevron">&#9660;</span>';
+            html += '<span class="cat-emoji">' + esc(cat.emoji) + '</span>';
+            html += '<span class="cat-name">' + esc(cat.nome) + '</span>';
+            html += '<span class="cat-count">' + prods.length + '</span>';
+            html += '</div>';
+            html += '<div class="cat-body">';
+
+            for (var j = 0; j < prods.length; j++) {
+                var p = prods[j];
+                var cls = p.ativo ? '' : ' inactive';
+                var imgSrc = p.img ? 'assets/images/' + p.img : 'assets/images/produtos/placeholder.jpg';
+                var priceStr = p.preco_kg > 0 ? (p.preco_kg.toFixed(2) + ' &euro;/kg') : 'sob consulta';
+                var dotCls = p.ativo ? 'active' : 'inactive';
+
+                html += '<div class="product-row' + cls + '">';
+                html += '<img class="product-thumb" src="' + esc(imgSrc) + '" alt="' + esc(p.nome) + '" onerror="this.src=\'assets/images/produtos/placeholder.jpg\'">';
+                html += '<div class="product-info">';
+                html += '<div class="product-name">' + esc(p.nome) + '</div>';
+                html += '<div class="product-price">' + priceStr + '</div>';
+                html += '</div>';
+                html += '<div class="status-dot ' + dotCls + '" data-slug="' + esc(p.slug) + '" data-ativo="' + (p.ativo ? '1' : '0') + '" title="Clique para alternar ativo/inativo"></div>';
+                html += '<div class="product-actions">';
+
+                // Reorder buttons
+                var isFirst = (j === 0);
+                var isLast = (j === prods.length - 1);
+                html += '<button class="btn-icon btn-move-up" data-slug="' + esc(p.slug) + '" data-cat="' + esc(cat.id) + '"' + (isFirst ? ' disabled' : '') + ' title="Mover para cima">&uarr;</button>';
+                html += '<button class="btn-icon btn-move-down" data-slug="' + esc(p.slug) + '" data-cat="' + esc(cat.id) + '"' + (isLast ? ' disabled' : '') + ' title="Mover para baixo">&darr;</button>';
+                html += '<button class="btn-icon btn-edit-prod" data-slug="' + esc(p.slug) + '" title="Editar">&#9998;</button>';
+                html += '<button class="btn-icon btn-delete-prod" data-slug="' + esc(p.slug) + '" data-nome="' + esc(p.nome) + '" title="Apagar" style="color:var(--red)">&#128465;</button>';
+                html += '</div>';
+                html += '</div>';
+            }
+
+            html += '</div></div>';
+        }
+
+        panel.innerHTML = html;
+    }
+
+    function handleProdutosClick(e) {
+        var target = e.target;
+
+        // Add product
+        if (target.id === 'btn-add-produto' || target.closest('#btn-add-produto')) {
+            openProdutoModal(null);
             return;
         }
-        doLogin(user, pw);
+
+        // Toggle ativo
+        if (target.classList.contains('status-dot')) {
+            var slug = target.getAttribute('data-slug');
+            var isAtivo = target.getAttribute('data-ativo') === '1';
+            toggleProdutoAtivo(slug, !isAtivo);
+            return;
+        }
+
+        // Edit
+        var editBtn = target.closest('.btn-edit-prod');
+        if (editBtn) {
+            openProdutoModal(editBtn.getAttribute('data-slug'));
+            return;
+        }
+
+        // Delete
+        var delBtn = target.closest('.btn-delete-prod');
+        if (delBtn) {
+            var slug = delBtn.getAttribute('data-slug');
+            var nome = delBtn.getAttribute('data-nome');
+            confirmAction('Tem a certeza que quer apagar "' + nome + '"?', function() {
+                apiPost('produto-apagar', { slug: slug }, function(err) {
+                    if (err) { showToast(err, 'error'); return; }
+                    showToast('Produto apagado', 'success');
+                    loadAdminData(renderCurrentView);
+                });
+            });
+            return;
+        }
+
+        // Move up
+        var upBtn = target.closest('.btn-move-up');
+        if (upBtn && !upBtn.disabled) {
+            reorderProduct(upBtn.getAttribute('data-slug'), upBtn.getAttribute('data-cat'), -1);
+            return;
+        }
+
+        // Move down
+        var downBtn = target.closest('.btn-move-down');
+        if (downBtn && !downBtn.disabled) {
+            reorderProduct(downBtn.getAttribute('data-slug'), downBtn.getAttribute('data-cat'), 1);
+            return;
+        }
+    }
+
+    function toggleProdutoAtivo(slug, newAtivo) {
+        var prod = null;
+        for (var i = 0; i < adminData.produtos.length; i++) {
+            if (adminData.produtos[i].slug === slug) { prod = adminData.produtos[i]; break; }
+        }
+        if (!prod) return;
+
+        apiPost('produto-guardar', {
+            slug: prod.slug,
+            nome: prod.nome,
+            cat: prod.cat,
+            subcat: prod.subcat,
+            preco_kg: prod.preco_kg,
+            ativo: newAtivo
+        }, function(err) {
+            if (err) { showToast(err, 'error'); return; }
+            showToast(newAtivo ? 'Produto ativado' : 'Produto desativado', 'success');
+            loadAdminData(renderCurrentView);
+        });
+    }
+
+    function reorderProduct(slug, catId, direction) {
+        var prods = getProductsByCategory(catId);
+        var slugs = prods.map(function(p) { return p.slug; });
+        var idx = slugs.indexOf(slug);
+        if (idx < 0) return;
+        var newIdx = idx + direction;
+        if (newIdx < 0 || newIdx >= slugs.length) return;
+
+        // Swap
+        var tmp = slugs[idx];
+        slugs[idx] = slugs[newIdx];
+        slugs[newIdx] = tmp;
+
+        apiPost('produtos-ordem', { slugs: slugs }, function(err) {
+            if (err) { showToast(err, 'error'); return; }
+            loadAdminData(renderCurrentView);
+        });
+    }
+
+    function openProdutoModal(slug, preselectedCat) {
+        var prod = null;
+        if (slug) {
+            for (var i = 0; i < adminData.produtos.length; i++) {
+                if (adminData.produtos[i].slug === slug) { prod = adminData.produtos[i]; break; }
+            }
+        }
+
+        var title = prod ? 'Editar Produto' : 'Adicionar Produto';
+        var cats = getCategoriesSorted();
+
+        var catOptions = '<option value="">-- Selecionar --</option>';
+        for (var c = 0; c < cats.length; c++) {
+            var sel = (prod && prod.cat === cats[c].id) ? ' selected' : (!prod && preselectedCat === cats[c].id ? ' selected' : '');
+            catOptions += '<option value="' + esc(cats[c].id) + '"' + sel + '>' + esc(cats[c].emoji + ' ' + cats[c].nome) + '</option>';
+        }
+
+        var currentCatId = prod ? prod.cat : (preselectedCat || '');
+        var subcatOptions = buildSubcatOptions(currentCatId, prod ? prod.subcat : null);
+
+        var imgSrc = '';
+        if (prod && prod.img) {
+            imgSrc = 'assets/images/' + prod.img;
+        }
+
+        var html = '';
+        html += '<div class="form-group"><label>Nome *</label><input type="text" class="form-input" id="modal-prod-nome" value="' + esc(prod ? prod.nome : '') + '"></div>';
+        html += '<div class="form-group"><label>Categoria *</label><select class="form-select" id="modal-prod-cat">' + catOptions + '</select></div>';
+        html += '<div class="form-group"><label>Subcategoria</label><select class="form-select" id="modal-prod-subcat">' + subcatOptions + '</select></div>';
+        html += '<div class="form-group"><label>Preco &euro;/kg</label><input type="number" class="form-input" id="modal-prod-preco" value="' + (prod ? prod.preco_kg : '') + '" step="0.01" min="0" placeholder="0.00"></div>';
+        html += '<div class="form-group"><label>Foto</label><input type="file" id="modal-prod-file" accept="image/jpeg,image/png,image/webp">';
+        if (imgSrc) {
+            html += '<img class="img-preview" id="modal-prod-preview" src="' + esc(imgSrc) + '" onerror="this.style.display=\'none\'">';
+        } else {
+            html += '<img class="img-preview" id="modal-prod-preview" style="display:none">';
+        }
+        html += '</div>';
+        html += '<div class="form-group"><label class="form-checkbox"><input type="checkbox" id="modal-prod-ativo"' + (prod ? (prod.ativo ? ' checked' : '') : ' checked') + '><span>Ativo</span></label></div>';
+
+        openModal(title, html, function() {
+            saveProduto(slug);
+        });
+
+        // Dynamic subcategory filtering
+        setTimeout(function() {
+            var catSel = document.getElementById('modal-prod-cat');
+            if (catSel) {
+                catSel.addEventListener('change', function() {
+                    var subcatSel = document.getElementById('modal-prod-subcat');
+                    if (subcatSel) {
+                        subcatSel.innerHTML = buildSubcatOptions(catSel.value, null);
+                    }
+                });
+            }
+
+            // File preview
+            var fileInput = document.getElementById('modal-prod-file');
+            if (fileInput) {
+                fileInput.addEventListener('change', function() {
+                    var preview = document.getElementById('modal-prod-preview');
+                    if (this.files && this.files[0]) {
+                        var reader = new FileReader();
+                        reader.onload = function(e) {
+                            preview.src = e.target.result;
+                            preview.style.display = 'block';
+                        };
+                        reader.readAsDataURL(this.files[0]);
+                    }
+                });
+            }
+        }, 50);
+    }
+
+    function buildSubcatOptions(catId, selectedSubcat) {
+        var html = '<option value="">-- Nenhuma --</option>';
+        if (!catId || !adminData) return html;
+        var cat = getCategoryById(catId);
+        if (!cat || !cat.subcategorias) return html;
+        for (var s = 0; s < cat.subcategorias.length; s++) {
+            var sub = cat.subcategorias[s];
+            var sel = (selectedSubcat === sub.id) ? ' selected' : '';
+            html += '<option value="' + esc(sub.id) + '"' + sel + '>' + esc(sub.nome) + '</option>';
+        }
+        return html;
+    }
+
+    function saveProduto(existingSlug) {
+        var nome = document.getElementById('modal-prod-nome').value.trim();
+        var cat = document.getElementById('modal-prod-cat').value;
+        var subcat = document.getElementById('modal-prod-subcat').value || null;
+        var preco = parseFloat(document.getElementById('modal-prod-preco').value);
+        var ativo = document.getElementById('modal-prod-ativo').checked;
+        var fileInput = document.getElementById('modal-prod-file');
+
+        if (!nome) { showToast('Nome obrigatorio', 'error'); return; }
+        if (!cat) { showToast('Categoria obrigatoria', 'error'); return; }
+
+        var payload = {
+            nome: nome,
+            cat: cat,
+            subcat: subcat,
+            preco_kg: isNaN(preco) ? 0 : preco,
+            ativo: ativo
+        };
+        if (existingSlug) payload.slug = existingSlug;
+
+        apiPost('produto-guardar', payload, function(err, res) {
+            if (err) { showToast(err, 'error'); return; }
+
+            var savedSlug = res.slug;
+
+            // Upload image if selected
+            if (fileInput && fileInput.files && fileInput.files[0]) {
+                var fd = new FormData();
+                fd.append('slug', savedSlug);
+                fd.append('file', fileInput.files[0]);
+                apiUpload('upload-imagem', fd, function(upErr) {
+                    if (upErr) { showToast('Produto guardado, mas erro no upload: ' + upErr, 'error'); }
+                    else { showToast('Produto guardado com sucesso!', 'success'); }
+                    closeModal();
+                    loadAdminData(renderCurrentView);
+                });
+            } else {
+                showToast('Produto guardado com sucesso!', 'success');
+                closeModal();
+                loadAdminData(renderCurrentView);
+            }
+        });
+    }
+
+    /* ============ VIEW 3: CATEGORIAS ============ */
+    function renderCategorias() {
+        var panel = document.getElementById('view-categorias');
+        if (!adminData) { panel.innerHTML = '<div class="loading-spinner"><div class="spinner"></div> A carregar...</div>'; return; }
+
+        var cats = getCategoriesSorted();
+        var html = '<div class="view-toolbar">';
+        html += '<h1 class="view-title" style="margin-bottom:0">Categorias</h1>';
+        html += '<button class="btn btn-primary" id="btn-add-cat">+ Adicionar Categoria</button>';
+        html += '</div>';
+
+        for (var i = 0; i < cats.length; i++) {
+            var cat = cats[i];
+            var prodCount = countProductsInCategory(cat.id);
+            var subcats = cat.subcategorias || [];
+
+            html += '<div class="cat-list-item">';
+            html += '<div class="cat-list-header">';
+            html += '<span class="cat-emoji">' + esc(cat.emoji) + '</span>';
+            html += '<span class="cat-name">' + esc(cat.nome) + '</span>';
+            html += '<span class="badge badge-count">' + prodCount + ' produtos</span>';
+            if (cat.sazonal) html += '<span class="badge badge-sazonal">sazonal</span>';
+
+            html += '<div class="cat-list-actions">';
+            // Reorder
+            html += '<button class="btn-icon btn-cat-up" data-id="' + esc(cat.id) + '"' + (i === 0 ? ' disabled' : '') + ' title="Mover para cima">&uarr;</button>';
+            html += '<button class="btn-icon btn-cat-down" data-id="' + esc(cat.id) + '"' + (i === cats.length - 1 ? ' disabled' : '') + ' title="Mover para baixo">&darr;</button>';
+            html += '<button class="btn-icon btn-cat-edit" data-id="' + esc(cat.id) + '" title="Editar">&#9998;</button>';
+            html += '<button class="btn-icon btn-cat-delete" data-id="' + esc(cat.id) + '" data-nome="' + esc(cat.nome) + '"' + (prodCount > 0 ? ' disabled title="Nao pode apagar categoria com produtos"' : ' title="Apagar"') + ' style="color:var(--red)">&#128465;</button>';
+            html += '</div>';
+            html += '</div>';
+
+            // Subcategories
+            html += '<div class="cat-list-body">';
+            if (subcats.length > 0) {
+                for (var s = 0; s < subcats.length; s++) {
+                    var sub = subcats[s];
+                    var subProdCount = countProductsInSubcategory(sub.id);
+                    html += '<div class="subcat-row">';
+                    html += '<span class="subcat-name">' + esc(sub.nome) + '</span>';
+                    html += '<span class="badge badge-count" style="font-size:10px">' + subProdCount + '</span>';
+                    html += '<button class="btn-icon btn-small btn-subcat-edit" data-cat-id="' + esc(cat.id) + '" data-subcat-id="' + esc(sub.id) + '" title="Editar">&#9998;</button>';
+                    html += '<button class="btn-icon btn-small btn-subcat-delete" data-cat-id="' + esc(cat.id) + '" data-subcat-id="' + esc(sub.id) + '" data-nome="' + esc(sub.nome) + '"' + (subProdCount > 0 ? ' disabled title="Nao pode apagar subcategoria com produtos"' : ' title="Apagar"') + ' style="color:var(--red);font-size:11px">&#128465;</button>';
+                    html += '</div>';
+                }
+            }
+            html += '<button class="btn btn-secondary btn-small btn-add-subcat" data-cat-id="' + esc(cat.id) + '" style="margin-top:8px">+ Subcategoria</button>';
+            html += '</div>';
+            html += '</div>';
+        }
+
+        panel.innerHTML = html;
+    }
+
+    function handleCategoriasClick(e) {
+        var target = e.target;
+
+        // Add category
+        if (target.id === 'btn-add-cat' || target.closest('#btn-add-cat')) {
+            openCategoriaModal(null);
+            return;
+        }
+
+        // Edit category
+        var editBtn = target.closest('.btn-cat-edit');
+        if (editBtn) { openCategoriaModal(editBtn.getAttribute('data-id')); return; }
+
+        // Delete category
+        var delBtn = target.closest('.btn-cat-delete');
+        if (delBtn && !delBtn.disabled) {
+            var id = delBtn.getAttribute('data-id');
+            var nome = delBtn.getAttribute('data-nome');
+            confirmAction('Tem a certeza que quer apagar a categoria "' + nome + '"?', function() {
+                apiPost('categoria-apagar', { id: id }, function(err) {
+                    if (err) { showToast(err, 'error'); return; }
+                    showToast('Categoria apagada', 'success');
+                    loadAdminData(renderCurrentView);
+                });
+            });
+            return;
+        }
+
+        // Reorder up
+        var upBtn = target.closest('.btn-cat-up');
+        if (upBtn && !upBtn.disabled) { reorderCategory(upBtn.getAttribute('data-id'), -1); return; }
+
+        // Reorder down
+        var downBtn = target.closest('.btn-cat-down');
+        if (downBtn && !downBtn.disabled) { reorderCategory(downBtn.getAttribute('data-id'), 1); return; }
+
+        // Add subcategory
+        var addSubBtn = target.closest('.btn-add-subcat');
+        if (addSubBtn) { openSubcategoriaModal(addSubBtn.getAttribute('data-cat-id'), null); return; }
+
+        // Edit subcategory
+        var editSubBtn = target.closest('.btn-subcat-edit');
+        if (editSubBtn) { openSubcategoriaModal(editSubBtn.getAttribute('data-cat-id'), editSubBtn.getAttribute('data-subcat-id')); return; }
+
+        // Delete subcategory
+        var delSubBtn = target.closest('.btn-subcat-delete');
+        if (delSubBtn && !delSubBtn.disabled) {
+            var catId = delSubBtn.getAttribute('data-cat-id');
+            var subcatId = delSubBtn.getAttribute('data-subcat-id');
+            var nome = delSubBtn.getAttribute('data-nome');
+            confirmAction('Tem a certeza que quer apagar a subcategoria "' + nome + '"?', function() {
+                deleteSubcategoria(catId, subcatId);
+            });
+            return;
+        }
+    }
+
+    function reorderCategory(catId, direction) {
+        var cats = getCategoriesSorted();
+        var ids = cats.map(function(c) { return c.id; });
+        var idx = ids.indexOf(catId);
+        if (idx < 0) return;
+        var newIdx = idx + direction;
+        if (newIdx < 0 || newIdx >= ids.length) return;
+        var tmp = ids[idx];
+        ids[idx] = ids[newIdx];
+        ids[newIdx] = tmp;
+
+        apiPost('categorias-ordem', { ids: ids }, function(err) {
+            if (err) { showToast(err, 'error'); return; }
+            loadAdminData(renderCurrentView);
+        });
+    }
+
+    function openCategoriaModal(catId) {
+        var cat = catId ? getCategoryById(catId) : null;
+        var title = cat ? 'Editar Categoria' : 'Adicionar Categoria';
+
+        var html = '';
+        html += '<div class="form-group"><label>Nome *</label><input type="text" class="form-input" id="modal-cat-nome" value="' + esc(cat ? cat.nome : '') + '"></div>';
+        html += '<div class="form-group"><label>Emoji</label><input type="text" class="form-input" id="modal-cat-emoji" value="' + esc(cat ? cat.emoji : '') + '" style="width:80px"></div>';
+        html += '<div class="form-group"><label class="form-checkbox"><input type="checkbox" id="modal-cat-sazonal"' + (cat && cat.sazonal ? ' checked' : '') + '><span>Sazonal</span></label></div>';
+
+        openModal(title, html, function() {
+            var nome = document.getElementById('modal-cat-nome').value.trim();
+            var emoji = document.getElementById('modal-cat-emoji').value.trim();
+            var sazonal = document.getElementById('modal-cat-sazonal').checked;
+
+            if (!nome) { showToast('Nome obrigatorio', 'error'); return; }
+
+            var payload = { nome: nome, emoji: emoji, sazonal: sazonal };
+            if (cat) {
+                payload.id = cat.id;
+                payload.visivel = cat.visivel;
+                payload.subcategorias = cat.subcategorias || [];
+            } else {
+                payload.visivel = true;
+            }
+
+            apiPost('categoria-guardar', payload, function(err) {
+                if (err) { showToast(err, 'error'); return; }
+                showToast('Categoria guardada!', 'success');
+                closeModal();
+                loadAdminData(renderCurrentView);
+            });
+        });
+    }
+
+    function openSubcategoriaModal(catId, subcatId) {
+        var cat = getCategoryById(catId);
+        if (!cat) return;
+
+        var existingSub = null;
+        if (subcatId && cat.subcategorias) {
+            for (var i = 0; i < cat.subcategorias.length; i++) {
+                if (cat.subcategorias[i].id === subcatId) { existingSub = cat.subcategorias[i]; break; }
+            }
+        }
+
+        var title = existingSub ? 'Editar Subcategoria' : 'Adicionar Subcategoria';
+        var html = '<div class="form-group"><label>Nome *</label><input type="text" class="form-input" id="modal-subcat-nome" value="' + esc(existingSub ? existingSub.nome : '') + '"></div>';
+
+        openModal(title, html, function() {
+            var nome = document.getElementById('modal-subcat-nome').value.trim();
+            if (!nome) { showToast('Nome obrigatorio', 'error'); return; }
+
+            var subcats = (cat.subcategorias || []).slice();
+
+            if (existingSub) {
+                for (var i = 0; i < subcats.length; i++) {
+                    if (subcats[i].id === subcatId) {
+                        subcats[i] = { id: subcats[i].id, nome: nome, ordem: subcats[i].ordem };
+                        break;
+                    }
+                }
+            } else {
+                // Generate ID from catId + slugified name
+                var slugName = nome.toLowerCase()
+                    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                    .replace(/[^a-z0-9\s-]/g, '')
+                    .replace(/[\s-]+/g, '-').replace(/^-|-$/g, '');
+                var newId = catId + '-' + slugName;
+                // Ensure unique
+                var existingIds = subcats.map(function(s) { return s.id; });
+                var baseId = newId;
+                var counter = 2;
+                while (existingIds.indexOf(newId) >= 0) {
+                    newId = baseId + '-' + counter;
+                    counter++;
+                }
+
+                var maxOrdem = 0;
+                for (var j = 0; j < subcats.length; j++) {
+                    if (subcats[j].ordem > maxOrdem) maxOrdem = subcats[j].ordem;
+                }
+                subcats.push({ id: newId, nome: nome, ordem: maxOrdem + 1 });
+            }
+
+            apiPost('categoria-guardar', {
+                id: cat.id,
+                nome: cat.nome,
+                emoji: cat.emoji,
+                sazonal: cat.sazonal,
+                visivel: cat.visivel,
+                subcategorias: subcats
+            }, function(err) {
+                if (err) { showToast(err, 'error'); return; }
+                showToast('Subcategoria guardada!', 'success');
+                closeModal();
+                loadAdminData(renderCurrentView);
+            });
+        });
+    }
+
+    function deleteSubcategoria(catId, subcatId) {
+        var cat = getCategoryById(catId);
+        if (!cat) return;
+
+        var subcats = (cat.subcategorias || []).filter(function(s) { return s.id !== subcatId; });
+
+        apiPost('categoria-guardar', {
+            id: cat.id,
+            nome: cat.nome,
+            emoji: cat.emoji,
+            sazonal: cat.sazonal,
+            visivel: cat.visivel,
+            subcategorias: subcats
+        }, function(err) {
+            if (err) { showToast(err, 'error'); return; }
+            showToast('Subcategoria apagada', 'success');
+            loadAdminData(renderCurrentView);
+        });
+    }
+
+    /* ============ VIEW 4: SAZONAIS ============ */
+    function renderSazonais() {
+        var panel = document.getElementById('view-sazonais');
+        if (!adminData) { panel.innerHTML = '<div class="loading-spinner"><div class="spinner"></div> A carregar...</div>'; return; }
+
+        var cats = getCategoriesSorted();
+        var sazonais = cats.filter(function(c) { return c.sazonal; });
+        var nonSazonais = cats.filter(function(c) { return !c.sazonal; });
+
+        var html = '<div class="view-toolbar">';
+        html += '<h1 class="view-title" style="margin-bottom:0">Sazonais</h1>';
+
+        // Dropdown to make a category seasonal
+        if (nonSazonais.length > 0) {
+            html += '<div class="dropdown-wrap">';
+            html += '<button class="btn btn-secondary" id="btn-make-sazonal">Tornar categoria sazonal &#9660;</button>';
+            html += '<div class="dropdown-menu" id="dropdown-sazonal">';
+            for (var n = 0; n < nonSazonais.length; n++) {
+                html += '<div class="dropdown-item" data-id="' + esc(nonSazonais[n].id) + '">' + esc(nonSazonais[n].emoji + ' ' + nonSazonais[n].nome) + '</div>';
+            }
+            html += '</div></div>';
+        }
+        html += '</div>';
+
+        if (sazonais.length === 0) {
+            html += '<div class="empty-state"><div class="empty-icon">&#127807;</div><p>Sem categorias sazonais</p></div>';
+        }
+
+        for (var i = 0; i < sazonais.length; i++) {
+            var cat = sazonais[i];
+            var prods = getProductsByCategory(cat.id);
+
+            html += '<div class="season-card">';
+            html += '<div class="season-header">';
+            html += '<span class="cat-emoji">' + esc(cat.emoji) + '</span>';
+            html += '<span class="cat-name">' + esc(cat.nome) + '</span>';
+            html += '<div class="toggle-wrap">';
+            html += '<span class="toggle-label">Visivel no catalogo</span>';
+            html += '<label class="toggle"><input type="checkbox" class="toggle-visivel" data-id="' + esc(cat.id) + '"' + (cat.visivel ? ' checked' : '') + '><span class="toggle-slider"></span></label>';
+            html += '</div>';
+            html += '</div>';
+
+            html += '<div class="season-body">';
+            html += '<button class="btn btn-secondary btn-small btn-add-season-prod" data-cat="' + esc(cat.id) + '">+ Adicionar Produto</button>';
+
+            if (prods.length > 0) {
+                html += '<div class="season-products">';
+                for (var j = 0; j < prods.length; j++) {
+                    var p = prods[j];
+                    var imgSrc = p.img ? 'assets/images/' + p.img : 'assets/images/produtos/placeholder.jpg';
+                    var priceStr = p.preco_kg > 0 ? (p.preco_kg.toFixed(2) + ' &euro;/kg') : 'sob consulta';
+                    var dotCls = p.ativo ? 'active' : 'inactive';
+
+                    html += '<div class="product-row' + (p.ativo ? '' : ' inactive') + '">';
+                    html += '<img class="product-thumb" src="' + esc(imgSrc) + '" alt="' + esc(p.nome) + '" onerror="this.src=\'assets/images/produtos/placeholder.jpg\'">';
+                    html += '<div class="product-info"><div class="product-name">' + esc(p.nome) + '</div><div class="product-price">' + priceStr + '</div></div>';
+                    html += '<div class="status-dot ' + dotCls + '" data-slug="' + esc(p.slug) + '" data-ativo="' + (p.ativo ? '1' : '0') + '" title="Alternar ativo"></div>';
+                    html += '<div class="product-actions">';
+                    html += '<button class="btn-icon btn-edit-prod" data-slug="' + esc(p.slug) + '" title="Editar">&#9998;</button>';
+                    html += '</div>';
+                    html += '</div>';
+                }
+                html += '</div>';
+            } else {
+                html += '<div class="empty-state" style="padding:20px"><p>Sem produtos nesta categoria</p></div>';
+            }
+
+            html += '</div></div>';
+        }
+
+        panel.innerHTML = html;
+    }
+
+    function handleSazonaisClick(e) {
+        var target = e.target;
+
+        // Toggle dropdown
+        if (target.id === 'btn-make-sazonal' || target.closest('#btn-make-sazonal')) {
+            var dd = document.getElementById('dropdown-sazonal');
+            if (dd) dd.classList.toggle('open');
+            return;
+        }
+
+        // Make category sazonal
+        var ddItem = target.closest('.dropdown-item');
+        if (ddItem && ddItem.parentElement && ddItem.parentElement.id === 'dropdown-sazonal') {
+            var catId = ddItem.getAttribute('data-id');
+            var cat = getCategoryById(catId);
+            if (cat) {
+                apiPost('categoria-guardar', {
+                    id: cat.id,
+                    nome: cat.nome,
+                    emoji: cat.emoji,
+                    sazonal: true,
+                    visivel: cat.visivel,
+                    subcategorias: cat.subcategorias || []
+                }, function(err) {
+                    if (err) { showToast(err, 'error'); return; }
+                    showToast('Categoria marcada como sazonal', 'success');
+                    loadAdminData(renderCurrentView);
+                });
+            }
+            return;
+        }
+
+        // Toggle visibilidade
+        var toggleInput = target.closest('.toggle-visivel');
+        if (toggleInput) {
+            var catId = toggleInput.getAttribute('data-id');
+            var visivel = toggleInput.checked;
+            apiPost('categoria-visibilidade', { id: catId, visivel: visivel }, function(err) {
+                if (err) {
+                    showToast(err, 'error');
+                    toggleInput.checked = !visivel;
+                    return;
+                }
+                showToast(visivel ? 'Categoria visivel' : 'Categoria oculta', 'success');
+                loadAdminData(function() {}); // silent refresh
+            });
+            return;
+        }
+
+        // Add product to seasonal category
+        var addProdBtn = target.closest('.btn-add-season-prod');
+        if (addProdBtn) {
+            openProdutoModal(null, addProdBtn.getAttribute('data-cat'));
+            return;
+        }
+
+        // Toggle ativo
+        if (target.classList.contains('status-dot')) {
+            var slug = target.getAttribute('data-slug');
+            var isAtivo = target.getAttribute('data-ativo') === '1';
+            toggleProdutoAtivo(slug, !isAtivo);
+            return;
+        }
+
+        // Edit product
+        var editBtn = target.closest('.btn-edit-prod');
+        if (editBtn) {
+            openProdutoModal(editBtn.getAttribute('data-slug'));
+            return;
+        }
+    }
+
+    /* ============ LOGIN / AUTH ============ */
+    $loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        $loginError.textContent = '';
+        var user = document.getElementById('login-user').value.trim();
+        var pass = document.getElementById('login-pass').value;
+
+        if (!user || !pass) {
+            $loginError.textContent = 'Preencha todos os campos.';
+            return;
+        }
+
+        apiLogin(user, pass, function(err, data) {
+            if (err) {
+                $loginError.textContent = err;
+                return;
+            }
+            csrfToken = data.csrf_token || '';
+            showAdmin();
+        });
     });
 
-    btnLogout.addEventListener('click', function() {
-        doLogout();
+    document.getElementById('btn-logout').addEventListener('click', function(e) {
+        e.preventDefault();
+        apiPost('logout', {}, function() {
+            csrfToken = '';
+            adminData = null;
+            $adminView.style.display = 'none';
+            $loginView.style.display = 'flex';
+        });
     });
 
-    btnSave.addEventListener('click', function() {
-        savePrices();
+    function showLogin() {
+        $loginView.style.display = 'flex';
+        $adminView.style.display = 'none';
+    }
+
+    function showAdmin() {
+        $loginView.style.display = 'none';
+        $adminView.style.display = 'block';
+        loadAdminData(function() {
+            switchView('precos');
+        });
+    }
+
+    /* ============ ONE-TIME EVENT DELEGATION ============ */
+    document.getElementById('view-precos').addEventListener('click', function(e) {
+        if (e.target.id === 'btn-save-precos' || e.target.closest('#btn-save-precos')) { savePrecos(); }
+    });
+    document.getElementById('view-produtos').addEventListener('click', handleProdutosClick);
+    document.getElementById('view-categorias').addEventListener('click', handleCategoriasClick);
+    document.getElementById('view-sazonais').addEventListener('click', handleSazonaisClick);
+
+    /* ============ INIT ============ */
+    function init() {
+        apiGet('status', function(err, data) {
+            if (err || !data || !data.authed) {
+                showLogin();
+                return;
+            }
+            csrfToken = data.csrf_token || '';
+            showAdmin();
+        });
+    }
+
+    // Close dropdown on outside click
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.dropdown-wrap')) {
+            var dds = document.querySelectorAll('.dropdown-menu.open');
+            for (var i = 0; i < dds.length; i++) dds[i].classList.remove('open');
+        }
     });
 
-    /* ====================================================
-       INIT
-       ==================================================== */
-    checkStatus();
-    </script>
+    init();
+})();
+</script>
+
 </body>
 </html>
