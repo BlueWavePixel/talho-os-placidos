@@ -7,12 +7,7 @@
 ini_set('serialize_precision', 14);
 ini_set('precision', 14);
 ini_set('session.gc_maxlifetime', 7200);
-session_set_cookie_params([
-    'lifetime' => 7200,
-    'httponly'  => true,
-    'samesite'  => 'Strict',
-    'secure'   => isset($_SERVER['HTTPS']),
-]);
+session_set_cookie_params(7200, '/; SameSite=Strict', '', isset($_SERVER['HTTPS']), true);
 session_start();
 
 header('Content-Type: application/json; charset=utf-8');
@@ -174,9 +169,9 @@ switch ($action) {
             json_response($data);
         }
 
-        $cats = array_values(array_filter($data['categorias'], fn($c) => !empty($c['visivel'])));
+        $cats = array_values(array_filter($data['categorias'], function($c) { return !empty($c['visivel']); }));
         $visible_ids = array_column($cats, 'id');
-        $prods = array_values(array_filter($data['produtos'], fn($p) => !empty($p['ativo']) && in_array($p['cat'], $visible_ids)));
+        $prods = array_values(array_filter($data['produtos'], function($p) use ($visible_ids) { return !empty($p['ativo']) && in_array($p['cat'], $visible_ids); }));
 
         json_response(['categorias' => $cats, 'produtos' => $prods]);
         break;
@@ -494,7 +489,7 @@ switch ($action) {
             }
         }
 
-        $data['categorias'] = array_values(array_filter($data['categorias'], fn($c) => $c['id'] !== $id));
+        $data['categorias'] = array_values(array_filter($data['categorias'], function($c) use ($id) { return $c['id'] !== $id; }));
         write_data($data);
 
         // Remove empty image directory
