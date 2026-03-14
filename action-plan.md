@@ -13,7 +13,7 @@
 
 ## 1. Resumo Executivo
 
-Os Placidos - Talho e Charcutaria e um talho tradicional agora localizado no moderno Mercado de Brejos de Azeitao, encarnando o seu slogan "O Talho do Futuro... Com a tradicao do passado!". A BlueWavePixel ja construiu bases digitais solidas: logotipo e identidade profissionais, Instagram (@talhoosplacidos), nova pagina de Facebook, ficha no Google Maps, templates para redes sociais, QR code e uma campanha de Natal completa (9 publicacoes). Existe um conceito de website em talho-os-placidos.netlify.app, pronto para aprovacao. Apesar deste trabalho solido, a pontuacao digital global e de **3/10** devido a questoes por resolver: 3 paginas de Facebook antigas a gerar confusao, listagens em diretorios com moradas erradas, zero avaliacoes online, sem email profissional, e o website ainda nao publicado. Os proximos passos sao claros e alcancaveis -- resolver a confusao no Facebook, lancar o website, otimizar o Google Business, corrigir diretorios e construir uma base de avaliacoes. Com os alicerces ja colocados, o caminho para uma presenca digital forte e mais curto do que para a maioria dos negocios que comecam do zero.
+Os Placidos - Talho e Charcutaria e um talho tradicional agora localizado no moderno Mercado de Brejos de Azeitao, encarnando o seu slogan "O Talho do Futuro... Com a tradicao do passado!". A BlueWavePixel ja construiu bases digitais solidas: logotipo e identidade profissionais, Instagram (@talhoosplacidos), nova pagina de Facebook, ficha no Google Maps, templates para redes sociais, QR code e uma campanha de Natal completa (9 publicacoes). O website esta publicado e ativo em **www.talhoosplacidos.pt** (dominio proprio com alojamento cPanel via FTP). Apesar deste trabalho solido, a pontuacao digital global e de **5/10** devido a questoes por resolver: 3 paginas de Facebook antigas a gerar confusao, listagens em diretorios com moradas erradas, zero avaliacoes online, sem email profissional, e certificado SSL por configurar (Let's Encrypt). Os proximos passos sao claros e alcancaveis -- resolver a confusao no Facebook, configurar SSL, otimizar o Google Business, corrigir diretorios e construir uma base de avaliacoes. Com os alicerces ja colocados, o caminho para uma presenca digital forte e mais curto do que para a maioria dos negocios que comecam do zero.
 
 ---
 
@@ -25,7 +25,7 @@ Os Placidos - Talho e Charcutaria e um talho tradicional agora localizado no mod
 |---|---|
 | 1 | **Identidade profissional ja construida** -- logotipo, cores, templates, QR code tudo feito pela BlueWavePixel |
 | 2 | **Instagram + Facebook + Google Maps** ja ativos com algum conteudo |
-| 3 | **Conceito de website pronto** -- site single-page completo construido e a aguardar aprovacao |
+| 3 | **Website publicado** -- site single-page completo em www.talhoosplacidos.pt (dominio proprio, cPanel, FTP) |
 | 4 | **Posicionamento de marca forte** -- "O Talho do Futuro... Com a tradicao do passado!" e memoravel e diferenciador |
 | 5 | **Localizacao moderna** -- novo Mercado de Brejos de Azeitao e um cenario de qualidade para o negocio |
 
@@ -36,7 +36,7 @@ Os Placidos - Talho e Charcutaria e um talho tradicional agora localizado no mod
 | 1 | **3 paginas de Facebook antigas** a causar confusao e a fragmentar a presenca online |
 | 2 | **Zero avaliacoes online** em qualquer plataforma -- sem prova social para novos clientes |
 | 3 | **Listagens em diretorios desatualizadas** -- Portal Nacional, ViveresPortugal e outros mostram moradas erradas |
-| 4 | **Website nao esta ativo** -- conceito existe mas nao foi aprovado e publicado |
+| 4 | **Certificado SSL self-signed** -- precisa de Let's Encrypt configurado no cPanel |
 | 5 | **Sem email profissional** -- sem geral@talhoosplacidos.pt ou email de dominio similar |
 
 ---
@@ -47,7 +47,7 @@ Os Placidos - Talho e Charcutaria e um talho tradicional agora localizado no mod
 
 | # | Acao | Plataforma | Impacto |
 |---|---|---|---|
-| 1 | **Aprovar e lancar o website** -- o conceito esta construido, so precisa de aprovacao do cliente | Web | **CRITICO** -- presenca online profissional instantanea |
+| 1 | ~~**Website lancado**~~ ✓ -- ativo em www.talhoosplacidos.pt (dominio + cPanel + FTP) | Web | **CONCLUIDO** |
 | 2 | **Resolver paginas de Facebook antigas** -- fundir, despublicar ou redirecionar para a nova pagina | Facebook | **CRITICO** -- elimina confusao dos clientes |
 | 3 | **Otimizar perfil Google Business** -- adicionar mais fotos, definir categorias, verificar horario, adicionar servicos | Google | **ALTO** -- melhora visibilidade nas pesquisas locais |
 | 4 | **Pedir primeiras avaliacoes** -- pedir a clientes fieis para deixar avaliacoes no Google + Facebook | Google + Facebook | **ALTO** -- constroi prova social |
@@ -59,7 +59,7 @@ Os Placidos - Talho e Charcutaria e um talho tradicional agora localizado no mod
 | 5 | **Atualizar listagens nos diretorios** -- corrigir moradas erradas no Portal Nacional, ViveresPortugal e outros | Diretorios | **ALTO** -- evita que clientes vao a morada errada |
 | 6 | **Configurar WhatsApp Business** -- perfil comercial, respostas automaticas, catalogo | WhatsApp | **ALTO** -- permite encomendas e comunicacao profissional |
 | 7 | **Implementar calendario de conteudo** -- 2-3 posts/semana no Instagram + Facebook | Redes Sociais | **MEDIO** -- constroi engagement consistente |
-| 8 | **Registar dominio** -- talhoosplacidos.pt | Web | **MEDIO** -- URL profissional em vez de netlify.app |
+| 8 | ~~**Dominio registado**~~ ✓ -- talhoosplacidos.pt configurado com cPanel/FTP | Web | **CONCLUIDO** |
 
 ### Fase 3 -- Medio prazo (Mes 3-6)
 
@@ -129,20 +129,20 @@ Antes de entrar no diagnostico, e importante reconhecer o trabalho significativo
 
 | Categoria | Pontuacao | Notas |
 |---|---|---|
-| **Website** | **3/10** | Conceito construido e pronto mas nao publicado -- precisa de aprovacao do cliente |
+| **Website** | **7/10** | Publicado em www.talhoosplacidos.pt (cPanel/FTP) -- falta SSL Let's Encrypt e submissao ao Google Search Console |
 | **Google Business** | **5/10** | Ficha existe na morada correta -- precisa de otimizacao (fotos, avaliacoes, publicacoes, categorias) |
 | **Redes Sociais** | **4/10** | IG + FB ativos com conteudo, mas 3 paginas antigas de FB confundem, baixo alcance organico |
 | **SEO** | **2/10** | Sem website ativo para indexar, visibilidade de pesquisa minima |
 | **Reputacao Online** | **2/10** | Zero avaliacoes em qualquer plataforma -- lacuna critica no setor alimentar |
 | **Listagens em Diretorios** | **3/10** | Listado em varios mas Portal Nacional + ViveresPortugal tem moradas erradas |
 | **Consistencia da Marca** | **7/10** | Logotipo e identidade fortes implementados, cores e tagline consistentes |
-| **GERAL** | **3/10** | Boas bases construidas, mas questoes-chave por resolver |
+| **GERAL** | **5/10** | Website ativo, boas bases construidas -- falta SSL, avaliacoes, limpeza Facebook e diretorios |
 
 ### 5.3 Diagnostico por Categoria
 
 #### Website
 
-**Status:** Conceito construido em talho-os-placidos.netlify.app -- pendente de aprovacao do cliente.
+**Status:** ✓ Website publicado e ativo em **www.talhoosplacidos.pt** (dominio proprio, alojamento cPanel com deploy via FTP).
 
 **O que existe:**
 - Website single-page responsivo com 5 seccoes: Hero, Sobre Nos, Produtos, Localizacao/Horario, Contactos
@@ -153,13 +153,15 @@ Antes de entrar no diagnostico, e importante reconhecer o trabalho significativo
 - Meta tags SEO e Open Graph
 - Imagens otimizadas (reduzidas de 206 MB para 4.1 MB)
 - Fontes: Playfair Display (titulos) + Inter (corpo)
+- Dominio talhoosplacidos.pt registado e configurado
 
 **O que precisa de acontecer:**
-1. Cliente deve aprovar o conceito
-2. Publicar no URL de producao
-3. Registar dominio talhoosplacidos.pt
-4. Submeter ao Google Search Console
-5. Adicionar ao perfil Google Business como link do website
+1. ~~Cliente deve aprovar o conceito~~ ✓
+2. ~~Publicar no URL de producao~~ ✓
+3. ~~Registar dominio talhoosplacidos.pt~~ ✓
+4. Configurar certificado SSL (Let's Encrypt via cPanel)
+5. Submeter ao Google Search Console
+6. Adicionar ao perfil Google Business como link do website
 
 #### Redes Sociais
 
@@ -226,8 +228,8 @@ Antes de entrar no diagnostico, e importante reconhecer o trabalho significativo
 
 | Categoria | Ferramenta | Proposito | Custo |
 |---|---|---|---|
-| Alojamento web | Netlify (atual) ou Cloudflare Pages | Alojamento estatico gratuito | Gratis |
-| Dominio | Dominios.pt ou PT.pt | Registo de talhoosplacidos.pt | 15 EUR -- 25 EUR/ano |
+| Alojamento web | cPanel (FTP deploy) | Alojamento com dominio proprio | Incluido no plano de alojamento |
+| Dominio | talhoosplacidos.pt ✓ | Registado e ativo | Ja pago |
 | Email | Zoho Mail (gratis) ou Google Workspace | Email profissional | 0 EUR -- 6 EUR/mes |
 | Redes sociais | Meta Business Suite | Agendar e gerir posts FB + IG | Gratis |
 | Design | Canva (gratis ou Pro) | Graficos para redes sociais, menus, flyers | 0 EUR -- 11 EUR/mes |
@@ -247,10 +249,10 @@ FASE 1 -- IMEDIATO                  FASE 2 -- CURTO PRAZO
 (Semanas 1-2)                       (Mes 1-2)
 -------------------------------     --------------------------------
 Semana 1:                           Mes 1:
-- Cliente aprova website             - Corrigir listagens em diretorios
-- Website fica ativo (Netlify)       - Configurar WhatsApp Business
+- ✓ Website ativo (talhoosplacidos.pt) - Corrigir listagens em diretorios
+- Configurar SSL Let's Encrypt       - Configurar WhatsApp Business
 - Resolver paginas antigas Facebook  - Iniciar calendario de conteudo (2-3/semana)
-- Otimizar Google Business           - Registar dominio talhoosplacidos.pt
+- Otimizar Google Business           - ✓ Dominio registado
 
 Semana 2:                           Mes 2:
 - Pedir primeiras 10 avaliacoes      - Configurar Google Analytics

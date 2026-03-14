@@ -3,3 +3,5 @@
 multimedia/**/*.pdf
 multimedia/**/Logo_e_frase_*.png
 multimedia/**/Imagem com Logo.png
+.wrangler/
+*:Zone.Identifier
