@@ -12,8 +12,8 @@
 
 **Important context:**
 - No local PHP — all PHP testing happens on production server via FTP + curl
-- Deploy: FTP to `ftp://94.126.169.39` with user `admin@talhoosplacidos.pt:aPDRAvpdra2026*` to `public_html/`
-- Admin credentials: `vitorplacido` / `***CREDENCIAL-REMOVIDA-19-08-2026***`
+- Deploy: FTP to `ftp://94.126.169.39` with user `admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]` to `public_html/`
+- Admin credentials: `vitorplacido` / `[PASSWORD REMOVIDA]`
 - Current admin.html is ~1183 lines (will be rewritten)
 - UNIT_CFG stays hardcoded in encomendas.js (out of scope)
 
@@ -101,7 +101,7 @@ The implementer must copy the full PRODUCTS array (77 items) from `site/js/encom
 
 ```bash
 cd /home/pestanislau/novos-projetos/talho-os-placidos/site
-curl -s -T migrate.php -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" "ftp://94.126.169.39/public_html/migrate.php"
+curl -s -T migrate.php -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" "ftp://94.126.169.39/public_html/migrate.php"
 ```
 
 Then run via curl:
@@ -138,7 +138,7 @@ git commit -m "feat: migration script + produtos.json (77 produtos, 7 categorias
 - [ ] **Step 5: Remove migrate.php from server**
 
 ```bash
-curl -s -Q "DELE /public_html/migrate.php" -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" "ftp://94.126.169.39/"
+curl -s -Q "DELE /public_html/migrate.php" -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" "ftp://94.126.169.39/"
 ```
 
 Or upload an empty placeholder and verify it's gone.
@@ -255,7 +255,7 @@ case 'produtos-admin':
 
 ```bash
 cd /home/pestanislau/novos-projetos/talho-os-placidos/site
-curl -s -T api.php -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" "ftp://94.126.169.39/public_html/api.php"
+curl -s -T api.php -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" "ftp://94.126.169.39/public_html/api.php"
 ```
 
 Test public endpoint:
@@ -480,14 +480,14 @@ case 'guardar-precos':
 
 ```bash
 cd /home/pestanislau/novos-projetos/talho-os-placidos/site
-curl -s -T api.php -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" "ftp://94.126.169.39/public_html/api.php"
+curl -s -T api.php -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" "ftp://94.126.169.39/public_html/api.php"
 ```
 
 Test login + create product:
 ```bash
 # Login
 COOKIE=$(mktemp)
-RESP=$(curl -s -c "$COOKIE" -d "username=vitorplacido&password=VPDRA%23apdra2003" "https://talhoosplacidos.pt/api.php?action=login")
+RESP=$(curl -s -c "$COOKIE" -d "username=vitorplacido&password=[PASSWORD REMOVIDA]" "https://talhoosplacidos.pt/api.php?action=login")
 CSRF=$(echo "$RESP" | python3 -c "import json,sys; print(json.load(sys.stdin).get('csrf_token',''))")
 echo "CSRF: $CSRF"
 
@@ -813,14 +813,14 @@ php_value post_max_size 7M
 
 ```bash
 cd /home/pestanislau/novos-projetos/talho-os-placidos/site
-curl -s -T api.php -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" "ftp://94.126.169.39/public_html/api.php"
-curl -s -T .htaccess -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" "ftp://94.126.169.39/public_html/.htaccess"
+curl -s -T api.php -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" "ftp://94.126.169.39/public_html/api.php"
+curl -s -T .htaccess -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" "ftp://94.126.169.39/public_html/.htaccess"
 ```
 
 Test category visibility toggle:
 ```bash
 COOKIE=$(mktemp)
-RESP=$(curl -s -c "$COOKIE" -d "username=vitorplacido&password=VPDRA%23apdra2003" "https://talhoosplacidos.pt/api.php?action=login")
+RESP=$(curl -s -c "$COOKIE" -d "username=vitorplacido&password=[PASSWORD REMOVIDA]" "https://talhoosplacidos.pt/api.php?action=login")
 CSRF=$(echo "$RESP" | python3 -c "import json,sys; print(json.load(sys.stdin).get('csrf_token',''))")
 
 # Toggle cabrito visible
@@ -1085,11 +1085,11 @@ The implementer must write the COMPLETE admin.html file. Use the existing `admin
 
 ```bash
 cd /home/pestanislau/novos-projetos/talho-os-placidos/site
-curl -s -T admin.html -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" "ftp://94.126.169.39/public_html/admin.html"
+curl -s -T admin.html -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" "ftp://94.126.169.39/public_html/admin.html"
 ```
 
 Open `talhoosplacidos.pt/admin.html` in browser:
-1. Login with vitorplacido / ***CREDENCIAL-REMOVIDA-19-08-2026***
+1. Login with vitorplacido / [PASSWORD REMOVIDA]
 2. Verify sidebar appears with 4 items
 3. Verify Preços view loads with products grouped by category
 4. Change a price, click Guardar, verify toast success
@@ -1176,7 +1176,7 @@ Key behaviors:
 
 ```bash
 cd /home/pestanislau/novos-projetos/talho-os-placidos/site
-curl -s -T admin.html -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" "ftp://94.126.169.39/public_html/admin.html"
+curl -s -T admin.html -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" "ftp://94.126.169.39/public_html/admin.html"
 ```
 
 Test in browser:
@@ -1479,8 +1479,8 @@ Check `buildMessage()` function and ensure it uses the same variable names.
 
 ```bash
 cd /home/pestanislau/novos-projetos/talho-os-placidos/site
-curl -s -T js/encomendas.js -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" "ftp://94.126.169.39/public_html/js/encomendas.js"
-curl -s -T api.php -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" "ftp://94.126.169.39/public_html/api.php"
+curl -s -T js/encomendas.js -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" "ftp://94.126.169.39/public_html/js/encomendas.js"
+curl -s -T api.php -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" "ftp://94.126.169.39/public_html/api.php"
 ```
 
 Test in browser:
@@ -1514,7 +1514,7 @@ Upload all changed files:
 cd /home/pestanislau/novos-projetos/talho-os-placidos/site
 for file in api.php admin.html js/encomendas.js .htaccess produtos.json; do
   [ -f "$file" ] && curl -s -T "$file" --ftp-create-dirs \
-    -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" \
+    -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" \
     "ftp://94.126.169.39/public_html/$file" && echo "OK: $file" || echo "FAIL: $file"
 done
 ```
@@ -1536,7 +1536,7 @@ Test checklist:
 ```bash
 # Remove catalogo.json (now catalogo.legacy.json on server, kept as backup)
 # Remove migrate.php (should already be gone)
-curl -s -Q "DELE /public_html/migrate.php" -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" "ftp://94.126.169.39/" 2>/dev/null || true
+curl -s -Q "DELE /public_html/migrate.php" -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" "ftp://94.126.169.39/" 2>/dev/null || true
 ```
 
 - [ ] **Step 4: Git cleanup and final commit**
@@ -1563,7 +1563,7 @@ Full deploy to ensure production matches git:
 cd /home/pestanislau/novos-projetos/talho-os-placidos/site
 find . -type f -not -path './.wrangler/*' -not -name 'catalogo.json' -not -name 'catalogo.legacy.json' -not -name 'catalogo.backup.json' -not -name 'login_attempts.json' -not -name 'produtos.backup.json' | while read file; do
   curl -s -T "$file" --ftp-create-dirs \
-    -u "admin@talhoosplacidos.pt:aPDRAvpdra2026*" \
+    -u "admin@talhoosplacidos.pt:[PASSWORD REMOVIDA]" \
     "ftp://94.126.169.39/public_html/${file#./}"
 done
 echo "Deploy completo!"
