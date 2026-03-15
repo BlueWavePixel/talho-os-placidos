@@ -161,11 +161,12 @@ switch ($action) {
 
     case 'produtos':
         // PUBLIC: return only visible categories + active products
-        // ?all=1 returns everything (for seasonal preview)
+        // ?all=1 returns everything (requires auth - for admin/seasonal preview)
         $all  = ($_GET['all'] ?? '') === '1';
         $data = read_data();
 
         if ($all) {
+            require_auth();
             json_response($data);
         }
 

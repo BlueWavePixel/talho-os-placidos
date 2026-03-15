@@ -5,3 +5,12 @@ multimedia/**/Logo_e_frase_*.png
 multimedia/**/Imagem com Logo.png
 .wrangler/
 *:Zone.Identifier
+
+# Segurança
+.env
+.env.*
+*.key
+*.pem
+*.log
+site/produtos.backup.json
+site/login_attempts.json

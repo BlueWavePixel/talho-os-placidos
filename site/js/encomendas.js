@@ -528,9 +528,19 @@
             closeDrawer();
         });
 
+        /* RGPD consent checkbox */
+        var consentCheckbox = document.getElementById('cart-consent');
+        var sendBtn = document.getElementById('btn-send-order');
+        if (consentCheckbox && sendBtn) {
+            consentCheckbox.addEventListener('change', function () {
+                sendBtn.disabled = !this.checked;
+            });
+        }
+
         /* Send order */
         document.getElementById('btn-send-order').addEventListener('click', function () {
             if (cartItemCount() === 0) return;
+            if (consentCheckbox && !consentCheckbox.checked) return;
             var msg = buildMessage();
             window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
         });
