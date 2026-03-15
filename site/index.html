@@ -49,7 +49,6 @@
     <section class="hero" id="inicio">
         <div class="hero-overlay"></div>
         <div class="container hero-content">
-            <p class="hero-subtitle">Carnes frescas e charcutaria de qualidade no coração de Azeitão</p>
             <div class="hero-buttons">
                 <a href="https://wa.me/351939372440?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20uma%20encomenda." class="btn btn-primary" target="_blank" rel="noopener noreferrer">
                     <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -57,6 +56,7 @@
                 </a>
                 <a href="#localizacao" class="btn btn-outline">Ver Localização</a>
             </div>
+            <p class="hero-subtitle">Carnes frescas e charcutaria de qualidade no coração de Azeitão</p>
         </div>
     </section>
 
@@ -107,242 +107,117 @@
         <div class="container">
             <h2 class="section-title section-title-light">Os Nossos Produtos</h2>
             <p class="section-subtitle">Seleção diária das melhores carnes e charcutaria artesanal</p>
-            <div class="products-grid">
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="assets/images/foto-montra-carnes-real.jpg" alt="Montra de carnes frescas do Talho Os Plácidos" loading="lazy">
-                    </div>
-                    <div class="product-info">
-                        <h3>Carnes Frescas</h3>
-                        <p>Novilho, porco e vitela. Cortes tradicionais e especiais, sempre frescos.</p>
+
+            <!-- CARROSSEL DE CATEGORIAS -->
+            <div class="carousel" id="products-carousel">
+                <button class="carousel-arrow carousel-prev" aria-label="Categoria anterior">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="carousel-track">
+
+                        <!-- SLIDE: Novilho -->
+                        <div class="carousel-slide">
+                            <h3 class="carousel-slide-title">Novilho</h3>
+                            <div class="carousel-grid">
+                                <div class="carousel-item"><img src="assets/images/produtos/novilho/bife-de-novilho.jpg" alt="Bife de Novilho" loading="lazy"><span>Bife de Novilho</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/novilho/vazia-de-novilho.jpg" alt="Vazia de Novilho" loading="lazy"><span>Vazia de Novilho</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/novilho/picanha.jpg" alt="Picanha" loading="lazy"><span>Picanha</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/novilho/costela-de-novilho.jpg" alt="Costela de Novilho" loading="lazy"><span>Costela de Novilho</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/novilho/entremeada-de-novilho.jpg" alt="Entremeada de Novilho" loading="lazy"><span>Entremeada</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/novilho/guisar-de-novilho.jpg" alt="Guisar de Novilho" loading="lazy"><span>Guisar</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/novilho/carne-de-cozer-novilho.jpg" alt="Carne de Cozer" loading="lazy"><span>Carne de Cozer</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/novilho/ganco-de-novilho.jpg" alt="Ganço de Novilho" loading="lazy"><span>Ganço</span></div>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE: Porco -->
+                        <div class="carousel-slide">
+                            <h3 class="carousel-slide-title">Porco</h3>
+                            <div class="carousel-grid">
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/bife-de-porco.jpg" alt="Bife de Porco" loading="lazy"><span>Bife de Porco</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/lombo-de-porco.jpg" alt="Lombo de Porco" loading="lazy"><span>Lombo</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/lombinho-de-porco.jpg" alt="Lombinho de Porco" loading="lazy"><span>Lombinho</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/entremeada-de-porco.jpg" alt="Entremeada de Porco" loading="lazy"><span>Entremeada</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/entrecosto-de-porco.jpg" alt="Entrecosto de Porco" loading="lazy"><span>Entrecosto</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/espetadas-de-porco-com-bacon.jpg" alt="Espetadas c/ Bacon" loading="lazy"><span>Espetadas c/ Bacon</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/costela-do-pe-porco.jpg" alt="Costela do Pé" loading="lazy"><span>Costela do Pé</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/costela-do-fundo-porco.jpg" alt="Costela do Fundo" loading="lazy"><span>Costela do Fundo</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/pa-de-porco-com-osso.jpg" alt="Pá c/ Osso" loading="lazy"><span>Pá c/ Osso</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/perna-de-porco-estufar.jpg" alt="Perna Estufar" loading="lazy"><span>Perna Estufar</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/chispe-da-mao.jpg" alt="Chispe da Mão" loading="lazy"><span>Chispe da Mão</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/guisar-de-porco.jpg" alt="Guisar de Porco" loading="lazy"><span>Guisar</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/salsicha-fresca.jpg" alt="Salsicha Fresca" loading="lazy"><span>Salsicha Fresca</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/almondegas.jpg" alt="Almôndegas" loading="lazy"><span>Almôndegas</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/popietes.jpg" alt="Popietes" loading="lazy"><span>Popietes</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/porco/salame-de-carne-com-queijo-e-bacon.jpg" alt="Salame c/ Queijo e Bacon" loading="lazy"><span>Salame c/ Queijo</span></div>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE: Aves -->
+                        <div class="carousel-slide">
+                            <h3 class="carousel-slide-title">Aves</h3>
+                            <div class="carousel-grid">
+                                <div class="carousel-item"><img src="assets/images/produtos/aves/frango-do-campo.jpg" alt="Frango do Campo" loading="lazy"><span>Frango do Campo</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/aves/frango.jpg" alt="Frango" loading="lazy"><span>Frango</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/aves/galinha-grande.jpg" alt="Galinha Grande" loading="lazy"><span>Galinha Grande</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/aves/peito-de-frango.jpg" alt="Peito de Frango" loading="lazy"><span>Peito de Frango</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/aves/pernas-de-frango.jpg" alt="Pernas de Frango" loading="lazy"><span>Pernas de Frango</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/aves/pernas-de-frango-recheadas-com-farinheira.jpg" alt="Pernas Recheadas" loading="lazy"><span>Pernas Recheadas</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/aves/miudos-de-frango.jpg" alt="Miúdos de Frango" loading="lazy"><span>Miúdos de Frango</span></div>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE: Peru -->
+                        <div class="carousel-slide">
+                            <h3 class="carousel-slide-title">Peru</h3>
+                            <div class="carousel-grid">
+                                <div class="carousel-item"><img src="assets/images/produtos/peru/perna-de-peru.jpg" alt="Perna de Perú" loading="lazy"><span>Perna de Perú</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/peru/asas-de-peru.jpg" alt="Asas de Perú" loading="lazy"><span>Asas de Perú</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/peru/bife-de-peru-1.jpg" alt="Bife de Perú" loading="lazy"><span>Bife de Perú</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/peru/espetadas-de-peru-1.jpg" alt="Espetadas de Perú" loading="lazy"><span>Espetadas de Perú</span></div>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE: Coelho -->
+                        <div class="carousel-slide">
+                            <h3 class="carousel-slide-title">Coelho</h3>
+                            <div class="carousel-grid">
+                                <div class="carousel-item"><img src="assets/images/produtos/coelho/coelho-pequeno.jpg" alt="Coelho Pequeno" loading="lazy"><span>Coelho Pequeno</span></div>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE: Enchidos -->
+                        <div class="carousel-slide">
+                            <h3 class="carousel-slide-title">Enchidos</h3>
+                            <div class="carousel-grid">
+                                <div class="carousel-item"><img src="assets/images/produtos/enchidos/chourico-alentejano.jpg" alt="Chouriço Alentejano" loading="lazy"><span>Chouriço Alentejano</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/enchidos/chourico-alentejano-especial.jpg" alt="Chouriço Especial" loading="lazy"><span>Chouriço Especial</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/enchidos/chourico-corrente.jpg" alt="Chouriço Corrente" loading="lazy"><span>Chouriço Corrente</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/enchidos/farinheira.jpg" alt="Farinheira" loading="lazy"><span>Farinheira</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/enchidos/morcela-alentejana.jpg" alt="Morcela Alentejana" loading="lazy"><span>Morcela Alentejana</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/enchidos/morcela-de-assar.jpg" alt="Morcela de Assar" loading="lazy"><span>Morcela de Assar</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/enchidos/alheira-de-mirandela.jpg" alt="Alheira de Mirandela" loading="lazy"><span>Alheira de Mirandela</span></div>
+                                <div class="carousel-item"><img src="assets/images/produtos/enchidos/bacon.jpg" alt="Bacon" loading="lazy"><span>Bacon</span></div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="assets/images/foto-montra-aves-real.jpg" alt="Montra de aves do Talho Os Plácidos" loading="lazy">
-                    </div>
-                    <div class="product-info">
-                        <h3>Aves</h3>
-                        <p>Frango, peru e outras aves. Inteiros ou em peças, prontos para a sua receita.</p>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="assets/images/foto-montra-enchidos-real.jpg" alt="Montra de enchidos do Talho Os Plácidos" loading="lazy">
-                    </div>
-                    <div class="product-info">
-                        <h3>Charcutaria</h3>
-                        <p>Chouriços, morcelas, alheiras e enchidos variados. Sabor autêntico português.</p>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="assets/images/foto-montra-variedade-real.jpg" alt="Montra de preparados do Talho Os Plácidos" loading="lazy">
-                    </div>
-                    <div class="product-info">
-                        <h3>Preparados</h3>
-                        <p>Espetadas, almôndegas e marinados prontos a grelhar. Ideal para churrascos.</p>
-                    </div>
-                </div>
+                <button class="carousel-arrow carousel-next" aria-label="Próxima categoria">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
             </div>
 
-            <!-- CATÁLOGO DE PRODUTOS -->
-            <div class="catalog-section" id="catalogo">
-                <h3 class="catalog-title">Catálogo Completo</h3>
-                <p class="catalog-subtitle">Explore a nossa variedade de carnes e enchidos</p>
-                <div class="catalog-filters">
-                    <button class="catalog-filter active" data-filter="all">Todos</button>
-                    <button class="catalog-filter" data-filter="novilho">Novilho</button>
-                    <button class="catalog-filter" data-filter="porco">Porco</button>
-                    <button class="catalog-filter" data-filter="aves">Aves</button>
-                    <button class="catalog-filter" data-filter="peru">Peru</button>
-                    <button class="catalog-filter" data-filter="coelho">Coelho</button>
-                    <button class="catalog-filter" data-filter="enchidos">Enchidos</button>
-                </div>
-                <div class="catalog-grid">
-                    <!-- NOVILHO -->
-                    <div class="catalog-item" data-category="novilho">
-                        <img src="assets/images/produtos/novilho/bife-de-novilho.jpg" alt="Bife de Novilho" loading="lazy">
-                        <span class="catalog-item-name">Bife de Novilho</span>
-                    </div>
-                    <div class="catalog-item" data-category="novilho">
-                        <img src="assets/images/produtos/novilho/vazia-de-novilho.jpg" alt="Vazia de Novilho" loading="lazy">
-                        <span class="catalog-item-name">Vazia de Novilho</span>
-                    </div>
-                    <div class="catalog-item" data-category="novilho">
-                        <img src="assets/images/produtos/novilho/picanha.jpg" alt="Picanha" loading="lazy">
-                        <span class="catalog-item-name">Picanha</span>
-                    </div>
-                    <div class="catalog-item" data-category="novilho">
-                        <img src="assets/images/produtos/novilho/costela-de-novilho.jpg" alt="Costela de Novilho" loading="lazy">
-                        <span class="catalog-item-name">Costela de Novilho</span>
-                    </div>
-                    <div class="catalog-item" data-category="novilho">
-                        <img src="assets/images/produtos/novilho/entremeada-de-novilho.jpg" alt="Entremeada de Novilho" loading="lazy">
-                        <span class="catalog-item-name">Entremeada de Novilho</span>
-                    </div>
-                    <div class="catalog-item" data-category="novilho">
-                        <img src="assets/images/produtos/novilho/guisar-de-novilho.jpg" alt="Guisar de Novilho" loading="lazy">
-                        <span class="catalog-item-name">Guisar de Novilho</span>
-                    </div>
-                    <div class="catalog-item" data-category="novilho">
-                        <img src="assets/images/produtos/novilho/carne-de-cozer-novilho.jpg" alt="Carne de Cozer Novilho" loading="lazy">
-                        <span class="catalog-item-name">Carne de Cozer</span>
-                    </div>
-                    <div class="catalog-item" data-category="novilho">
-                        <img src="assets/images/produtos/novilho/ganco-de-novilho.jpg" alt="Ganço de Novilho" loading="lazy">
-                        <span class="catalog-item-name">Ganço de Novilho</span>
-                    </div>
-                    <!-- PORCO -->
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/bife-de-porco.jpg" alt="Bife de Porco" loading="lazy">
-                        <span class="catalog-item-name">Bife de Porco</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/lombo-de-porco.jpg" alt="Lombo de Porco" loading="lazy">
-                        <span class="catalog-item-name">Lombo de Porco</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/lombinho-de-porco.jpg" alt="Lombinho de Porco" loading="lazy">
-                        <span class="catalog-item-name">Lombinho de Porco</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/entremeada-de-porco.jpg" alt="Entremeada de Porco" loading="lazy">
-                        <span class="catalog-item-name">Entremeada de Porco</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/entrecosto-de-porco.jpg" alt="Entrecosto de Porco" loading="lazy">
-                        <span class="catalog-item-name">Entrecosto de Porco</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/espetadas-de-porco-com-bacon.jpg" alt="Espetadas de Porco c/ Bacon" loading="lazy">
-                        <span class="catalog-item-name">Espetadas c/ Bacon</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/costela-do-pe-porco.jpg" alt="Costela do Pé Porco" loading="lazy">
-                        <span class="catalog-item-name">Costela do Pé</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/costela-do-fundo-porco.jpg" alt="Costela do Fundo Porco" loading="lazy">
-                        <span class="catalog-item-name">Costela do Fundo</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/pa-de-porco-com-osso.jpg" alt="Pá de Porco c/ Osso" loading="lazy">
-                        <span class="catalog-item-name">Pá c/ Osso</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/perna-de-porco-estufar.jpg" alt="Perna de Porco Estufar" loading="lazy">
-                        <span class="catalog-item-name">Perna de Porco Estufar</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/chispe-da-mao.jpg" alt="Chispe da Mão" loading="lazy">
-                        <span class="catalog-item-name">Chispe da Mão</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/guisar-de-porco.jpg" alt="Guisar de Porco" loading="lazy">
-                        <span class="catalog-item-name">Guisar de Porco</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/salsicha-fresca.jpg" alt="Salsicha Fresca" loading="lazy">
-                        <span class="catalog-item-name">Salsicha Fresca</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/almondegas.jpg" alt="Almôndegas" loading="lazy">
-                        <span class="catalog-item-name">Almôndegas</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/popietes.jpg" alt="Popietes" loading="lazy">
-                        <span class="catalog-item-name">Popietes</span>
-                    </div>
-                    <div class="catalog-item" data-category="porco">
-                        <img src="assets/images/produtos/porco/salame-de-carne-com-queijo-e-bacon.jpg" alt="Salame c/ Queijo e Bacon" loading="lazy">
-                        <span class="catalog-item-name">Salame c/ Queijo e Bacon</span>
-                    </div>
-                    <!-- AVES -->
-                    <div class="catalog-item" data-category="aves">
-                        <img src="assets/images/produtos/aves/frango-do-campo.jpg" alt="Frango do Campo" loading="lazy">
-                        <span class="catalog-item-name">Frango do Campo</span>
-                    </div>
-                    <div class="catalog-item" data-category="aves">
-                        <img src="assets/images/produtos/aves/frango.jpg" alt="Frango" loading="lazy">
-                        <span class="catalog-item-name">Frango</span>
-                    </div>
-                    <div class="catalog-item" data-category="aves">
-                        <img src="assets/images/produtos/aves/galinha-grande.jpg" alt="Galinha Grande" loading="lazy">
-                        <span class="catalog-item-name">Galinha Grande</span>
-                    </div>
-                    <div class="catalog-item" data-category="aves">
-                        <img src="assets/images/produtos/aves/peito-de-frango.jpg" alt="Peito de Frango" loading="lazy">
-                        <span class="catalog-item-name">Peito de Frango</span>
-                    </div>
-                    <div class="catalog-item" data-category="aves">
-                        <img src="assets/images/produtos/aves/pernas-de-frango.jpg" alt="Pernas de Frango" loading="lazy">
-                        <span class="catalog-item-name">Pernas de Frango</span>
-                    </div>
-                    <div class="catalog-item" data-category="aves">
-                        <img src="assets/images/produtos/aves/pernas-de-frango-recheadas-com-farinheira.jpg" alt="Pernas Recheadas c/ Farinheira" loading="lazy">
-                        <span class="catalog-item-name">Pernas Recheadas c/ Farinheira</span>
-                    </div>
-                    <div class="catalog-item" data-category="aves">
-                        <img src="assets/images/produtos/aves/miudos-de-frango.jpg" alt="Miúdos de Frango" loading="lazy">
-                        <span class="catalog-item-name">Miúdos de Frango</span>
-                    </div>
-                    <!-- PERU -->
-                    <div class="catalog-item" data-category="peru">
-                        <img src="assets/images/produtos/peru/perna-de-peru.jpg" alt="Perna de Perú" loading="lazy">
-                        <span class="catalog-item-name">Perna de Perú</span>
-                    </div>
-                    <div class="catalog-item" data-category="peru">
-                        <img src="assets/images/produtos/peru/asas-de-peru.jpg" alt="Asas de Perú" loading="lazy">
-                        <span class="catalog-item-name">Asas de Perú</span>
-                    </div>
-                    <div class="catalog-item" data-category="peru">
-                        <img src="assets/images/produtos/peru/bife-de-peru-1.jpg" alt="Bife de Perú" loading="lazy">
-                        <span class="catalog-item-name">Bife de Perú</span>
-                    </div>
-                    <div class="catalog-item" data-category="peru">
-                        <img src="assets/images/produtos/peru/espetadas-de-peru-1.jpg" alt="Espetadas de Perú" loading="lazy">
-                        <span class="catalog-item-name">Espetadas de Perú</span>
-                    </div>
-                    <!-- COELHO -->
-                    <div class="catalog-item" data-category="coelho">
-                        <img src="assets/images/produtos/coelho/coelho-pequeno.jpg" alt="Coelho Pequeno" loading="lazy">
-                        <span class="catalog-item-name">Coelho Pequeno</span>
-                    </div>
-                    <!-- ENCHIDOS -->
-                    <div class="catalog-item" data-category="enchidos">
-                        <img src="assets/images/produtos/enchidos/chourico-alentejano.jpg" alt="Chouriço Alentejano" loading="lazy">
-                        <span class="catalog-item-name">Chouriço Alentejano</span>
-                    </div>
-                    <div class="catalog-item" data-category="enchidos">
-                        <img src="assets/images/produtos/enchidos/chourico-alentejano-especial.jpg" alt="Chouriço Alentejano Especial" loading="lazy">
-                        <span class="catalog-item-name">Chouriço Alentejano Especial</span>
-                    </div>
-                    <div class="catalog-item" data-category="enchidos">
-                        <img src="assets/images/produtos/enchidos/chourico-corrente.jpg" alt="Chouriço Corrente" loading="lazy">
-                        <span class="catalog-item-name">Chouriço Corrente</span>
-                    </div>
-                    <div class="catalog-item" data-category="enchidos">
-                        <img src="assets/images/produtos/enchidos/farinheira.jpg" alt="Farinheira" loading="lazy">
-                        <span class="catalog-item-name">Farinheira</span>
-                    </div>
-                    <div class="catalog-item" data-category="enchidos">
-                        <img src="assets/images/produtos/enchidos/morcela-alentejana.jpg" alt="Morcela Alentejana" loading="lazy">
-                        <span class="catalog-item-name">Morcela Alentejana</span>
-                    </div>
-                    <div class="catalog-item" data-category="enchidos">
-                        <img src="assets/images/produtos/enchidos/morcela-de-assar.jpg" alt="Morcela de Assar" loading="lazy">
-                        <span class="catalog-item-name">Morcela de Assar</span>
-                    </div>
-                    <div class="catalog-item" data-category="enchidos">
-                        <img src="assets/images/produtos/enchidos/alheira-de-mirandela.jpg" alt="Alheira de Mirandela" loading="lazy">
-                        <span class="catalog-item-name">Alheira de Mirandela</span>
-                    </div>
-                    <div class="catalog-item" data-category="enchidos">
-                        <img src="assets/images/produtos/enchidos/bacon.jpg" alt="Bacon" loading="lazy">
-                        <span class="catalog-item-name">Bacon</span>
-                    </div>
-                </div>
+            <!-- Dots -->
+            <div class="carousel-dots" id="carousel-dots"></div>
+
+            <!-- CTA -->
+            <div class="carousel-cta">
+                <a href="encomendas.html" class="btn btn-primary">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    Ver catálogo completo e encomendar
+                </a>
             </div>
         </div>
     </section>
