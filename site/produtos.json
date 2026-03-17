@@ -104,12 +104,12 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/novilho/bife-de-novilho.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 19.2,
       "ativo": true,
       "ordem": 1,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "carne-de-cozer-novilho",
@@ -117,12 +117,12 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/novilho/carne-de-cozer-novilho.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 13.7,
       "ativo": true,
       "ordem": 2,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "carne-picada-novilho",
@@ -130,25 +130,25 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 13.7,
       "ativo": true,
       "ordem": 3,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "costoleta-de-novilho",
-      "nome": "Costoleta de Novilho",
+      "nome": "Costoleta de Novilho do Acem",
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/novilho/costela-de-novilho.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 18.1,
       "ativo": true,
       "ordem": 4,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "dobrada",
@@ -156,12 +156,12 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 7.5,
       "ativo": true,
       "ordem": 5,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "entremeada-de-novilho",
@@ -169,12 +169,12 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/novilho/entremeada-de-novilho.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 13.9,
       "ativo": true,
       "ordem": 6,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "escalopes-de-novilho",
@@ -182,12 +182,12 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 18.9,
       "ativo": true,
       "ordem": 7,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "ganco-de-novilho",
@@ -195,12 +195,12 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/novilho/ganco-de-novilho.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 17.99,
       "ativo": true,
       "ordem": 8,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "guisar-de-novilho",
@@ -208,12 +208,12 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/novilho/guisar-de-novilho.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 13.7,
       "ativo": true,
       "ordem": 9,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "lombo-de-novilho",
@@ -221,12 +221,12 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 34.9,
       "ativo": true,
       "ordem": 10,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "mao-de-vaca",
@@ -234,25 +234,25 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 5.9,
       "ativo": true,
       "ordem": 11,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "picanha",
-      "nome": "Picanha",
+      "nome": "Picanha da Argentina (fresca)",
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/novilho/picanha.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 27.9,
       "ativo": true,
       "ordem": 12,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "rabo-de-boi",
@@ -260,12 +260,12 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 12.5,
       "ativo": true,
       "ordem": 13,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "strogonoff-de-novilho",
@@ -273,12 +273,12 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 19.2,
       "ativo": true,
-      "ordem": 14,
+      "ordem": 15,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "vazia-de-novilho",
@@ -286,12 +286,12 @@
       "cat": "novilho",
       "subcat": null,
       "img": "produtos/novilho/vazia-de-novilho.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 22.1,
       "ativo": true,
-      "ordem": 15,
+      "ordem": 16,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "hamburguer-de-novilho",
@@ -299,12 +299,12 @@
       "cat": "novilho",
       "subcat": "novilho-preparados",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 13.7,
       "ativo": true,
-      "ordem": 16,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "ordem": 17,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "popietes-de-novilho",
@@ -312,12 +312,12 @@
       "cat": "novilho",
       "subcat": "novilho-preparados",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 16.99,
       "ativo": true,
-      "ordem": 17,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "ordem": 18,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "bife-de-porco",
@@ -325,12 +325,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/bife-de-porco.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.5,
       "ativo": true,
       "ordem": 1,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "bochechas-de-porco",
@@ -338,12 +338,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 14.7,
       "ativo": true,
       "ordem": 2,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "cabeca-de-porco",
@@ -351,12 +351,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 2.69,
       "ativo": true,
       "ordem": 3,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "carne-picada-porco",
@@ -364,12 +364,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.5,
       "ativo": true,
       "ordem": 4,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "chispe-da-mao",
@@ -377,12 +377,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/chispe-da-mao.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 4.2,
       "ativo": true,
       "ordem": 5,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "costoleta-do-fundo",
@@ -390,12 +390,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/costela-do-fundo-porco.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.05,
       "ativo": true,
       "ordem": 6,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "costoleta-do-lombo",
@@ -403,12 +403,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.25,
       "ativo": true,
       "ordem": 7,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "costoleta-do-pe",
@@ -416,12 +416,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/costela-do-pe-porco.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.25,
       "ativo": true,
       "ordem": 8,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "entrecosto-de-porco",
@@ -429,12 +429,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/entrecosto-de-porco.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 7.2,
       "ativo": true,
       "ordem": 9,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "entrecosto-a-italiana",
@@ -442,12 +442,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.05,
       "ativo": true,
       "ordem": 10,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "entremeada-de-porco",
@@ -455,12 +455,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/entremeada-de-porco.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 5.95,
       "ativo": true,
       "ordem": 11,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "figado-de-porco",
@@ -468,12 +468,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 2.54,
       "ativo": true,
       "ordem": 12,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "guisar-de-porco",
@@ -481,12 +481,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/guisar-de-porco.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.5,
       "ativo": true,
       "ordem": 13,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "lombinho-de-porco",
@@ -494,12 +494,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/lombinho-de-porco.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 10.5,
       "ativo": true,
       "ordem": 14,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "lombo-de-porco",
@@ -507,12 +507,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/lombo-de-porco.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 8.9,
       "ativo": true,
       "ordem": 15,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "orelha-de-porco",
@@ -520,12 +520,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.15,
       "ativo": true,
       "ordem": 16,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "perna-de-porco-estufar",
@@ -533,12 +533,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/perna-de-porco-estufar.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.5,
       "ativo": true,
       "ordem": 17,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "pa-de-porco-com-osso",
@@ -546,12 +546,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/pa-de-porco-com-osso.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 4.39,
       "ativo": true,
       "ordem": 18,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "queixadas-de-porco",
@@ -559,12 +559,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.99,
       "ativo": true,
       "ordem": 19,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "rabo-de-porco",
@@ -572,12 +572,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.25,
       "ativo": true,
       "ordem": 20,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "salsicha-fresca",
@@ -585,12 +585,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/porco/salsicha-fresca.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.25,
       "ativo": true,
       "ordem": 21,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "strogonoff-de-porco",
@@ -598,12 +598,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.5,
       "ativo": true,
       "ordem": 22,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "tiras-de-entrecosto",
@@ -611,12 +611,12 @@
       "cat": "porco",
       "subcat": null,
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 8.99,
       "ativo": true,
       "ordem": 23,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "almondegas",
@@ -624,12 +624,12 @@
       "cat": "porco",
       "subcat": "porco-preparados",
       "img": "produtos/porco/almondegas.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 7.99,
       "ativo": true,
       "ordem": 24,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "espetadas-de-porco-com-bacon",
@@ -637,12 +637,12 @@
       "cat": "porco",
       "subcat": "porco-preparados",
       "img": "produtos/porco/espetadas-de-porco-com-bacon.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 10.9,
       "ativo": true,
       "ordem": 25,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "hamburguer-de-porco",
@@ -650,25 +650,12 @@
       "cat": "porco",
       "subcat": "porco-preparados",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.5,
       "ativo": true,
       "ordem": 26,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
-    },
-    {
-      "slug": "hamburguer-misto",
-      "nome": "Hambúrguer Misto",
-      "cat": "porco",
-      "subcat": "porco-preparados",
-      "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
-      "ativo": true,
-      "ordem": 27,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "lombo-recheado",
@@ -676,12 +663,12 @@
       "cat": "porco",
       "subcat": "porco-preparados",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 11.9,
       "ativo": true,
       "ordem": 28,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "popietes-de-porco",
@@ -689,12 +676,12 @@
       "cat": "porco",
       "subcat": "porco-preparados",
       "img": "produtos/porco/popietes.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 10.9,
       "ativo": true,
       "ordem": 29,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "salame-de-carne-com-queijo-e-bacon",
@@ -702,12 +689,12 @@
       "cat": "porco",
       "subcat": "porco-preparados",
       "img": "produtos/porco/salame-de-carne-com-queijo-e-bacon.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 9.99,
       "ativo": true,
       "ordem": 30,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "carne-picada-frango",
@@ -715,12 +702,12 @@
       "cat": "aves",
       "subcat": "frango",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 9.5,
       "ativo": true,
       "ordem": 1,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "frango",
@@ -728,12 +715,12 @@
       "cat": "aves",
       "subcat": "frango",
       "img": "produtos/aves/frango.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 4.1,
       "ativo": true,
       "ordem": 2,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "frango-do-campo",
@@ -741,12 +728,12 @@
       "cat": "aves",
       "subcat": "frango",
       "img": "produtos/aves/frango-do-campo.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 6.8,
       "ativo": true,
       "ordem": 3,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "galinha-grande",
@@ -754,12 +741,12 @@
       "cat": "aves",
       "subcat": "frango",
       "img": "produtos/aves/galinha-grande.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 3.8,
       "ativo": true,
       "ordem": 4,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "miudos-de-frango",
@@ -767,12 +754,12 @@
       "cat": "aves",
       "subcat": "frango",
       "img": "produtos/aves/miudos-de-frango.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 3.2,
       "ativo": true,
       "ordem": 5,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "peito-de-frango",
@@ -780,12 +767,12 @@
       "cat": "aves",
       "subcat": "frango",
       "img": "produtos/aves/peito-de-frango.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 9.5,
       "ativo": true,
       "ordem": 6,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "pernas-de-frango",
@@ -793,12 +780,12 @@
       "cat": "aves",
       "subcat": "frango",
       "img": "produtos/aves/pernas-de-frango.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 3.1,
       "ativo": true,
       "ordem": 7,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "strogonoff-de-frango",
@@ -806,25 +793,25 @@
       "cat": "aves",
       "subcat": "frango",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 9.5,
       "ativo": true,
       "ordem": 8,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "folhados-de-frango",
-      "nome": "Folhados de Frango",
+      "nome": "Almofadinhas de Frango",
       "cat": "aves",
       "subcat": "frango-preparados",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 10.59,
       "ativo": true,
       "ordem": 9,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "hamburguer-de-frango",
@@ -832,12 +819,12 @@
       "cat": "aves",
       "subcat": "frango-preparados",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 9.5,
       "ativo": true,
       "ordem": 10,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "panados-de-frango",
@@ -845,12 +832,12 @@
       "cat": "aves",
       "subcat": "frango-preparados",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 10.5,
       "ativo": true,
       "ordem": 11,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "pernas-de-frango-recheadas-com-farinheira",
@@ -858,12 +845,12 @@
       "cat": "aves",
       "subcat": "frango-preparados",
       "img": "produtos/aves/pernas-de-frango-recheadas-com-farinheira.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 9.9,
       "ativo": true,
       "ordem": 12,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "popietes-de-frango",
@@ -871,12 +858,12 @@
       "cat": "aves",
       "subcat": "frango-preparados",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 8.9,
       "ativo": true,
       "ordem": 13,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "asas-de-peru",
@@ -884,12 +871,12 @@
       "cat": "aves",
       "subcat": "peru",
       "img": "produtos/peru/asas-de-peru.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 3.65,
       "ativo": true,
       "ordem": 14,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "bife-de-peru",
@@ -897,12 +884,12 @@
       "cat": "aves",
       "subcat": "peru",
       "img": "produtos/peru/bife-de-peru-1.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 13.9,
       "ativo": true,
       "ordem": 15,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "carne-picada-peru",
@@ -910,12 +897,12 @@
       "cat": "aves",
       "subcat": "peru",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 13.9,
       "ativo": true,
       "ordem": 16,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "perna-de-peru",
@@ -923,12 +910,12 @@
       "cat": "aves",
       "subcat": "peru",
       "img": "produtos/peru/perna-de-peru.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 7.59,
       "ativo": true,
       "ordem": 17,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "strogonoff-de-peru",
@@ -936,12 +923,12 @@
       "cat": "aves",
       "subcat": "peru",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 13.9,
       "ativo": true,
       "ordem": 18,
       "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "espetadas-de-peru",
@@ -949,12 +936,12 @@
       "cat": "aves",
       "subcat": "peru-preparados",
       "img": "produtos/peru/espetadas-de-peru-1.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 12.5,
       "ativo": true,
       "ordem": 19,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
       "slug": "hamburguer-de-peru",
@@ -962,25 +949,155 @@
       "cat": "aves",
       "subcat": "peru-preparados",
       "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "preco_kg": 13.9,
       "ativo": true,
       "ordem": 20,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
     },
     {
-      "slug": "popietes-de-peru",
-      "nome": "Popietes de Peru",
-      "cat": "aves",
-      "subcat": "peru-preparados",
-      "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
+      "slug": "coelho-pequeno",
+      "nome": "Coelho Pequeno",
+      "cat": "coelho",
+      "subcat": null,
+      "img": "produtos/coelho/coelho-pequeno.jpg",
+      "preco_kg": 10.95,
       "ativo": true,
-      "ordem": 21,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
+      "ordem": 1,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
+    },
+    {
+      "slug": "alheira-de-mirandela",
+      "nome": "Alheira de Mirandela",
+      "cat": "enchidos",
+      "subcat": null,
+      "img": "produtos/enchidos/alheira-de-mirandela.jpg",
+      "preco_kg": 9.1,
+      "ativo": true,
+      "ordem": 1,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
+    },
+    {
+      "slug": "bacon",
+      "nome": "Bacon",
+      "cat": "enchidos",
+      "subcat": null,
+      "img": "produtos/enchidos/bacon.jpg",
+      "preco_kg": 15.75,
+      "ativo": true,
+      "ordem": 2,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
+    },
+    {
+      "slug": "chourico-alentejano",
+      "nome": "Chouriço Alentejano",
+      "cat": "enchidos",
+      "subcat": null,
+      "img": "produtos/enchidos/chourico-alentejano.jpg",
+      "preco_kg": 13.7,
+      "ativo": true,
+      "ordem": 3,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
+    },
+    {
+      "slug": "chourico-corrente",
+      "nome": "Chouriço Corrente",
+      "cat": "enchidos",
+      "subcat": null,
+      "img": "produtos/enchidos/chourico-corrente.jpg",
+      "preco_kg": 7.4,
+      "ativo": true,
+      "ordem": 5,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
+    },
+    {
+      "slug": "chourico-de-sangue",
+      "nome": "Chouriço de Sangue",
+      "cat": "enchidos",
+      "subcat": null,
+      "img": "produtos/placeholder.jpg",
+      "preco_kg": 8.7,
+      "ativo": true,
+      "ordem": 6,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
+    },
+    {
+      "slug": "farinheira",
+      "nome": "Farinheira",
+      "cat": "enchidos",
+      "subcat": null,
+      "img": "produtos/enchidos/farinheira.jpg",
+      "preco_kg": 10.45,
+      "ativo": true,
+      "ordem": 7,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
+    },
+    {
+      "slug": "morcela-alentejana",
+      "nome": "Morcela Alentejana",
+      "cat": "enchidos",
+      "subcat": null,
+      "img": "produtos/enchidos/morcela-alentejana.jpg",
+      "preco_kg": 10.9,
+      "ativo": true,
+      "ordem": 8,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
+    },
+    {
+      "slug": "morcela-de-assar",
+      "nome": "Morcela de Assar",
+      "cat": "enchidos",
+      "subcat": null,
+      "img": "produtos/enchidos/morcela-de-assar.jpg",
+      "preco_kg": 9.98,
+      "ativo": true,
+      "ordem": 9,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0
+    },
+    {
+      "slug": "costoleta-de-novilho-do-rosbife",
+      "nome": "Costoleta de Novilho do Rosbife",
+      "cat": "novilho",
+      "subcat": null,
+      "img": "produtos/placeholder.jpg",
+      "preco_kg": 19.6,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0,
+      "ativo": true,
+      "ordem": 14
+    },
+    {
+      "slug": "chourio-mouro",
+      "nome": "Chouriço Mouro",
+      "cat": "enchidos",
+      "subcat": null,
+      "img": "produtos/placeholder.jpg",
+      "preco_kg": 9.9,
+      "unidade": "kg",
+      "preco_un_min": 0,
+      "preco_un_max": 0,
+      "ativo": true,
+      "ordem": 10
     },
     {
       "slug": "cabrito-inteiro",
@@ -1043,136 +1160,6 @@
       "preco_kg": 0.0,
       "ativo": true,
       "ordem": 3,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
-    },
-    {
-      "slug": "coelho-pequeno",
-      "nome": "Coelho Pequeno",
-      "cat": "coelho",
-      "subcat": null,
-      "img": "produtos/coelho/coelho-pequeno.jpg",
-      "preco_kg": 0.0,
-      "ativo": true,
-      "ordem": 1,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
-    },
-    {
-      "slug": "alheira-de-mirandela",
-      "nome": "Alheira de Mirandela",
-      "cat": "enchidos",
-      "subcat": null,
-      "img": "produtos/enchidos/alheira-de-mirandela.jpg",
-      "preco_kg": 0.0,
-      "ativo": true,
-      "ordem": 1,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
-    },
-    {
-      "slug": "bacon",
-      "nome": "Bacon",
-      "cat": "enchidos",
-      "subcat": null,
-      "img": "produtos/enchidos/bacon.jpg",
-      "preco_kg": 0.0,
-      "ativo": true,
-      "ordem": 2,
-      "unidade": "kg",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
-    },
-    {
-      "slug": "chourico-alentejano",
-      "nome": "Chouriço Alentejano",
-      "cat": "enchidos",
-      "subcat": null,
-      "img": "produtos/enchidos/chourico-alentejano.jpg",
-      "preco_kg": 0.0,
-      "ativo": true,
-      "ordem": 3,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
-    },
-    {
-      "slug": "chourico-alentejano-especial",
-      "nome": "Chouriço Alentejano Especial",
-      "cat": "enchidos",
-      "subcat": null,
-      "img": "produtos/enchidos/chourico-alentejano-especial.jpg",
-      "preco_kg": 0.0,
-      "ativo": true,
-      "ordem": 4,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
-    },
-    {
-      "slug": "chourico-corrente",
-      "nome": "Chouriço Corrente",
-      "cat": "enchidos",
-      "subcat": null,
-      "img": "produtos/enchidos/chourico-corrente.jpg",
-      "preco_kg": 0.0,
-      "ativo": true,
-      "ordem": 5,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
-    },
-    {
-      "slug": "chourico-de-sangue",
-      "nome": "Chouriço de Sangue",
-      "cat": "enchidos",
-      "subcat": null,
-      "img": "produtos/placeholder.jpg",
-      "preco_kg": 0.0,
-      "ativo": true,
-      "ordem": 6,
-      "unidade": "dual",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
-    },
-    {
-      "slug": "farinheira",
-      "nome": "Farinheira",
-      "cat": "enchidos",
-      "subcat": null,
-      "img": "produtos/enchidos/farinheira.jpg",
-      "preco_kg": 0.0,
-      "ativo": true,
-      "ordem": 7,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
-    },
-    {
-      "slug": "morcela-alentejana",
-      "nome": "Morcela Alentejana",
-      "cat": "enchidos",
-      "subcat": null,
-      "img": "produtos/enchidos/morcela-alentejana.jpg",
-      "preco_kg": 0.0,
-      "ativo": true,
-      "ordem": 8,
-      "unidade": "un",
-      "preco_un_min": 0.0,
-      "preco_un_max": 0.0
-    },
-    {
-      "slug": "morcela-de-assar",
-      "nome": "Morcela de Assar",
-      "cat": "enchidos",
-      "subcat": null,
-      "img": "produtos/enchidos/morcela-de-assar.jpg",
-      "preco_kg": 0.0,
-      "ativo": true,
-      "ordem": 9,
       "unidade": "un",
       "preco_un_min": 0.0,
       "preco_un_max": 0.0
