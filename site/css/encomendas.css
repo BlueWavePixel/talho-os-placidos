@@ -917,19 +917,38 @@
 
 /* ---------- CART ESTIMATE ---------- */
 .cart-estimate {
-    padding: 12px 0;
-    margin-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.95rem;
-    color: #ccc;
-    text-align: right;
+    padding: 14px 16px;
+    margin-top: 12px;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.3), rgba(139, 69, 19, 0.15));
+    border: 1px solid rgba(200, 150, 80, 0.4);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
 }
 .cart-estimate-label {
-    color: #999;
+    color: #ccc;
+    font-size: 0.85rem;
+    font-weight: 500;
 }
 .cart-estimate-value {
-    color: #fff;
-    font-weight: 600;
+    color: #ffd700;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.cart-estimate-note {
+    font-size: 0.7rem;
+    color: #999;
+    text-align: right;
+    margin-top: 4px;
+    margin-bottom: 0;
+    font-style: italic;
 }
 
 /* ---------- PICKUP METHOD ---------- */

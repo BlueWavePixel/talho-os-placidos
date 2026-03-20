@@ -252,13 +252,14 @@
 
         if (hasEstimate) {
             html += '<div class="cart-estimate">';
-            html += '<span class="cart-estimate-label">Estimativa:</span> ';
+            html += '<span class="cart-estimate-label">Total estimado:</span>';
             if (Math.abs(totalMin - totalMax) < 0.01) {
                 html += '<span class="cart-estimate-value">' + totalMin.toFixed(2) + ' \u20ac</span>';
             } else {
-                html += '<span class="cart-estimate-value">' + totalMin.toFixed(2) + ' \u20ac \u2014 ' + totalMax.toFixed(2) + ' \u20ac</span>';
+                html += '<span class="cart-estimate-value">' + totalMin.toFixed(2) + ' \u2013 ' + totalMax.toFixed(2) + ' \u20ac</span>';
             }
             html += '</div>';
+            html += '<p class="cart-estimate-note">* Valor aproximado. O pre\u00e7o final pode variar consoante o peso exato das pe\u00e7as.</p>';
         }
 
         cartItems.innerHTML = html;
