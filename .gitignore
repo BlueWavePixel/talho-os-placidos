@@ -14,3 +14,6 @@ multimedia/**/Imagem com Logo.png
 *.log
 site/produtos.backup.json
 site/login_attempts.json
+
+# Dependências
+node_modules/
