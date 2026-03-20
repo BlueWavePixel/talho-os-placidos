@@ -168,14 +168,14 @@ $PRODUCTS_RAW = [
     ['slug' => 'strogonoff-de-frango',                  'nome' => 'Strogonoff de Frango',                  'cat' => 'aves', 'subcat' => 'frango',            'img' => $PH],
 
     // ══════ AVES — PERU ══════
-    ['slug' => 'perna-de-peru',                         'nome' => 'Perna de Perú',                         'cat' => 'aves', 'subcat' => 'peru',              'img' => 'produtos/peru/perna-de-peru.jpg'],
-    ['slug' => 'asas-de-peru',                          'nome' => 'Asas de Perú',                          'cat' => 'aves', 'subcat' => 'peru',              'img' => 'produtos/peru/asas-de-peru.jpg'],
-    ['slug' => 'bife-de-peru',                          'nome' => 'Bife de Perú',                          'cat' => 'aves', 'subcat' => 'peru',              'img' => 'produtos/peru/bife-de-peru-1.jpg'],
+    ['slug' => 'perna-de-peru',                         'nome' => 'Perna de Peru',                         'cat' => 'aves', 'subcat' => 'peru',              'img' => 'produtos/peru/perna-de-peru.jpg'],
+    ['slug' => 'asas-de-peru',                          'nome' => 'Asas de Peru',                          'cat' => 'aves', 'subcat' => 'peru',              'img' => 'produtos/peru/asas-de-peru.jpg'],
+    ['slug' => 'bife-de-peru',                          'nome' => 'Bife de Peru',                          'cat' => 'aves', 'subcat' => 'peru',              'img' => 'produtos/peru/bife-de-peru-1.jpg'],
     ['slug' => 'carne-picada-peru',                     'nome' => 'Carne Picada de Peru',                  'cat' => 'aves', 'subcat' => 'peru',              'img' => $PH],
     // Peru — Preparados
     ['slug' => 'popietes-de-peru',                      'nome' => 'Popietes de Peru',                      'cat' => 'aves', 'subcat' => 'peru-preparados',   'img' => $PH],
     ['slug' => 'hamburguer-de-peru',                    'nome' => 'Hambúrguer de Peru',                    'cat' => 'aves', 'subcat' => 'peru-preparados',   'img' => $PH],
-    ['slug' => 'espetadas-de-peru',                     'nome' => 'Espetadas de Perú',                     'cat' => 'aves', 'subcat' => 'peru-preparados',   'img' => 'produtos/peru/espetadas-de-peru-1.jpg'],
+    ['slug' => 'espetadas-de-peru',                     'nome' => 'Espetadas de Peru',                     'cat' => 'aves', 'subcat' => 'peru-preparados',   'img' => 'produtos/peru/espetadas-de-peru-1.jpg'],
     ['slug' => 'strogonoff-de-peru',                    'nome' => 'Strogonoff de Peru',                    'cat' => 'aves', 'subcat' => 'peru',              'img' => $PH],
 
     // ══════ CABRITO (Páscoa / Natal) ══════

@@ -39,22 +39,22 @@
   "peru": [
     {
       "slug": "perna-de-peru",
-      "nome": "Perna de Perú",
+      "nome": "Perna de Peru",
       "imagem": "peru/perna-de-peru.png"
     },
     {
       "slug": "asas-de-peru",
-      "nome": "Asas de Perú",
+      "nome": "Asas de Peru",
       "imagem": "peru/asas-de-peru.jpeg"
     },
     {
       "slug": "bife-de-peru",
-      "nome": "Bife de Perú",
+      "nome": "Bife de Peru",
       "imagem": "peru/bife-de-peru-1.jpeg"
     },
     {
       "slug": "espetadas-de-peru",
-      "nome": "Espetadas de Perú",
+      "nome": "Espetadas de Peru",
       "imagem": "peru/espetadas-de-peru-1.jpeg"
     }
   ],
