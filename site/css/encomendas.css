@@ -72,6 +72,10 @@
     margin-bottom: 20px;
 }
 
+.order-policy-single {
+    grid-template-columns: 1fr;
+}
+
 .policy-card {
     background: var(--white);
     border-radius: var(--radius);
@@ -615,12 +619,42 @@
 }
 
 .cart-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray);
+    font-size: 0.9rem;
+}
+
+.cart-item-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--gray);
-    font-size: 0.9rem;
+}
+
+.cart-item-obs {
+    margin-top: 6px;
+}
+
+.cart-item-obs-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    background: rgba(255,255,255,0.08);
+    color: #ccc;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    transition: border-color var(--transition);
+}
+
+.cart-item-obs-input::placeholder {
+    color: #777;
+    font-style: italic;
+}
+
+.cart-item-obs-input:focus {
+    outline: none;
+    border-color: var(--red);
+    background: rgba(255,255,255,0.12);
 }
 
 .cart-item-name {
@@ -673,6 +707,37 @@
     min-width: 40px;
     text-align: center;
     white-space: nowrap;
+}
+
+.cart-edit-input {
+    width: 48px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: #ffd700;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 3px 4px;
+    -moz-appearance: textfield;
+}
+
+.cart-edit-input::-webkit-inner-spin-button,
+.cart-edit-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.cart-edit-input:focus {
+    outline: none;
+    border-color: var(--red);
+}
+
+.cart-edit-unit {
+    font-size: 0.75rem;
+    color: #999;
+    font-weight: 600;
 }
 
 .cart-item-remove {
@@ -917,27 +982,28 @@
 
 /* ---------- CART ESTIMATE ---------- */
 .cart-estimate {
-    padding: 14px 16px;
-    margin-top: 12px;
-    background: linear-gradient(135deg, rgba(139, 69, 19, 0.3), rgba(139, 69, 19, 0.15));
-    border: 1px solid rgba(200, 150, 80, 0.4);
-    border-radius: 10px;
+    padding: 16px 18px;
+    margin-top: 14px;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.35), rgba(139, 69, 19, 0.18));
+    border: 2px solid rgba(200, 150, 80, 0.5);
+    border-radius: 12px;
     font-size: 1rem;
     color: #fff;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    gap: 4px;
 }
 .cart-estimate-label {
-    color: #ccc;
-    font-size: 0.85rem;
-    font-weight: 500;
+    color: #ddd;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
 }
 .cart-estimate-value {
     color: #ffd700;
-    font-weight: 700;
-    font-size: 1.2rem;
+    font-weight: 900;
+    font-size: 1.5rem;
     letter-spacing: 0.3px;
     white-space: nowrap;
 }
@@ -1019,6 +1085,63 @@
     border-radius: 50px;
     line-height: 1.4;
     white-space: nowrap;
+}
+
+/* Delivery info panel */
+.cart-delivery-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: rgba(212, 135, 42, 0.12);
+    border: 1px solid rgba(212, 135, 42, 0.3);
+    border-radius: var(--radius);
+}
+
+.cart-delivery-info svg {
+    width: 24px;
+    height: 24px;
+    color: #D4872A;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.cart-delivery-info p {
+    font-size: 0.82rem;
+    color: #ccc;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.cart-delivery-info p strong {
+    color: #fff;
+}
+
+.delivery-schedule {
+    margin-top: 4px !important;
+}
+
+.delivery-note {
+    margin-top: 6px !important;
+    font-size: 0.75rem !important;
+    color: #999 !important;
+    font-style: italic;
+}
+
+/* Pickup label small text */
+.cart-pickup-label small {
+    font-size: 0.75rem;
+    color: var(--gray-text);
+    display: block;
+    margin-top: 2px;
+}
+
+/* Consent required label */
+.consent-required {
+    color: var(--red);
+    font-size: 0.75rem;
+    font-weight: 600;
 }
 
 /* ---------- SATURDAY–TUESDAY NOTICE ---------- */

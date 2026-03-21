@@ -50,16 +50,11 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
                     Como funciona a encomenda
                 </h3>
-                <div class="order-policy-grid">
-                    <div class="policy-card policy-24h">
-                        <span class="policy-badge">24h</span>
-                        <h4>Encomenda Rápida</h4>
-                        <p>Entrega em até <strong>24 horas</strong>, mediante aceitação do valor indicado pelo talho via WhatsApp.</p>
-                    </div>
-                    <div class="policy-card policy-48h">
-                        <span class="policy-badge">48h</span>
-                        <h4>Encomenda com Orçamento</h4>
-                        <p>Recebe um <strong>orçamento detalhado</strong> do pedido. Entrega em até <strong>48 horas</strong> após autorização do cliente via WhatsApp.</p>
+                <div class="order-policy-grid order-policy-single">
+                    <div class="policy-card policy-estimate">
+                        <span class="policy-badge">Encomenda</span>
+                        <h4>Como funciona</h4>
+                        <p>A sua encomenda será processada com base no <strong>valor estimado</strong> apresentado no carrinho. O preço final será confirmado na altura da <strong>recolha em loja</strong> ou <strong>entrega ao domicílio</strong>.</p>
                     </div>
                 </div>
                 <div class="order-policy-notices">
@@ -149,25 +144,6 @@
                     <p class="cart-empty">Nenhum produto selecionado.<br>Adicione produtos usando os botões + ao lado de cada item.</p>
                 </div>
                 <div class="cart-footer" id="cart-footer" style="display:none;">
-                    <div class="cart-type-wrap">
-                        <label>Tipo de encomenda:</label>
-                        <div class="cart-type-options">
-                            <label class="cart-type-option">
-                                <input type="radio" name="order-type" value="24h" checked>
-                                <span class="cart-type-label">
-                                    <strong>Rápida (24h)</strong>
-                                    <small>Aceito o valor indicado pelo talho</small>
-                                </span>
-                            </label>
-                            <label class="cart-type-option">
-                                <input type="radio" name="order-type" value="48h">
-                                <span class="cart-type-label">
-                                    <strong>Com orçamento (48h)</strong>
-                                    <small>Pretendo receber orçamento antes</small>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
                     <div class="cart-pickup-wrap">
                         <label>Método de recolha:</label>
                         <div class="cart-pickup-options">
@@ -175,15 +151,24 @@
                                 <input type="radio" name="pickup-method" value="loja" checked>
                                 <span class="cart-pickup-label">
                                     <strong>Recolha em loja</strong>
+                                    <small>Mercado de Brejos de Azeitão</small>
                                 </span>
                             </label>
-                            <label class="cart-pickup-option cart-pickup-disabled">
-                                <input type="radio" name="pickup-method" value="domicilio" disabled>
+                            <label class="cart-pickup-option">
+                                <input type="radio" name="pickup-method" value="domicilio">
                                 <span class="cart-pickup-label">
                                     <strong>Entrega ao domicílio</strong>
+                                    <small>Terça a Quinta · 15h às 18h</small>
                                 </span>
-                                <span class="cart-pickup-soon">brevemente</span>
                             </label>
+                        </div>
+                        <div class="cart-delivery-info" id="cart-delivery-info" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                            <div>
+                                <p><strong>Entregas ao domicílio</strong></p>
+                                <p class="delivery-schedule">As entregas são realizadas de <strong>terça a quinta-feira</strong>, da parte da tarde, entre as <strong>15h e as 18h</strong>.</p>
+                                <p class="delivery-note">O endereço de entrega será confirmado via WhatsApp após o envio da encomenda.</p>
+                            </div>
                         </div>
                     </div>
                     <div class="cart-name-wrap">
@@ -208,14 +193,10 @@
                             </label>
                         </div>
                     </div>
-                    <div class="cart-note-wrap">
-                        <label for="cart-note">Observações (opcional):</label>
-                        <textarea id="cart-note" rows="2" placeholder="Ex: Bife cortado fino, entregar até às 11h..."></textarea>
-                    </div>
                     <div class="cart-consent-wrap">
                         <label class="cart-consent-label">
                             <input type="checkbox" id="cart-consent">
-                            Li e aceito a <a href="index.html#modal-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
+                            <span>Li e aceito a <a href="index.html#modal-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>. <strong class="consent-required">*obrigatório</strong></span>
                         </label>
                     </div>
                     <div class="cart-send-buttons">

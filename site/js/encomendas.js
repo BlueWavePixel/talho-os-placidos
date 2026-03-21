@@ -60,9 +60,9 @@
     }
 
     /* ---- Estado do carrinho ----
-       Para dual:  cart[slug] = { un: 2, kg: 1.5 }
-       Para un:    cart[slug] = { un: 3, kg: 0 }
-       Para kg:    cart[slug] = { un: 0, kg: 2 }
+       Para dual:  cart[slug] = { un: 2, kg: 1.5, obs: '' }
+       Para un:    cart[slug] = { un: 3, kg: 0, obs: '' }
+       Para kg:    cart[slug] = { un: 0, kg: 2, obs: '' }
     */
     var cart = {};
 
@@ -163,7 +163,7 @@
 
     /* ---- Update cart ---- */
     function updateCart(slug, unit, qty) {
-        if (!cart[slug]) cart[slug] = { un: 0, kg: 0 };
+        if (!cart[slug]) cart[slug] = { un: 0, kg: 0, obs: '' };
         cart[slug][unit] = qty;
         if (!cartHasItems(slug)) delete cart[slug];
         renderCart();
@@ -206,22 +206,29 @@
             if (c.un > 0) {
                 qtyControls += '<div class="cart-item-edit">' +
                     '<button class="cart-edit-btn" data-slug="' + slug + '" data-unit="un" data-dir="-1">\u2212</button>' +
-                    '<span class="cart-edit-val">' + c.un + ' un</span>' +
+                    '<input class="cart-edit-input" type="number" min="0" step="1" value="' + c.un + '" data-slug="' + slug + '" data-unit="un">' +
+                    '<span class="cart-edit-unit">un</span>' +
                     '<button class="cart-edit-btn" data-slug="' + slug + '" data-unit="un" data-dir="1">+</button>' +
                 '</div>';
             }
             if (c.kg > 0) {
                 qtyControls += '<div class="cart-item-edit">' +
                     '<button class="cart-edit-btn" data-slug="' + slug + '" data-unit="kg" data-dir="-1">\u2212</button>' +
-                    '<span class="cart-edit-val">' + c.kg + ' kg</span>' +
+                    '<input class="cart-edit-input" type="number" min="0" step="0.5" value="' + c.kg + '" data-slug="' + slug + '" data-unit="kg">' +
+                    '<span class="cart-edit-unit">kg</span>' +
                     '<button class="cart-edit-btn" data-slug="' + slug + '" data-unit="kg" data-dir="1">+</button>' +
                 '</div>';
             }
 
             html += '<div class="cart-item">' +
-                '<span class="cart-item-name">' + emoji + ' ' + product.nome + '</span>' +
-                '<div class="cart-item-qty">' + qtyControls + '</div>' +
-                '<button class="cart-item-remove" data-slug="' + slug + '" aria-label="Remover">&times;</button>' +
+                '<div class="cart-item-top">' +
+                    '<span class="cart-item-name">' + emoji + ' ' + product.nome + '</span>' +
+                    '<div class="cart-item-qty">' + qtyControls + '</div>' +
+                    '<button class="cart-item-remove" data-slug="' + slug + '" aria-label="Remover">&times;</button>' +
+                '</div>' +
+                '<div class="cart-item-obs">' +
+                    '<input type="text" class="cart-item-obs-input" data-slug="' + slug + '" placeholder="Observa\u00e7\u00f5es (ex: cortado fino, sem osso...)" value="' + (c.obs || '').replace(/"/g, '&quot;') + '">' +
+                '</div>' +
             '</div>';
         }
 
@@ -252,14 +259,14 @@
 
         if (hasEstimate) {
             html += '<div class="cart-estimate">';
-            html += '<span class="cart-estimate-label">Total estimado:</span>';
+            html += '<span class="cart-estimate-label">Valor Estimado da Encomenda</span>';
             if (Math.abs(totalMin - totalMax) < 0.01) {
                 html += '<span class="cart-estimate-value">' + totalMin.toFixed(2) + ' \u20ac</span>';
             } else {
                 html += '<span class="cart-estimate-value">' + totalMin.toFixed(2) + ' \u2013 ' + totalMax.toFixed(2) + ' \u20ac</span>';
             }
             html += '</div>';
-            html += '<p class="cart-estimate-note">* Valor aproximado. O pre\u00e7o final pode variar consoante o peso exato das pe\u00e7as.</p>';
+            html += '<p class="cart-estimate-note">* Valor aproximado \u2014 o pre\u00e7o final ser\u00e1 confirmado na recolha ou entrega.</p>';
         }
 
         cartItems.innerHTML = html;
@@ -283,18 +290,10 @@
     /* ---- Build WhatsApp message ---- */
     function buildMessage() {
         var name = document.getElementById('cart-name').value.trim();
-        var note = document.getElementById('cart-note').value.trim();
-
-        var orderTypeEl = document.querySelector('input[name="order-type"]:checked');
-        var orderType = orderTypeEl ? orderTypeEl.value : '24h';
-        var typeLabel = orderType === '48h'
-            ? 'Com Or\u00e7amento (48h) \u2014 pretendo receber or\u00e7amento antes da confirma\u00e7\u00e3o'
-            : 'R\u00e1pida (24h) \u2014 aceito o valor indicado pelo talho';
 
         var msg = 'Ol\u00e1, gostaria de fazer uma encomenda';
         if (name) msg += ' (nome: ' + name + ')';
         msg += '.\n\n';
-        msg += 'Tipo: ' + typeLabel + '\n\n';
         msg += 'Produtos:\n';
 
         for (var slug in cart) {
@@ -308,10 +307,10 @@
             if (c.un > 0) parts.push(c.un + ' un');
             if (c.kg > 0) parts.push(c.kg + ' kg');
 
-            msg += emoji + ' ' + product.nome + ' \u2014 ' + parts.join(' + ') + '\n';
+            msg += emoji + ' ' + product.nome + ' \u2014 ' + parts.join(' + ');
+            if (c.obs) msg += ' (' + c.obs + ')';
+            msg += '\n';
         }
-
-        if (note) msg += '\nObserva\u00e7\u00f5es: ' + note;
 
         var totalMin = 0;
         var totalMax = 0;
@@ -337,10 +336,11 @@
         if (hasEstimate) {
             msg += '\n';
             if (Math.abs(totalMin - totalMax) < 0.01) {
-                msg += 'Estimativa: ' + totalMin.toFixed(2) + ' \u20ac';
+                msg += 'Valor estimado: ' + totalMin.toFixed(2) + ' \u20ac';
             } else {
-                msg += 'Estimativa: ' + totalMin.toFixed(2) + ' \u20ac \u2014 ' + totalMax.toFixed(2) + ' \u20ac';
+                msg += 'Valor estimado: ' + totalMin.toFixed(2) + ' \u20ac \u2014 ' + totalMax.toFixed(2) + ' \u20ac';
             }
+            msg += '\n(Valor a confirmar na recolha/entrega)';
         }
 
         var paymentEl = document.querySelector('input[name="payment-method"]:checked');
@@ -352,10 +352,6 @@
         var pickup = pickupEl ? pickupEl.value : 'loja';
         var pickupLabel = pickup === 'domicilio' ? 'Entrega ao domic\u00edlio' : 'Recolha em loja';
         msg += '\nRecolha: ' + pickupLabel;
-
-        if (orderType === '48h') {
-            msg += '\n\nEstou ciente de que os pre\u00e7os podem sofrer altera\u00e7\u00f5es devido aos fornecedores.';
-        }
 
         msg += '\n\nObrigado!';
         return msg;
@@ -527,6 +523,43 @@
         document.getElementById('cart-close-btn').addEventListener('click', function (e) {
             e.stopPropagation();
             closeDrawer();
+        });
+
+        /* Per-item observations */
+        document.getElementById('cart-items').addEventListener('input', function (e) {
+            if (e.target.classList.contains('cart-item-obs-input')) {
+                var slug = e.target.getAttribute('data-slug');
+                if (cart[slug]) cart[slug].obs = e.target.value;
+                return;
+            }
+            /* Manual qty edit in cart */
+            if (e.target.classList.contains('cart-edit-input')) {
+                var slug = e.target.getAttribute('data-slug');
+                var unit = e.target.getAttribute('data-unit');
+                var val = Math.max(0, parseFloat(e.target.value) || 0);
+                val = Math.round(val * 10) / 10;
+                if (cart[slug]) {
+                    cart[slug][unit] = val;
+                    /* Sync grid input */
+                    var gridInput = grid.querySelector('.qty-input[data-slug="' + slug + '"][data-unit="' + unit + '"]');
+                    if (gridInput) gridInput.value = val;
+                    if (!cartHasItems(slug)) {
+                        delete cart[slug];
+                        renderCart();
+                        updateProductHighlights();
+                    }
+                }
+            }
+        });
+
+        /* Show/hide delivery info when pickup method changes */
+        var deliveryInfo = document.getElementById('cart-delivery-info');
+        document.querySelectorAll('input[name="pickup-method"]').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                if (deliveryInfo) {
+                    deliveryInfo.style.display = this.value === 'domicilio' ? 'flex' : 'none';
+                }
+            });
         });
 
         /* RGPD consent checkbox */
