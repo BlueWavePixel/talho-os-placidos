@@ -197,7 +197,7 @@
                     <div class="cart-consent-wrap">
                         <label class="cart-consent-label">
                             <input type="checkbox" id="cart-consent">
-                            <span>Li e aceito a <a href="index.html#modal-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>. <strong class="consent-required">*obrigatório</strong></span>
+                            <span>Li e aceito a <a href="#" onclick="document.getElementById('modal-privacidade').classList.add('active'); return false;">Política de Privacidade</a>. <strong class="consent-required">*obrigatório</strong></span>
                         </label>
                     </div>
                     <div class="cart-send-buttons">
@@ -229,9 +229,9 @@
                 <p>&copy; 2026 Os Plácidos — Talho e Charcutaria, Lda. Todos os direitos reservados.</p>
                 <p class="footer-credit">Website por <a href="https://bluewavepixel.pt" target="_blank" rel="noopener noreferrer">BlueWavePixel</a> <span class="legal-sep">|</span> <a href="admin.html" rel="nofollow">&#128274; Gestão</a></p>
                 <p class="footer-legal">
-                    <a href="index.html#modal-privacidade" onclick="window.location.href='index.html#modal-privacidade';">Política de Privacidade</a>
+                    <a href="#" onclick="document.getElementById('modal-privacidade').classList.add('active'); return false;">Política de Privacidade</a>
                     <span class="legal-sep">|</span>
-                    <a href="index.html#modal-termos" onclick="window.location.href='index.html#modal-termos';">Termos e Condições</a>
+                    <a href="#" onclick="document.getElementById('modal-termos').classList.add('active'); return false;">Termos e Condições</a>
                     <span class="legal-sep">|</span>
                     <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer">Livro de Reclamações</a>
                 </p>
@@ -252,6 +252,111 @@
         <span class="cart-fab-badge" id="cart-fab-badge"></span>
     </button>
     <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- MODAL: POLÍTICA DE PRIVACIDADE -->
+    <div class="legal-modal" id="modal-privacidade">
+        <div class="legal-modal-overlay" onclick="this.parentElement.classList.remove('active')"></div>
+        <div class="legal-modal-content">
+            <button class="legal-modal-close" onclick="this.closest('.legal-modal').classList.remove('active')" aria-label="Fechar">&times;</button>
+            <h2>Política de Privacidade</h2>
+            <p><strong>Última atualização:</strong> 15 de março de 2026</p>
+            <h3>1. Responsável pelo Tratamento</h3>
+            <p>Os Plácidos — Talho e Charcutaria, Lda. (NIF: 506525406), sociedade por quotas com capital social de 5.000,00 EUR, registada na Conservatória do Registo Comercial de Sesimbra sob a matrícula n.º 506525406, com estabelecimento no Mercado de Brejos de Azeitão, R. Mário Viegas 1, 2925-656 São Lourenço, é a entidade responsável pelo tratamento dos dados pessoais recolhidos através deste website, em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD) — Regulamento (UE) 2016/679 e da Lei n.º 58/2019, de 8 de agosto.</p>
+            <p class="legal-contact-info">Telefone: 939 372 440 <span>(Chamada para rede móvel nacional)</span></p>
+            <h3>2. Dados que Recolhemos</h3>
+            <p>Este website não recolhe dados pessoais através de formulários. Os contactos são realizados por telefone ou WhatsApp, por iniciativa do utilizador. Os dados podem ser processados através do WhatsApp (Meta Platforms) quando opta por contactar-nos por essa via.</p>
+            <h3>3. Finalidade do Tratamento</h3>
+            <p>Os dados eventualmente partilhados pelo utilizador são utilizados exclusivamente para:</p>
+            <ul>
+                <li>Responder a pedidos de informação e encomendas</li>
+                <li>Garantir o funcionamento técnico do website</li>
+            </ul>
+            <h3>4. Base Legal</h3>
+            <p>O tratamento dos seus dados baseia-se no seu consentimento, dado ao contactar-nos por telefone ou WhatsApp, e no interesse legítimo de responder a pedidos de informação e encomendas.</p>
+            <h3>5. Partilha e Transferência de Dados</h3>
+            <p>Não partilhamos, vendemos ou cedemos os seus dados pessoais a terceiros. Ao utilizar o botão WhatsApp disponível neste website, os seus dados serão processados pela Meta Platforms, Inc., de acordo com a política de privacidade da Meta, o que pode implicar a transferência de dados para os Estados Unidos da América. Estas transferências são realizadas ao abrigo das Cláusulas Contratuais Tipo aprovadas pela Comissão Europeia. A utilização do Google Maps neste website pode igualmente implicar a transmissão de dados para servidores da Google LLC.</p>
+            <h3>6. Conservação dos Dados</h3>
+            <p>Os seus dados são conservados apenas pelo tempo necessário para a finalidade para a qual foram recolhidos, ou conforme exigido por lei.</p>
+            <h3>7. Os Seus Direitos</h3>
+            <p>Nos termos do RGPD, tem direito a:</p>
+            <ul>
+                <li>Aceder aos seus dados pessoais</li>
+                <li>Retificar dados incorretos</li>
+                <li>Solicitar a eliminação dos seus dados</li>
+                <li>Opor-se ao tratamento dos dados</li>
+                <li>Direito à limitação do tratamento</li>
+                <li>Portabilidade dos dados</li>
+            </ul>
+            <p>Para exercer qualquer destes direitos, contacte-nos pelo telefone <a href="tel:+351939372440">939 372 440</a> (chamada para rede móvel nacional) ou por email: <a href="mailto:geral@talhoosplacidos.pt">geral@talhoosplacidos.pt</a>.</p>
+            <h3>7.1. Direito de Reclamação</h3>
+            <p>Tem o direito de apresentar uma reclamação junto da Comissão Nacional de Proteção de Dados (CNPD), a autoridade de controlo em Portugal: <a href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer">www.cnpd.pt</a></p>
+            <h3>8. Cookies</h3>
+            <p>Este website não utiliza cookies de rastreamento ou publicidade. Podem ser utilizados cookies técnicos essenciais para o funcionamento do site, isentos de consentimento ao abrigo da Lei 46/2012, por serem indispensáveis à prestação do serviço expressamente solicitado pelo utilizador.</p>
+            <h3>9. Proteção de Menores</h3>
+            <p>Em conformidade com o artigo 16.º da Lei n.º 58/2019, o tratamento de dados pessoais de menores de 13 anos só é lícito mediante consentimento do titular das responsabilidades parentais.</p>
+            <h3>10. Alterações a esta Política</h3>
+            <p>Reservamo-nos o direito de atualizar esta política de privacidade a qualquer momento. A data da última atualização é indicada no topo desta página.</p>
+            <h3>11. Resolução de Litígios</h3>
+            <p>Em caso de litígio de consumo, o consumidor pode recorrer às seguintes entidades de resolução alternativa de litígios de consumo:</p>
+            <div class="legal-entity-box">
+                <p><strong>CACCL — Centro de Arbitragem de Conflitos de Consumo de Lisboa</strong></p>
+                <p>Website: <a href="https://www.centroarbitragemlisboa.pt" target="_blank" rel="noopener noreferrer">www.centroarbitragemlisboa.pt</a></p>
+            </div>
+            <div class="legal-entity-box">
+                <p><strong>CNIACC — Centro Nacional de Informação e Arbitragem de Conflitos de Consumo</strong></p>
+                <p>Telefone: +351 213 847 484 (Chamada para rede fixa nacional)</p>
+                <p>Email: <a href="mailto:cniacc@unl.pt">cniacc@unl.pt</a></p>
+                <p>Website: <a href="https://www.cniacc.pt" target="_blank" rel="noopener noreferrer">www.cniacc.pt</a></p>
+            </div>
+            <p>Mais informações sobre entidades de resolução alternativa de litígios em <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener noreferrer">www.consumidor.gov.pt</a></p>
+            <h3>12. Livro de Reclamações</h3>
+            <p>Em conformidade com a legislação portuguesa, disponibilizamos o acesso ao Livro de Reclamações Eletrónico: <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer">www.livroreclamacoes.pt</a></p>
+        </div>
+    </div>
+
+    <!-- MODAL: TERMOS E CONDIÇÕES -->
+    <div class="legal-modal" id="modal-termos">
+        <div class="legal-modal-overlay" onclick="this.parentElement.classList.remove('active')"></div>
+        <div class="legal-modal-content">
+            <button class="legal-modal-close" onclick="this.closest('.legal-modal').classList.remove('active')" aria-label="Fechar">&times;</button>
+            <h2>Termos e Condições</h2>
+            <p><strong>Última atualização:</strong> 15 de março de 2026</p>
+            <h3>1. Identificação</h3>
+            <p>O presente website é propriedade e operado por Os Plácidos — Talho e Charcutaria, Lda. (NIF: 506525406), sociedade por quotas com capital social de 5.000,00 EUR, registada na Conservatória do Registo Comercial de Sesimbra sob a matrícula n.º 506525406, com estabelecimento no Mercado de Brejos de Azeitão, R. Mário Viegas 1, 2925-656 São Lourenço.</p>
+            <p class="legal-contact-info">Telefone: 939 372 440 <span>(Chamada para rede móvel nacional)</span></p>
+            <h3>2. Objeto</h3>
+            <p>Os presentes Termos e Condições regulam o acesso e a utilização deste website, que tem caráter informativo sobre os produtos e serviços do Talho Os Plácidos.</p>
+            <h3>3. Utilização do Website</h3>
+            <p>O acesso a este website é gratuito e destina-se a fins informativos. O utilizador compromete-se a utilizar o site de forma lícita e a não praticar atos que possam danificar, desativar ou deteriorar o seu funcionamento.</p>
+            <h3>4. Informação sobre Produtos</h3>
+            <p>As informações sobre produtos apresentadas neste website têm caráter meramente informativo e ilustrativo. A disponibilidade, preços e características podem variar sem aviso prévio. Para informações atualizadas sobre produtos e preços, contacte-nos diretamente ou visite-nos no mercado.</p>
+            <h3>5. Propriedade Intelectual</h3>
+            <p>Todos os conteúdos deste website (textos, imagens, logótipos, design) são propriedade de Os Plácidos — Talho e Charcutaria, Lda. ou dos respetivos autores, e estão protegidos pela legislação de propriedade intelectual. A reprodução, distribuição ou utilização sem autorização expressa é proibida.</p>
+            <h3>6. Limitação de Responsabilidade</h3>
+            <p>Embora façamos todos os esforços para manter as informações atualizadas e corretas, não garantimos a exatidão completa dos conteúdos. Não nos responsabilizamos por danos resultantes do uso deste website.</p>
+            <h3>7. Links Externos</h3>
+            <p>Este website pode conter links para sites de terceiros. Não nos responsabilizamos pelo conteúdo ou práticas de privacidade desses sites.</p>
+            <h3>8. Proteção de Dados</h3>
+            <p>O tratamento de dados pessoais é regido pela nossa <a href="#" onclick="document.getElementById('modal-privacidade').classList.add('active'); return false;">Política de Privacidade</a>, em conformidade com o RGPD.</p>
+            <h3>9. Legislação Aplicável e Resolução de Litígios</h3>
+            <p>Os presentes Termos e Condições são regidos pela legislação portuguesa. Em caso de litígio de consumo, o consumidor pode recorrer às seguintes entidades de resolução alternativa de litígios de consumo:</p>
+            <div class="legal-entity-box">
+                <p><strong>CACCL — Centro de Arbitragem de Conflitos de Consumo de Lisboa</strong></p>
+                <p>Website: <a href="https://www.centroarbitragemlisboa.pt" target="_blank" rel="noopener noreferrer">www.centroarbitragemlisboa.pt</a></p>
+            </div>
+            <div class="legal-entity-box">
+                <p><strong>CNIACC — Centro Nacional de Informação e Arbitragem de Conflitos de Consumo</strong></p>
+                <p>Telefone: +351 213 847 484 (Chamada para rede fixa nacional)</p>
+                <p>Email: <a href="mailto:cniacc@unl.pt">cniacc@unl.pt</a></p>
+                <p>Website: <a href="https://www.cniacc.pt" target="_blank" rel="noopener noreferrer">www.cniacc.pt</a></p>
+            </div>
+            <p>Mais informações sobre entidades de resolução alternativa de litígios em <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener noreferrer">www.consumidor.gov.pt</a></p>
+            <h3>10. Livro de Reclamações</h3>
+            <p>Em conformidade com a legislação portuguesa, disponibilizamos o acesso ao Livro de Reclamações Eletrónico: <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer">www.livroreclamacoes.pt</a></p>
+            <h3>11. Alterações aos Termos</h3>
+            <p>Os Plácidos — Talho e Charcutaria, Lda. reserva-se o direito de alterar os presentes Termos e Condições a qualquer momento. As alterações entram em vigor após publicação nesta página. A data da última atualização é indicada no topo.</p>
+        </div>
+    </div>
 
     <script src="js/main.js"></script>
     <script src="js/encomendas.js"></script>
