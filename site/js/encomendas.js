@@ -257,17 +257,19 @@
             }
         }
 
+        html += '<div class="cart-estimate">';
+        html += '<span class="cart-estimate-label">Valor Estimado da Encomenda</span>';
         if (hasEstimate) {
-            html += '<div class="cart-estimate">';
-            html += '<span class="cart-estimate-label">Valor Estimado da Encomenda</span>';
             if (Math.abs(totalMin - totalMax) < 0.01) {
                 html += '<span class="cart-estimate-value">' + totalMin.toFixed(2) + ' \u20ac</span>';
             } else {
                 html += '<span class="cart-estimate-value">' + totalMin.toFixed(2) + ' \u2013 ' + totalMax.toFixed(2) + ' \u20ac</span>';
             }
-            html += '</div>';
-            html += '<p class="cart-estimate-note">* Valor aproximado \u2014 o pre\u00e7o final ser\u00e1 confirmado na recolha ou entrega.</p>';
+        } else {
+            html += '<span class="cart-estimate-value">0.00 \u20ac</span>';
         }
+        html += '</div>';
+        html += '<p class="cart-estimate-note">* Valor aproximado \u2014 o pre\u00e7o final ser\u00e1 confirmado na recolha ou entrega.</p>';
 
         cartItems.innerHTML = html;
     }

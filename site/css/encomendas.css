@@ -715,7 +715,7 @@
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 6px;
     background: rgba(255,255,255,0.1);
-    color: #ffd700;
+    color: #fff;
     font-family: var(--font-body);
     font-size: 0.82rem;
     font-weight: 700;
@@ -984,8 +984,8 @@
 .cart-estimate {
     padding: 16px 18px;
     margin-top: 14px;
-    background: linear-gradient(135deg, rgba(139, 69, 19, 0.35), rgba(139, 69, 19, 0.18));
-    border: 2px solid rgba(200, 150, 80, 0.5);
+    background: linear-gradient(135deg, rgba(180, 30, 30, 0.25), rgba(180, 30, 30, 0.12));
+    border: 2px solid rgba(200, 60, 60, 0.4);
     border-radius: 12px;
     font-size: 1rem;
     color: #fff;
@@ -994,16 +994,16 @@
     gap: 4px;
 }
 .cart-estimate-label {
-    color: #ddd;
-    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.8px;
 }
 .cart-estimate-value {
-    color: #ffd700;
+    color: #fff;
     font-weight: 900;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     letter-spacing: 0.3px;
     white-space: nowrap;
 }
