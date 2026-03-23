@@ -6,7 +6,9 @@
     <title>Encomendas — Os Plácidos | Talho e Charcutaria</title>
     <meta name="description" content="Faça a sua encomenda online no Talho Os Plácidos. Escolha as carnes e enchidos, indique a quantidade e envie por WhatsApp.">
 
-    <link rel="icon" type="image/png" href="assets/images/logo-black.png">    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="icon" type="image/png" href="assets/images/logo-black.png">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/encomendas.css">
 </head>
@@ -179,9 +181,27 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                         <div>
                             <p><strong>Entregas ao domicílio</strong></p>
-                            <p class="delivery-schedule">As entregas são realizadas de <strong>terça a quinta-feira</strong>, da parte da tarde, entre as <strong>15h e as 18h</strong>.</p>
-                            <p class="delivery-schedule">Disponível num raio limitado a partir do talho. Taxa de entrega aplicável.</p>
-                            <p class="delivery-note">O endereço, raio de entrega e taxa serão confirmados via WhatsApp após o envio da encomenda.</p>
+                            <p class="delivery-schedule">Entregas de <strong>terça a quinta-feira</strong>, entre as <strong>15h e as 18h</strong>.</p>
+                            <p class="delivery-schedule">Gratuita até 5 km. Acima de 5 km: +0,50 &euro;/km.</p>
+                            <p class="delivery-schedule"><strong>Valor mínimo da encomenda:</strong> 25,00 &euro;</p>
+                        </div>
+                    </div>
+                    <div class="delivery-address-wrap" id="delivery-address-wrap" style="display:none;">
+                        <div class="delivery-fields-row">
+                            <div class="finalize-field delivery-field-cp">
+                                <label for="cart-cp">Código Postal <span class="field-required">*</span></label>
+                                <input type="text" id="cart-cp" placeholder="0000-000" maxlength="8" inputmode="numeric" autocomplete="postal-code">
+                                <small class="field-hint" id="cp-locality"></small>
+                            </div>
+                            <div class="finalize-field delivery-field-address">
+                                <label for="cart-address">Morada de entrega <span class="field-required">*</span></label>
+                                <input type="text" id="cart-address" placeholder="Rua, número, andar">
+                                <small class="field-hint">Para o entregador encontrar a sua morada</small>
+                            </div>
+                        </div>
+                        <div class="delivery-map-wrap" id="delivery-map-wrap" style="display:none;">
+                            <div id="delivery-map"></div>
+                            <div class="delivery-result" id="delivery-result"></div>
                         </div>
                     </div>
                 </div>
@@ -426,6 +446,7 @@
         </div>
     </div>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="js/main.js"></script>
     <script src="js/encomendas.js"></script>
 </body>

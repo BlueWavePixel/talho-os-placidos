@@ -9,6 +9,12 @@
     var WHATSAPP_NUMBER = '351939372440';
     var MAX_KG = 50;
     var MAX_UN = 99;
+    var MIN_DELIVERY_ORDER = 25;
+    var FREE_DELIVERY_KM = 5;
+    var DELIVERY_FEE_PER_KM = 0.50;
+    var TALHO_LAT = 38.542025;
+    var TALHO_LNG = -9.025598;
+    var TALHO_NAME = 'Talho Os Pl\u00e1cidos';
 
     var PRODUCTS = [];
     var CAT_LABELS = {};
@@ -17,6 +23,13 @@
 
     var currentStep = 1;
     var cart = {};
+    var deliveryMap = null;
+    var deliveryMarkerClient = null;
+    var deliveryRouteLine = null;
+    var deliveryDistance = null;
+    var deliveryFee = 0;
+    var deliveryAddress = '';
+    var geocodeTimer = null;
 
     /* ---- Sanitize text for safe HTML insertion ---- */
     function esc(str) {
@@ -212,6 +225,7 @@
         renderDrawerItems();
         updateProductHighlights();
         updateBottomBar();
+        updateDeliveryAvailability();
     }
 
     /* ---- Build cart item HTML (shared by sidebar + drawer) ---- */
@@ -308,7 +322,20 @@
         var totalEl = document.getElementById('wizard-total');
         var nextBtn = document.getElementById('wizard-next-btn');
         var totals = calcTotals();
-        totalEl.textContent = formatTotal(totals);
+        var pickupEl = document.querySelector('input[name="pickup-method"]:checked');
+        var isDelivery = pickupEl && pickupEl.value === 'domicilio';
+
+        if (isDelivery && deliveryFee > 0 && totals.hasEstimate) {
+            var gt = totals.min + deliveryFee;
+            var gtMax = totals.max + deliveryFee;
+            if (Math.abs(gt - gtMax) < 0.01) {
+                totalEl.textContent = gt.toFixed(2) + ' \u20ac';
+            } else {
+                totalEl.textContent = gt.toFixed(2) + ' \u2013 ' + gtMax.toFixed(2) + ' \u20ac';
+            }
+        } else {
+            totalEl.textContent = formatTotal(totals);
+        }
         if (currentStep === 1) {
             nextBtn.disabled = cartItemCount() === 0;
         }
@@ -344,6 +371,7 @@
             backBtn.style.display = '';
             var fab = document.getElementById('cart-fab');
             if (fab) fab.classList.add('hidden');
+            updateDeliveryAvailability();
             renderFinalizeSummary();
         }
 
@@ -375,9 +403,40 @@
         }
 
         var totals = calcTotals();
+        var pickupEl = document.querySelector('input[name="pickup-method"]:checked');
+        var isDelivery = pickupEl && pickupEl.value === 'domicilio';
+
+        html += '<div class="finalize-summary-item">' +
+            '<span class="finalize-summary-name">Produtos</span>' +
+            '<span class="finalize-summary-qty">' + formatTotal(totals) + '</span>' +
+        '</div>';
+
+        if (isDelivery) {
+            if (deliveryFee > 0) {
+                html += '<div class="finalize-summary-item">' +
+                    '<span class="finalize-summary-name">Taxa de entrega (' + (deliveryDistance ? deliveryDistance.toFixed(1) + ' km' : '') + ')</span>' +
+                    '<span class="finalize-summary-qty">' + deliveryFee.toFixed(2) + ' \u20ac</span>' +
+                '</div>';
+            } else if (deliveryDistance !== null) {
+                html += '<div class="finalize-summary-item">' +
+                    '<span class="finalize-summary-name">Entrega (' + deliveryDistance.toFixed(1) + ' km)</span>' +
+                    '<span class="finalize-summary-qty" style="color:#2E7D32;">Gr\u00e1tis</span>' +
+                '</div>';
+            }
+        }
+
+        var grandTotal = totals.min + (isDelivery ? deliveryFee : 0);
+        var grandTotalMax = totals.max + (isDelivery ? deliveryFee : 0);
+        var grandTotalStr;
+        if (Math.abs(grandTotal - grandTotalMax) < 0.01) {
+            grandTotalStr = grandTotal.toFixed(2) + ' \u20ac';
+        } else {
+            grandTotalStr = grandTotal.toFixed(2) + ' \u2013 ' + grandTotalMax.toFixed(2) + ' \u20ac';
+        }
+
         html += '<div class="finalize-summary-total">' +
             '<span class="finalize-summary-total-label">Total estimado</span>' +
-            '<span class="finalize-summary-total-value">' + formatTotal(totals) + '</span>' +
+            '<span class="finalize-summary-total-value">' + grandTotalStr + '</span>' +
         '</div>';
 
         container.innerHTML = html;
@@ -410,8 +469,27 @@
         }
 
         var totals = calcTotals();
+        var pickupEl = document.querySelector('input[name="pickup-method"]:checked');
+        var pickup = pickupEl ? pickupEl.value : 'loja';
+        var isDelivery = pickup === 'domicilio';
+
         if (totals.hasEstimate) {
-            msg += '\nValor estimado: ' + formatTotal(totals);
+            msg += '\nValor dos produtos: ' + formatTotal(totals);
+            if (isDelivery && deliveryFee > 0) {
+                msg += '\nTaxa de entrega: ' + deliveryFee.toFixed(2) + ' \u20ac';
+                var grandTotal = totals.min + deliveryFee;
+                var grandTotalMax = totals.max + deliveryFee;
+                if (Math.abs(grandTotal - grandTotalMax) < 0.01) {
+                    msg += '\n*Total estimado: ' + grandTotal.toFixed(2) + ' \u20ac*';
+                } else {
+                    msg += '\n*Total estimado: ' + grandTotal.toFixed(2) + ' \u2013 ' + grandTotalMax.toFixed(2) + ' \u20ac*';
+                }
+            } else if (isDelivery) {
+                msg += '\nEntrega gr\u00e1tis';
+                msg += '\n*Total estimado: ' + formatTotal(totals) + '*';
+            } else {
+                msg += '\n*Total estimado: ' + formatTotal(totals) + '*';
+            }
             msg += '\n(Valor a confirmar na recolha/entrega)';
         }
 
@@ -420,14 +498,18 @@
         var paymentLabel = payment === 'mb' ? 'Multibanco (MB)' : 'Dinheiro';
         msg += '\n\nPagamento: ' + paymentLabel;
 
-        var pickupEl = document.querySelector('input[name="pickup-method"]:checked');
-        var pickup = pickupEl ? pickupEl.value : 'loja';
-        if (pickup === 'domicilio') {
+        if (isDelivery) {
             msg += '\nRecolha: Entrega ao domic\u00edlio';
-            msg += '\n(Entregas de ter\u00e7a a quinta-feira, 15h\u201318h. Raio limitado. Taxa de entrega aplic\u00e1vel \u2014 a confirmar via WhatsApp.)';
+            var cp = document.getElementById('cart-cp').value.trim();
+            var addr = document.getElementById('cart-address').value.trim();
+            if (addr || cp) msg += '\nMorada: ' + addr + (cp ? ' (' + cp + ')' : '');
+            if (deliveryDistance !== null) {
+                msg += '\nDist\u00e2ncia: ' + deliveryDistance.toFixed(1) + ' km';
+            }
+            msg += '\n(Entregas de ter\u00e7a a quinta-feira, 15h\u201318h)';
         } else {
             msg += '\nRecolha: Recolha em loja';
-            msg += '\n(Mercado de Brejos de Azeitão, R. Mário Viegas 1, 2925-656 São Lourenço)';
+            msg += '\n(Mercado de Brejos de Azeitão, R. M\u00e1rio Viegas 1, 2925-656 S\u00e3o Louren\u00e7o)';
         }
 
         msg += '\n\nObrigado!';
@@ -456,6 +538,214 @@
         if (cart[slug]) cart[slug].obs = e.target.value;
         var otherInput = document.querySelector(syncTarget + ' .sidebar-item-obs-input[data-slug="' + slug + '"]');
         if (otherInput && otherInput !== e.target) otherInput.value = e.target.value;
+    }
+
+    /* ---- Delivery: enable/disable based on cart total ---- */
+    function updateDeliveryAvailability() {
+        var totals = calcTotals();
+        var totalMin = totals.min;
+        var domicilioOption = document.querySelector('.cart-pickup-option [value="domicilio"]');
+        if (!domicilioOption) return;
+        var label = domicilioOption.closest('.cart-pickup-option');
+        var minNote = label.querySelector('.pickup-min-order');
+
+        if (totalMin < MIN_DELIVERY_ORDER) {
+            label.classList.add('pickup-disabled');
+            domicilioOption.disabled = true;
+            if (!minNote) {
+                var note = document.createElement('small');
+                note.className = 'pickup-min-order';
+                note.textContent = 'Dispon\u00edvel a partir de ' + MIN_DELIVERY_ORDER.toFixed(2) + ' \u20ac';
+                label.querySelector('.cart-pickup-label').appendChild(note);
+            }
+            /* Block click on the label entirely */
+            label.addEventListener('click', blockDisabledPickup, true);
+            /* If delivery was selected, switch to loja */
+            if (domicilioOption.checked) {
+                var lojaOption = document.querySelector('.cart-pickup-option [value="loja"]');
+                if (lojaOption) { lojaOption.checked = true; lojaOption.dispatchEvent(new Event('change', {bubbles:true})); }
+            }
+        } else {
+            label.classList.remove('pickup-disabled');
+            domicilioOption.disabled = false;
+            label.removeEventListener('click', blockDisabledPickup, true);
+            if (minNote) minNote.remove();
+        }
+    }
+
+    function blockDisabledPickup(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    /* ---- Delivery: map + geocoding + distance ---- */
+    function initDeliveryMap() {
+        if (deliveryMap) return;
+        var mapEl = document.getElementById('delivery-map');
+        if (!mapEl) return;
+
+        deliveryMap = L.map(mapEl).setView([TALHO_LAT, TALHO_LNG], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap',
+            maxZoom: 18
+        }).addTo(deliveryMap);
+
+        var talhoIcon = L.divIcon({
+            className: 'talho-marker',
+            html: '<div style="background:#CC0000;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.3);">' + esc(TALHO_NAME) + '</div>',
+            iconSize: null,
+            iconAnchor: [60, 15]
+        });
+        L.marker([TALHO_LAT, TALHO_LNG], { icon: talhoIcon }).addTo(deliveryMap);
+    }
+
+    function lookupPostalCode(cp) {
+        var resultEl = document.getElementById('delivery-result');
+        var mapWrap = document.getElementById('delivery-map-wrap');
+        var localityEl = document.getElementById('cp-locality');
+
+        resultEl.className = 'delivery-result';
+        resultEl.innerHTML = '<span class="delivery-searching">A verificar c\u00f3digo postal...</span>';
+        mapWrap.style.display = 'block';
+        localityEl.textContent = '';
+        initDeliveryMap();
+
+        var url = 'https://json.geoapi.pt/cp/' + encodeURIComponent(cp);
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', url);
+        xhr.onload = function () {
+            if (xhr.status !== 200) { showDeliveryError('C\u00f3digo postal n\u00e3o encontrado. Verifique e tente novamente.'); return; }
+            try {
+                var data = JSON.parse(xhr.responseText);
+                if (!data || (!data.centro && !data.latitude)) {
+                    showDeliveryError('C\u00f3digo postal n\u00e3o encontrado.');
+                    return;
+                }
+                var lat, lng;
+                if (data.centro) {
+                    lat = data.centro[0]; lng = data.centro[1];
+                } else {
+                    lat = parseFloat(data.latitude); lng = parseFloat(data.longitude);
+                }
+
+                /* Show locality */
+                var parts = [];
+                if (data.Localidade) parts.push(data.Localidade);
+                else if (data.localidade) parts.push(data.localidade);
+                if (data.Concelho) parts.push(data.Concelho);
+                else if (data.concelho) parts.push(data.concelho);
+                if (data.Distrito) parts.push(data.Distrito);
+                else if (data.distrito) parts.push(data.distrito);
+                localityEl.textContent = parts.join(', ');
+
+                deliveryAddress = cp + ' ' + parts.join(', ');
+                showClientOnMap(lat, lng);
+                calcRouteDistance(lat, lng);
+            } catch (e) {
+                showDeliveryError('Erro ao processar c\u00f3digo postal.');
+            }
+        };
+        xhr.onerror = function () { showDeliveryError('Erro de liga\u00e7\u00e3o. Verifique a sua internet.'); };
+        xhr.send();
+    }
+
+    function showClientOnMap(lat, lng) {
+        if (!deliveryMap) return;
+        if (deliveryMarkerClient) deliveryMap.removeLayer(deliveryMarkerClient);
+        if (deliveryRouteLine) deliveryMap.removeLayer(deliveryRouteLine);
+
+        var clientIcon = L.divIcon({
+            className: 'client-marker',
+            html: '<div style="background:#2E7D32;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.3);">Entrega</div>',
+            iconSize: null,
+            iconAnchor: [30, 15]
+        });
+        deliveryMarkerClient = L.marker([lat, lng], { icon: clientIcon }).addTo(deliveryMap);
+
+        var bounds = L.latLngBounds([[TALHO_LAT, TALHO_LNG], [lat, lng]]);
+        deliveryMap.fitBounds(bounds, { padding: [40, 40] });
+    }
+
+    function calcRouteDistance(lat, lng) {
+        var url = 'https://router.project-osrm.org/route/v1/driving/' +
+            TALHO_LNG + ',' + TALHO_LAT + ';' + lng + ',' + lat +
+            '?overview=full&geometries=geojson';
+
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', url);
+        xhr.onload = function () {
+            if (xhr.status !== 200) { showDeliveryFallback(lat, lng); return; }
+            try {
+                var data = JSON.parse(xhr.responseText);
+                if (!data.routes || data.routes.length === 0) { showDeliveryFallback(lat, lng); return; }
+
+                var route = data.routes[0];
+                var distKm = Math.round(route.distance / 100) / 10;
+
+                /* Draw route on map */
+                if (deliveryRouteLine) deliveryMap.removeLayer(deliveryRouteLine);
+                deliveryRouteLine = L.geoJSON(route.geometry, {
+                    style: { color: '#CC0000', weight: 4, opacity: 0.7 }
+                }).addTo(deliveryMap);
+
+                var bounds = deliveryRouteLine.getBounds();
+                deliveryMap.fitBounds(bounds, { padding: [40, 40] });
+
+                showDeliveryResult(distKm);
+            } catch (e) { showDeliveryFallback(lat, lng); }
+        };
+        xhr.onerror = function () { showDeliveryFallback(lat, lng); };
+        xhr.send();
+    }
+
+    function showDeliveryFallback(lat, lng) {
+        /* Haversine straight-line × 1.3 as road estimate */
+        var R = 6371;
+        var dLat = (lat - TALHO_LAT) * Math.PI / 180;
+        var dLng = (lng - TALHO_LNG) * Math.PI / 180;
+        var a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(TALHO_LAT * Math.PI / 180) * Math.cos(lat * Math.PI / 180) *
+                Math.sin(dLng/2) * Math.sin(dLng/2);
+        var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        var distKm = Math.round((R * c * 1.3) * 10) / 10;
+        showDeliveryResult(distKm);
+    }
+
+    function showDeliveryResult(distKm) {
+        var resultEl = document.getElementById('delivery-result');
+        deliveryDistance = distKm;
+
+        if (distKm <= FREE_DELIVERY_KM) {
+            deliveryFee = 0;
+            resultEl.className = 'delivery-result result-free';
+            resultEl.innerHTML = '<span class="result-distance">' + distKm.toFixed(1) + ' km</span> \u2014 ' +
+                '<span class="result-fee-value">Entrega gr\u00e1tis</span>';
+        } else {
+            deliveryFee = Math.round((distKm - FREE_DELIVERY_KM) * DELIVERY_FEE_PER_KM * 100) / 100;
+            resultEl.className = 'delivery-result result-fee';
+            resultEl.innerHTML = '<span class="result-distance">' + distKm.toFixed(1) + ' km</span> \u2014 ' +
+                'Taxa de entrega: <span class="result-fee-value">' + deliveryFee.toFixed(2) + ' \u20ac</span>' +
+                '<br><small>(0,50 \u20ac/km acima de ' + FREE_DELIVERY_KM + ' km)</small>';
+        }
+        updateBottomBar();
+    }
+
+    function showDeliveryError(msg) {
+        var resultEl = document.getElementById('delivery-result');
+        deliveryDistance = null;
+        deliveryFee = 0;
+        resultEl.className = 'delivery-result result-error';
+        resultEl.textContent = msg;
+    }
+
+    function resetDeliveryState() {
+        deliveryDistance = null;
+        deliveryFee = 0;
+        deliveryAddress = '';
+        var resultEl = document.getElementById('delivery-result');
+        if (resultEl) { resultEl.className = 'delivery-result'; resultEl.innerHTML = ''; }
+        var mapWrap = document.getElementById('delivery-map-wrap');
+        if (mapWrap) mapWrap.style.display = 'none';
     }
 
     /* ---- Init ---- */
@@ -600,13 +890,48 @@
                 });
             });
 
-            /* Delivery info toggle */
+            /* Delivery info + address + map toggle */
             var deliveryInfo = document.getElementById('cart-delivery-info');
+            var addressWrap = document.getElementById('delivery-address-wrap');
             document.querySelectorAll('input[name="pickup-method"]').forEach(function (radio) {
                 radio.addEventListener('change', function () {
-                    if (deliveryInfo) deliveryInfo.style.display = this.value === 'domicilio' ? 'flex' : 'none';
+                    var isDomicilio = this.value === 'domicilio';
+                    if (deliveryInfo) deliveryInfo.style.display = isDomicilio ? 'flex' : 'none';
+                    if (addressWrap) addressWrap.style.display = isDomicilio ? 'block' : 'none';
+                    if (!isDomicilio) { resetDeliveryState(); updateBottomBar(); }
+                    /* Resize map if visible */
+                    if (isDomicilio && deliveryMap) {
+                        setTimeout(function () { deliveryMap.invalidateSize(); }, 200);
+                    }
                 });
             });
+
+            /* Postal code input: auto-format + lookup */
+            var cpInput = document.getElementById('cart-cp');
+            if (cpInput) {
+                cpInput.addEventListener('input', function () {
+                    this.style.borderColor = '';
+                    /* Auto-format: insert dash after 4 digits */
+                    var raw = this.value.replace(/[^\d]/g, '');
+                    if (raw.length > 4) raw = raw.substring(0, 4) + '-' + raw.substring(4, 7);
+                    else if (raw.length > 7) raw = raw.substring(0, 7);
+                    this.value = raw;
+
+                    clearTimeout(geocodeTimer);
+                    var cpRegex = /^\d{4}-\d{3}$/;
+                    if (!cpRegex.test(raw)) {
+                        resetDeliveryState();
+                        document.getElementById('cp-locality').textContent = '';
+                        return;
+                    }
+                    geocodeTimer = setTimeout(function () {
+                        lookupPostalCode(raw);
+                    }, 300);
+                });
+            }
+
+            /* Initial delivery availability check */
+            updateDeliveryAvailability();
 
             /* RGPD consent */
             var consentCheckbox = document.getElementById('cart-consent');
@@ -636,12 +961,34 @@
                     return;
                 }
 
+                /* Validate postal code + address if delivery selected */
+                var pickupEl = document.querySelector('input[name="pickup-method"]:checked');
+                if (pickupEl && pickupEl.value === 'domicilio') {
+                    var cp = document.getElementById('cart-cp').value.trim();
+                    var addr = document.getElementById('cart-address').value.trim();
+                    if (!cp || !/^\d{4}-\d{3}$/.test(cp)) {
+                        document.getElementById('cart-cp').focus();
+                        document.getElementById('cart-cp').style.borderColor = '#CC0000';
+                        return;
+                    }
+                    if (!addr) {
+                        document.getElementById('cart-address').focus();
+                        document.getElementById('cart-address').style.borderColor = '#CC0000';
+                        return;
+                    }
+                    if (deliveryDistance === null) {
+                        document.getElementById('cart-cp').focus();
+                        showDeliveryError('Aguarde o c\u00e1lculo da dist\u00e2ncia ou verifique o c\u00f3digo postal.');
+                        return;
+                    }
+                }
+
                 var msg = buildMessage();
                 window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
             });
 
             /* Clear validation styling on input */
-            ['cart-name', 'cart-phone'].forEach(function (id) {
+            ['cart-name', 'cart-phone', 'cart-address', 'cart-cp'].forEach(function (id) {
                 var el = document.getElementById(id);
                 if (el) {
                     el.addEventListener('input', function () { this.style.borderColor = ''; });
