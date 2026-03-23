@@ -148,69 +148,15 @@
             <h2 class="section-title section-title-light">Os Nossos Produtos</h2>
             <p class="section-subtitle">Seleção diária das melhores carnes e charcutaria artesanal</p>
 
-            <!-- FILTROS DE CATEGORIA -->
+            <!-- FILTROS DE CATEGORIA (gerados via JS) -->
             <div class="product-filters" id="product-filters">
                 <button class="product-filter active" data-cat="all">Todos</button>
-                <button class="product-filter" data-cat="novilho">Novilho</button>
-                <button class="product-filter" data-cat="porco">Porco</button>
-                <button class="product-filter" data-cat="aves">Aves</button>
-                <button class="product-filter" data-cat="peru">Peru</button>
-                <button class="product-filter" data-cat="coelho">Coelho</button>
-                <button class="product-filter" data-cat="enchidos">Enchidos</button>
+                <!-- Restantes filtros gerados pelo JS a partir de produtos.json -->
             </div>
 
-            <!-- GRELHA DE PRODUTOS -->
+            <!-- GRELHA DE PRODUTOS (gerada via JS a partir de produtos.json) -->
             <div class="product-grid" id="product-grid">
-                <!-- Novilho -->
-                <div class="product-card" data-cat="novilho"><img src="assets/images/produtos/novilho/bife-de-novilho.jpg" alt="Bife de Novilho" loading="lazy"><span>Bife de Novilho</span></div>
-                <div class="product-card" data-cat="novilho"><img src="assets/images/produtos/novilho/vazia-de-novilho.jpg" alt="Vazia de Novilho" loading="lazy"><span>Vazia de Novilho</span></div>
-                <div class="product-card" data-cat="novilho"><img src="assets/images/produtos/novilho/picanha.jpg" alt="Picanha" loading="lazy"><span>Picanha</span></div>
-                <div class="product-card" data-cat="novilho"><img src="assets/images/produtos/novilho/costela-de-novilho.jpg" alt="Costela de Novilho" loading="lazy"><span>Costela de Novilho</span></div>
-                <div class="product-card" data-cat="novilho"><img src="assets/images/produtos/novilho/entremeada-de-novilho.jpg" alt="Entremeada de Novilho" loading="lazy"><span>Entremeada</span></div>
-                <div class="product-card" data-cat="novilho"><img src="assets/images/produtos/novilho/guisar-de-novilho.jpg" alt="Guisar de Novilho" loading="lazy"><span>Guisar</span></div>
-                <div class="product-card" data-cat="novilho"><img src="assets/images/produtos/novilho/carne-de-cozer-novilho.jpg" alt="Carne de Cozer" loading="lazy"><span>Carne de Cozer</span></div>
-                <div class="product-card" data-cat="novilho"><img src="assets/images/produtos/novilho/ganco-de-novilho.jpg" alt="Ganço de Novilho" loading="lazy"><span>Ganço</span></div>
-                <!-- Porco -->
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/bife-de-porco.jpg" alt="Bife de Porco" loading="lazy"><span>Bife de Porco</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/lombo-de-porco.jpg" alt="Lombo de Porco" loading="lazy"><span>Lombo</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/lombinho-de-porco.jpg" alt="Lombinho de Porco" loading="lazy"><span>Lombinho</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/entremeada-de-porco.jpg" alt="Entremeada de Porco" loading="lazy"><span>Entremeada</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/entrecosto-de-porco.jpg" alt="Entrecosto de Porco" loading="lazy"><span>Entrecosto</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/espetadas-de-porco-com-bacon.jpg" alt="Espetadas c/ Bacon" loading="lazy"><span>Espetadas c/ Bacon</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/costela-do-pe-porco.jpg" alt="Costela do Pé" loading="lazy"><span>Costela do Pé</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/costela-do-fundo-porco.jpg" alt="Costela do Fundo" loading="lazy"><span>Costela do Fundo</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/pa-de-porco-com-osso.jpg" alt="Pá c/ Osso" loading="lazy"><span>Pá c/ Osso</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/perna-de-porco-estufar.jpg" alt="Perna Estufar" loading="lazy"><span>Perna Estufar</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/chispe-da-mao.jpg" alt="Chispe da Mão" loading="lazy"><span>Chispe da Mão</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/guisar-de-porco.jpg" alt="Guisar de Porco" loading="lazy"><span>Guisar</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/salsicha-fresca.jpg" alt="Salsicha Fresca" loading="lazy"><span>Salsicha Fresca</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/almondegas.jpg" alt="Almôndegas" loading="lazy"><span>Almôndegas</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/popietes.jpg" alt="Popietes" loading="lazy"><span>Popietes</span></div>
-                <div class="product-card" data-cat="porco"><img src="assets/images/produtos/porco/salame-de-carne-com-queijo-e-bacon.jpg" alt="Salame c/ Queijo e Bacon" loading="lazy"><span>Salame c/ Queijo</span></div>
-                <!-- Aves -->
-                <div class="product-card" data-cat="aves"><img src="assets/images/produtos/aves/frango-do-campo.jpg" alt="Frango do Campo" loading="lazy"><span>Frango do Campo</span></div>
-                <div class="product-card" data-cat="aves"><img src="assets/images/produtos/aves/frango.jpg" alt="Frango" loading="lazy"><span>Frango</span></div>
-                <div class="product-card" data-cat="aves"><img src="assets/images/produtos/aves/galinha-grande.jpg" alt="Galinha Grande" loading="lazy"><span>Galinha Grande</span></div>
-                <div class="product-card" data-cat="aves"><img src="assets/images/produtos/aves/peito-de-frango.jpg" alt="Peito de Frango" loading="lazy"><span>Peito de Frango</span></div>
-                <div class="product-card" data-cat="aves"><img src="assets/images/produtos/aves/pernas-de-frango.jpg" alt="Pernas de Frango" loading="lazy"><span>Pernas de Frango</span></div>
-                <div class="product-card" data-cat="aves"><img src="assets/images/produtos/aves/pernas-de-frango-recheadas-com-farinheira.jpg" alt="Pernas Recheadas" loading="lazy"><span>Pernas Recheadas</span></div>
-                <div class="product-card" data-cat="aves"><img src="assets/images/produtos/aves/miudos-de-frango.jpg" alt="Miúdos de Frango" loading="lazy"><span>Miúdos de Frango</span></div>
-                <!-- Peru -->
-                <div class="product-card" data-cat="peru"><img src="assets/images/produtos/peru/perna-de-peru.jpg" alt="Perna de Peru" loading="lazy"><span>Perna de Peru</span></div>
-                <div class="product-card" data-cat="peru"><img src="assets/images/produtos/peru/asas-de-peru.jpg" alt="Asas de Peru" loading="lazy"><span>Asas de Peru</span></div>
-                <div class="product-card" data-cat="peru"><img src="assets/images/produtos/peru/bife-de-peru-1.jpg" alt="Bife de Peru" loading="lazy"><span>Bife de Peru</span></div>
-                <div class="product-card" data-cat="peru"><img src="assets/images/produtos/peru/espetadas-de-peru-1.jpg" alt="Espetadas de Peru" loading="lazy"><span>Espetadas de Peru</span></div>
-                <!-- Coelho -->
-                <div class="product-card" data-cat="coelho"><img src="assets/images/produtos/coelho/coelho-pequeno.jpg" alt="Coelho Pequeno" loading="lazy"><span>Coelho Pequeno</span></div>
-                <!-- Enchidos -->
-                <div class="product-card" data-cat="enchidos"><img src="assets/images/produtos/enchidos/chourico-alentejano.jpg" alt="Chouriço Alentejano" loading="lazy"><span>Chouriço Alentejano</span></div>
-                <div class="product-card" data-cat="enchidos"><img src="assets/images/produtos/enchidos/chourico-alentejano-especial.jpg" alt="Chouriço Especial" loading="lazy"><span>Chouriço Especial</span></div>
-                <div class="product-card" data-cat="enchidos"><img src="assets/images/produtos/enchidos/chourico-corrente.jpg" alt="Chouriço Corrente" loading="lazy"><span>Chouriço Corrente</span></div>
-                <div class="product-card" data-cat="enchidos"><img src="assets/images/produtos/enchidos/farinheira.jpg" alt="Farinheira" loading="lazy"><span>Farinheira</span></div>
-                <div class="product-card" data-cat="enchidos"><img src="assets/images/produtos/enchidos/morcela-alentejana.jpg" alt="Morcela Alentejana" loading="lazy"><span>Morcela Alentejana</span></div>
-                <div class="product-card" data-cat="enchidos"><img src="assets/images/produtos/enchidos/morcela-de-assar.jpg" alt="Morcela de Assar" loading="lazy"><span>Morcela de Assar</span></div>
-                <div class="product-card" data-cat="enchidos"><img src="assets/images/produtos/enchidos/alheira-de-mirandela.jpg" alt="Alheira de Mirandela" loading="lazy"><span>Alheira de Mirandela</span></div>
-                <div class="product-card" data-cat="enchidos"><img src="assets/images/produtos/enchidos/bacon.jpg" alt="Bacon" loading="lazy"><span>Bacon</span></div>
+                <p style="text-align:center;color:rgba(255,255,255,0.5);padding:40px 0;">A carregar produtos...</p>
             </div>
 
             <!-- CTA -->

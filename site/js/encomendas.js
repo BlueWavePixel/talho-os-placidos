@@ -31,6 +31,7 @@
     var deliveryAddress = '';
     var geocodeTimer = null;
     var cpCache = {};
+    var lastNominatimTime = 0;
 
     /* ---- Sanitize text for safe HTML insertion ---- */
     function esc(str) {
@@ -624,7 +625,19 @@
         localityEl.textContent = '';
         initDeliveryMap();
 
-        /* Nominatim with CP4 — reliable and no rate limit issues */
+        /* Nominatim rate limit: max 1 req/sec — enforce 1.5s gap */
+        var now = Date.now();
+        var wait = Math.max(0, 1500 - (now - lastNominatimTime));
+
+        setTimeout(function () {
+            lastNominatimTime = Date.now();
+            fireNominatimRequest(cp, cp4);
+        }, wait);
+    }
+
+    function fireNominatimRequest(cp, cp4) {
+        var resultEl = document.getElementById('delivery-result');
+        var localityEl = document.getElementById('cp-locality');
         var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&postalcode=' + encodeURIComponent(cp4);
         var xhr = new XMLHttpRequest();
         xhr.timeout = 8000;
