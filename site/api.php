@@ -763,9 +763,21 @@ switch ($action) {
             }
         }
 
-        if (!$result) {
-            json_response(['error' => 'Código postal não encontrado.'], 404);
+        /* Validate coordinates are in Portugal (lat 36-43, lng -10 to -6) */
+        if ($result) {
+            $lat = $result['lat'];
+            $lng = $result['lng'];
+            if ($lat < 36 || $lat > 43 || $lng < -10 || $lng > -6) {
+                $result = null; /* coordinates outside Portugal — discard */
+            }
         }
+
+        if (!$result) {
+            json_response(['error' => 'Código postal não encontrado. Verifique e tente novamente.'], 404);
+        }
+
+        /* Delete bad cached entries */
+        if (isset($cache[$cp])) unset($cache[$cp]);
 
         /* Save to cache */
         $cache[$cp] = $result;
