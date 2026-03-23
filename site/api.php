@@ -692,24 +692,29 @@ switch ($action) {
             json_response($cache[$cp]);
         }
 
-        /* Try GeoAPI.pt (best data for PT postal codes) */
+        /* Try GeoAPI.pt (best data for PT postal codes) — with 1 retry */
         $result = null;
-        $ctx = stream_context_create(['http' => ['timeout' => 6, 'header' => "User-Agent: TalhoOsPlacidos/1.0\r\n"]]);
-        $geo_raw = @file_get_contents('https://json.geoapi.pt/cp/' . urlencode($cp), false, $ctx);
+        for ($attempt = 0; $attempt < 2 && !$result; $attempt++) {
+            if ($attempt > 0) sleep(3); /* wait before retry */
+            $ctx = stream_context_create(['http' => ['timeout' => 8, 'header' => "User-Agent: TalhoOsPlacidos/1.0\r\n", 'ignore_errors' => true]]);
+            $geo_raw = @file_get_contents('https://json.geoapi.pt/cp/' . urlencode($cp), false, $ctx);
 
-        if ($geo_raw !== false) {
-            $geo = json_decode($geo_raw, true);
-            if ($geo && isset($geo['centro']) && is_array($geo['centro'])) {
-                $parts = [];
-                if (!empty($geo['Localidade'])) $parts[] = $geo['Localidade'];
-                if (!empty($geo['Concelho'])) $parts[] = $geo['Concelho'];
-                if (!empty($geo['Distrito'])) $parts[] = $geo['Distrito'];
-                $result = [
-                    'lat' => $geo['centro'][0],
-                    'lng' => $geo['centro'][1],
-                    'locality' => implode(', ', $parts),
-                    'source' => 'geoapi'
-                ];
+            if ($geo_raw !== false) {
+                $geo = json_decode($geo_raw, true);
+                if ($geo && isset($geo['centro']) && is_array($geo['centro'])) {
+                    $parts = [];
+                    if (!empty($geo['Localidade'])) $parts[] = $geo['Localidade'];
+                    if (!empty($geo['Concelho'])) $parts[] = $geo['Concelho'];
+                    if (!empty($geo['Distrito'])) $parts[] = $geo['Distrito'];
+                    $result = [
+                        'lat' => $geo['centro'][0],
+                        'lng' => $geo['centro'][1],
+                        'locality' => implode(', ', $parts),
+                        'source' => 'geoapi'
+                    ];
+                }
+                /* If rate limited (msg key), retry */
+                if ($geo && isset($geo['msg'])) continue;
             }
         }
 
