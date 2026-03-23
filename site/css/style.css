@@ -171,9 +171,9 @@ a {
     inset: 0;
     background: linear-gradient(
         to bottom,
-        rgba(26, 26, 26, 0.55) 0%,
-        rgba(26, 26, 26, 0.45) 50%,
-        rgba(26, 26, 26, 0.65) 100%
+        rgba(26, 26, 26, 0.65) 0%,
+        rgba(26, 26, 26, 0.55) 50%,
+        rgba(26, 26, 26, 0.70) 100%
     );
 }
 
@@ -200,11 +200,11 @@ a {
 
 .hero-subtitle {
     font-size: 1.15rem;
-    color: #1a1a1a;
+    color: rgba(255, 255, 255, 0.9);
     max-width: 500px;
     margin: 0 auto;
     line-height: 1.7;
-    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.4);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 /* ---------- BUTTONS ---------- */
