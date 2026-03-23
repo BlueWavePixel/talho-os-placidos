@@ -200,10 +200,11 @@ a {
 
 .hero-subtitle {
     font-size: 1.15rem;
-    color: rgba(255, 255, 255, 0.85);
+    color: #1a1a1a;
     max-width: 500px;
     margin: 0 auto;
     line-height: 1.7;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.4);
 }
 
 /* ---------- BUTTONS ---------- */
