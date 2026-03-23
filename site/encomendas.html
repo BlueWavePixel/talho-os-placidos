@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/encomendas.css">
+    <link rel="stylesheet" href="css/encomendas.css?v=20260323b">
 </head>
 <body>
 
@@ -187,17 +187,10 @@
                         </div>
                     </div>
                     <div class="delivery-address-wrap" id="delivery-address-wrap" style="display:none;">
-                        <div class="delivery-fields-row">
-                            <div class="finalize-field delivery-field-cp">
-                                <label for="cart-cp">Código Postal <span class="field-required">*</span></label>
-                                <input type="text" id="cart-cp" placeholder="0000-000" maxlength="8" inputmode="numeric" autocomplete="postal-code">
-                                <small class="field-hint" id="cp-locality"></small>
-                            </div>
-                            <div class="finalize-field delivery-field-address">
-                                <label for="cart-address">Morada de entrega <span class="field-required">*</span></label>
-                                <input type="text" id="cart-address" placeholder="Rua, número, andar">
-                                <small class="field-hint">Para o entregador encontrar a sua morada</small>
-                            </div>
+                        <div class="finalize-field">
+                            <label for="cart-cp">Código Postal <span class="field-required">*</span></label>
+                            <input type="text" id="cart-cp" placeholder="0000-000" maxlength="8" inputmode="numeric" autocomplete="postal-code" style="max-width:180px;font-size:1.1rem;font-weight:700;letter-spacing:1px;text-align:center;">
+                            <small class="field-hint" id="cp-locality" style="color:#2E7D32;font-weight:600;min-height:18px;display:block;margin-top:6px;"></small>
                         </div>
                         <div class="delivery-map-wrap" id="delivery-map-wrap" style="display:none;">
                             <div id="delivery-map"></div>
@@ -448,6 +441,6 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="js/main.js"></script>
-    <script src="js/encomendas.js"></script>
+    <script src="js/encomendas.js?v=20260323b"></script>
 </body>
 </html>

@@ -503,8 +503,8 @@
         if (isDelivery) {
             msg += '\nRecolha: Entrega ao domic\u00edlio';
             var cp = document.getElementById('cart-cp').value.trim();
-            var addr = document.getElementById('cart-address').value.trim();
-            if (addr || cp) msg += '\nMorada: ' + addr + (cp ? ' (' + cp + ')' : '');
+            if (cp) msg += '\nC\u00f3digo Postal: ' + cp;
+            if (deliveryAddress) msg += '\nLocalidade: ' + deliveryAddress;
             if (deliveryDistance !== null) {
                 msg += '\nDist\u00e2ncia: ' + deliveryDistance.toFixed(1) + ' km';
             }
@@ -582,7 +582,11 @@
 
     /* ---- Delivery: map + geocoding + distance ---- */
     function initDeliveryMap() {
-        if (deliveryMap) return;
+        if (deliveryMap) {
+            /* Force re-render when map container becomes visible */
+            setTimeout(function () { deliveryMap.invalidateSize(); }, 300);
+            return;
+        }
         var mapEl = document.getElementById('delivery-map');
         if (!mapEl) return;
 
@@ -625,27 +629,38 @@
         localityEl.textContent = '';
         initDeliveryMap();
 
-        /* Nominatim rate limit: max 1 req/sec — enforce 1.5s gap */
+        fireNominatimRequest(cp, cp4, 0);
+    }
+
+    function fireNominatimRequest(cp, cp4, retryCount) {
+        var resultEl = document.getElementById('delivery-result');
+        var localityEl = document.getElementById('cp-locality');
+
+        /* Enforce min 1.5s between Nominatim requests */
         var now = Date.now();
         var wait = Math.max(0, 1500 - (now - lastNominatimTime));
 
-        setTimeout(function () {
-            lastNominatimTime = Date.now();
-            fireNominatimRequest(cp, cp4);
-        }, wait);
-    }
+        if (wait > 0 && retryCount === 0) {
+            setTimeout(function () { fireNominatimRequest(cp, cp4, retryCount); }, wait);
+            return;
+        }
 
-    function fireNominatimRequest(cp, cp4) {
-        var resultEl = document.getElementById('delivery-result');
-        var localityEl = document.getElementById('cp-locality');
+        lastNominatimTime = Date.now();
         var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&postalcode=' + encodeURIComponent(cp4);
         var xhr = new XMLHttpRequest();
-        xhr.timeout = 8000;
+        xhr.timeout = 10000;
         xhr.open('GET', url);
         xhr.setRequestHeader('Accept-Language', 'pt');
         xhr.onload = function () {
+            /* Retry on 429 (rate limit) up to 2 times with increasing delay */
+            if (xhr.status === 429 && retryCount < 2) {
+                setTimeout(function () {
+                    fireNominatimRequest(cp, cp4, retryCount + 1);
+                }, 2000 * (retryCount + 1));
+                return;
+            }
             if (xhr.status !== 200) {
-                showDeliveryError('N\u00e3o foi poss\u00edvel verificar o c\u00f3digo postal. Tente novamente.');
+                showDeliveryError('N\u00e3o foi poss\u00edvel verificar o c\u00f3digo postal (erro ' + xhr.status + '). Tente novamente.');
                 return;
             }
             try {
@@ -657,15 +672,12 @@
                 var lat = parseFloat(results[0].lat);
                 var lng = parseFloat(results[0].lon);
                 var name = results[0].display_name || '';
-                /* Extract locality: "CP4, Localidade, Concelho, Distrito, Portugal" */
                 var nameParts = name.split(',');
                 var locality = nameParts.length > 2
                     ? nameParts.slice(1, -1).join(',').trim()
                     : nameParts.length > 1 ? nameParts[1].trim() : cp4;
 
-                /* Cache result */
                 cpCache[cp4] = { lat: lat, lng: lng, locality: locality };
-
                 localityEl.textContent = locality;
                 deliveryAddress = cp + ' ' + locality;
                 showClientOnMap(lat, lng);
@@ -675,7 +687,13 @@
             }
         };
         xhr.onerror = function () { showDeliveryError('Erro de liga\u00e7\u00e3o. Verifique a sua internet.'); };
-        xhr.ontimeout = function () { showDeliveryError('O servidor demorou a responder. Tente novamente.'); };
+        xhr.ontimeout = function () {
+            if (retryCount < 2) {
+                setTimeout(function () { fireNominatimRequest(cp, cp4, retryCount + 1); }, 1500);
+            } else {
+                showDeliveryError('O servidor demorou a responder. Tente novamente.');
+            }
+        };
         xhr.send();
     }
 
@@ -692,8 +710,12 @@
         });
         deliveryMarkerClient = L.marker([lat, lng], { icon: clientIcon }).addTo(deliveryMap);
 
-        var bounds = L.latLngBounds([[TALHO_LAT, TALHO_LNG], [lat, lng]]);
-        deliveryMap.fitBounds(bounds, { padding: [40, 40] });
+        /* Delay fitBounds to ensure map is fully visible and sized */
+        setTimeout(function () {
+            deliveryMap.invalidateSize();
+            var bounds = L.latLngBounds([[TALHO_LAT, TALHO_LNG], [lat, lng]]);
+            deliveryMap.fitBounds(bounds, { padding: [50, 50] });
+        }, 400);
     }
 
     function calcRouteDistance(lat, lng) {
@@ -991,19 +1013,13 @@
                     return;
                 }
 
-                /* Validate postal code + address if delivery selected */
+                /* Validate postal code if delivery selected */
                 var pickupEl = document.querySelector('input[name="pickup-method"]:checked');
                 if (pickupEl && pickupEl.value === 'domicilio') {
                     var cp = document.getElementById('cart-cp').value.trim();
-                    var addr = document.getElementById('cart-address').value.trim();
                     if (!cp || !/^\d{4}-\d{3}$/.test(cp)) {
                         document.getElementById('cart-cp').focus();
                         document.getElementById('cart-cp').style.borderColor = '#CC0000';
-                        return;
-                    }
-                    if (!addr) {
-                        document.getElementById('cart-address').focus();
-                        document.getElementById('cart-address').style.borderColor = '#CC0000';
                         return;
                     }
                     if (deliveryDistance === null) {
@@ -1018,7 +1034,7 @@
             });
 
             /* Clear validation styling on input */
-            ['cart-name', 'cart-phone', 'cart-address', 'cart-cp'].forEach(function (id) {
+            ['cart-name', 'cart-phone', 'cart-cp'].forEach(function (id) {
                 var el = document.getElementById(id);
                 if (el) {
                     el.addEventListener('input', function () { this.style.borderColor = ''; });
