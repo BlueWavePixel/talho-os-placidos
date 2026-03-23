@@ -64,110 +64,34 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('scroll', updateActiveLink, { passive: true });
     updateActiveLink();
 
-    // ---------- PRODUCTS CAROUSEL ----------
-    var track = document.getElementById('carousel-track');
-    var dotsContainer = document.getElementById('carousel-dots');
+    // ---------- PRODUCT FILTERS ----------
+    var filtersContainer = document.getElementById('product-filters');
+    if (filtersContainer) {
+        filtersContainer.addEventListener('click', function (e) {
+            var btn = e.target.closest('.product-filter');
+            if (!btn) return;
+            var cat = btn.getAttribute('data-cat');
 
-    if (track && dotsContainer) {
-        var slides = track.querySelectorAll('.carousel-slide');
-        var totalSlides = slides.length;
-        var currentSlide = 0;
-        var autoInterval = null;
-        var autoDelay = 5000;
-
-        // Build dots
-        for (var i = 0; i < totalSlides; i++) {
-            var dot = document.createElement('button');
-            dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-            dot.setAttribute('aria-label', 'Categoria ' + (i + 1));
-            dot.setAttribute('data-index', i);
-            dotsContainer.appendChild(dot);
-        }
-
-        function goToSlide(index) {
-            if (index < 0) index = totalSlides - 1;
-            if (index >= totalSlides) index = 0;
-            currentSlide = index;
-            track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
-            var dots = dotsContainer.querySelectorAll('.carousel-dot');
-            dots.forEach(function (d, idx) {
-                d.classList.toggle('active', idx === currentSlide);
+            // Update active filter
+            filtersContainer.querySelectorAll('.product-filter').forEach(function (b) {
+                b.classList.remove('active');
             });
-        }
+            btn.classList.add('active');
 
-        function startAuto() {
-            stopAuto();
-            autoInterval = setInterval(function () {
-                goToSlide(currentSlide + 1);
-            }, autoDelay);
-        }
-
-        function stopAuto() {
-            if (autoInterval) {
-                clearInterval(autoInterval);
-                autoInterval = null;
-            }
-        }
-
-        function userInteract() {
-            stopAuto();
-            startAuto();
-        }
-
-        // Arrows
-        var prevBtn = document.querySelector('.carousel-prev');
-        var nextBtn = document.querySelector('.carousel-next');
-
-        if (prevBtn) prevBtn.addEventListener('click', function () {
-            goToSlide(currentSlide - 1);
-            userInteract();
+            // Show/hide products
+            document.querySelectorAll('.product-card').forEach(function (card) {
+                if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
         });
-
-        if (nextBtn) nextBtn.addEventListener('click', function () {
-            goToSlide(currentSlide + 1);
-            userInteract();
-        });
-
-        // Dots
-        dotsContainer.addEventListener('click', function (e) {
-            var dot = e.target.closest('.carousel-dot');
-            if (!dot) return;
-            goToSlide(parseInt(dot.getAttribute('data-index')));
-            userInteract();
-        });
-
-        // Swipe (mobile)
-        var startX = 0;
-        var isDragging = false;
-
-        track.addEventListener('touchstart', function (e) {
-            startX = e.touches[0].clientX;
-            isDragging = true;
-            stopAuto();
-        }, { passive: true });
-
-        track.addEventListener('touchend', function (e) {
-            if (!isDragging) return;
-            isDragging = false;
-            var diff = startX - e.changedTouches[0].clientX;
-            if (Math.abs(diff) > 50) {
-                goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
-            }
-            startAuto();
-        }, { passive: true });
-
-        // Start auto-rotate
-        startAuto();
-
-        // Pause on hover (desktop)
-        var carousel = document.getElementById('products-carousel');
-        carousel.addEventListener('mouseenter', stopAuto);
-        carousel.addEventListener('mouseleave', startAuto);
     }
 
     // ---------- SCROLL ANIMATIONS ----------
     var fadeElements = document.querySelectorAll(
-        '.about-grid, .carousel, .info-card, .contact-card, .section-title, .section-subtitle'
+        '.about-grid, .product-grid, .info-card, .contact-card, .section-title, .section-subtitle'
     );
 
     fadeElements.forEach(function (el) {
