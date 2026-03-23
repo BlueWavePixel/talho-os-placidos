@@ -610,17 +610,23 @@
         localityEl.textContent = '';
         initDeliveryMap();
 
+        /* Try GeoAPI.pt first, fallback to Nominatim */
+        tryGeoApi(cp, function (success) {
+            if (!success) tryNominatim(cp);
+        });
+    }
+
+    function tryGeoApi(cp, callback) {
+        var localityEl = document.getElementById('cp-locality');
         var url = 'https://json.geoapi.pt/cp/' + encodeURIComponent(cp);
         var xhr = new XMLHttpRequest();
+        xhr.timeout = 5000;
         xhr.open('GET', url);
         xhr.onload = function () {
-            if (xhr.status !== 200) { showDeliveryError('C\u00f3digo postal n\u00e3o encontrado. Verifique e tente novamente.'); return; }
+            if (xhr.status !== 200) { callback(false); return; }
             try {
                 var data = JSON.parse(xhr.responseText);
-                if (!data || (!data.centro && !data.latitude)) {
-                    showDeliveryError('C\u00f3digo postal n\u00e3o encontrado.');
-                    return;
-                }
+                if (!data || (!data.centro && !data.latitude)) { callback(false); return; }
                 var lat, lng;
                 if (data.centro) {
                     lat = data.centro[0]; lng = data.centro[1];
@@ -628,7 +634,6 @@
                     lat = parseFloat(data.latitude); lng = parseFloat(data.longitude);
                 }
 
-                /* Show locality */
                 var parts = [];
                 if (data.Localidade) parts.push(data.Localidade);
                 else if (data.localidade) parts.push(data.localidade);
@@ -641,11 +646,43 @@
                 deliveryAddress = cp + ' ' + parts.join(', ');
                 showClientOnMap(lat, lng);
                 calcRouteDistance(lat, lng);
+                callback(true);
+            } catch (e) { callback(false); }
+        };
+        xhr.onerror = function () { callback(false); };
+        xhr.ontimeout = function () { callback(false); };
+        xhr.send();
+    }
+
+    function tryNominatim(cp) {
+        var localityEl = document.getElementById('cp-locality');
+        var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&postalcode=' + encodeURIComponent(cp.replace('-', ''));
+        var xhr = new XMLHttpRequest();
+        xhr.timeout = 8000;
+        xhr.open('GET', url);
+        xhr.setRequestHeader('Accept-Language', 'pt');
+        xhr.onload = function () {
+            if (xhr.status !== 200) { showDeliveryError('N\u00e3o foi poss\u00edvel verificar o c\u00f3digo postal. Tente novamente.'); return; }
+            try {
+                var results = JSON.parse(xhr.responseText);
+                if (!results || results.length === 0) {
+                    showDeliveryError('C\u00f3digo postal n\u00e3o encontrado. Verifique e tente novamente.');
+                    return;
+                }
+                var lat = parseFloat(results[0].lat);
+                var lng = parseFloat(results[0].lon);
+                var name = results[0].display_name || '';
+                var locality = name.split(',').slice(0, 2).join(',').trim();
+                localityEl.textContent = locality;
+                deliveryAddress = cp + ' ' + locality;
+                showClientOnMap(lat, lng);
+                calcRouteDistance(lat, lng);
             } catch (e) {
                 showDeliveryError('Erro ao processar c\u00f3digo postal.');
             }
         };
         xhr.onerror = function () { showDeliveryError('Erro de liga\u00e7\u00e3o. Verifique a sua internet.'); };
+        xhr.ontimeout = function () { showDeliveryError('O servidor demorou a responder. Tente novamente.'); };
         xhr.send();
     }
 
