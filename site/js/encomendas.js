@@ -12,8 +12,8 @@
     var MIN_DELIVERY_ORDER = 25;
     var FREE_DELIVERY_KM = 5;
     var DELIVERY_FEE_PER_KM = 0.50;
-    var TALHO_LAT = 38.542025;
-    var TALHO_LNG = -9.025598;
+    var TALHO_LAT = 38.543906361346245;
+    var TALHO_LNG = -9.027325093658428;
     var TALHO_NAME = 'Talho Os Pl\u00e1cidos';
 
     var PRODUCTS = [];
