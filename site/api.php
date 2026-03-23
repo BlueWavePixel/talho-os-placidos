@@ -675,6 +675,80 @@ switch ($action) {
         json_response(['ok' => true, 'img' => $dest_rel]);
         break;
 
+    /* ===================== GEOCODE (postal code lookup) ===================== */
+
+    case 'geocode':
+        $cp = trim($_GET['cp'] ?? '');
+        if (!preg_match('/^\d{4}-\d{3}$/', $cp)) {
+            json_response(['error' => 'Código postal inválido. Use o formato 0000-000.'], 400);
+        }
+
+        /* Check local cache */
+        $cache_file = __DIR__ . '/geocode_cache.json';
+        $cache = file_exists($cache_file) ? json_decode(file_get_contents($cache_file), true) : [];
+        if (!is_array($cache)) $cache = [];
+
+        if (isset($cache[$cp]) && is_array($cache[$cp])) {
+            json_response($cache[$cp]);
+        }
+
+        /* Try GeoAPI.pt (best data for PT postal codes) */
+        $result = null;
+        $ctx = stream_context_create(['http' => ['timeout' => 6, 'header' => "User-Agent: TalhoOsPlacidos/1.0\r\n"]]);
+        $geo_raw = @file_get_contents('https://json.geoapi.pt/cp/' . urlencode($cp), false, $ctx);
+
+        if ($geo_raw !== false) {
+            $geo = json_decode($geo_raw, true);
+            if ($geo && isset($geo['centro']) && is_array($geo['centro'])) {
+                $parts = [];
+                if (!empty($geo['Localidade'])) $parts[] = $geo['Localidade'];
+                if (!empty($geo['Concelho'])) $parts[] = $geo['Concelho'];
+                if (!empty($geo['Distrito'])) $parts[] = $geo['Distrito'];
+                $result = [
+                    'lat' => $geo['centro'][0],
+                    'lng' => $geo['centro'][1],
+                    'locality' => implode(', ', $parts),
+                    'source' => 'geoapi'
+                ];
+            }
+        }
+
+        /* Fallback: Nominatim with CP4 */
+        if (!$result) {
+            $cp4 = substr($cp, 0, 4);
+            $nom_url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&postalcode=' . urlencode($cp4);
+            $nom_ctx = stream_context_create(['http' => ['timeout' => 8, 'header' => "User-Agent: TalhoOsPlacidos/1.0\r\nAccept-Language: pt\r\n"]]);
+            $nom_raw = @file_get_contents($nom_url, false, $nom_ctx);
+
+            if ($nom_raw !== false) {
+                $nom = json_decode($nom_raw, true);
+                if ($nom && count($nom) > 0) {
+                    $name = $nom[0]['display_name'] ?? '';
+                    $parts = explode(',', $name);
+                    $locality = count($parts) > 2
+                        ? trim(implode(',', array_slice($parts, 1, -1)))
+                        : (count($parts) > 1 ? trim($parts[1]) : $cp4);
+                    $result = [
+                        'lat' => (float)$nom[0]['lat'],
+                        'lng' => (float)$nom[0]['lon'],
+                        'locality' => $locality,
+                        'source' => 'nominatim'
+                    ];
+                }
+            }
+        }
+
+        if (!$result) {
+            json_response(['error' => 'Código postal não encontrado.'], 404);
+        }
+
+        /* Save to cache */
+        $cache[$cp] = $result;
+        @file_put_contents($cache_file, json_encode($cache, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+
+        json_response($result);
+        break;
+
     /* ===================== DEFAULT ===================== */
 
     default:

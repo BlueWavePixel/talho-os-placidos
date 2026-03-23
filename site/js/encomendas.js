@@ -611,9 +611,8 @@
         var localityEl = document.getElementById('cp-locality');
 
         /* Check cache first */
-        var cp4 = cp.split('-')[0];
-        if (cpCache[cp4]) {
-            var cached = cpCache[cp4];
+        if (cpCache[cp]) {
+            var cached = cpCache[cp];
             localityEl.textContent = cached.locality;
             deliveryAddress = cp + ' ' + cached.locality;
             mapWrap.style.display = 'block';
@@ -629,71 +628,41 @@
         localityEl.textContent = '';
         initDeliveryMap();
 
-        fireNominatimRequest(cp, cp4, 0);
-    }
-
-    function fireNominatimRequest(cp, cp4, retryCount) {
-        var resultEl = document.getElementById('delivery-result');
-        var localityEl = document.getElementById('cp-locality');
-
-        /* Enforce min 1.5s between Nominatim requests */
-        var now = Date.now();
-        var wait = Math.max(0, 1500 - (now - lastNominatimTime));
-
-        if (wait > 0 && retryCount === 0) {
-            setTimeout(function () { fireNominatimRequest(cp, cp4, retryCount); }, wait);
-            return;
-        }
-
-        lastNominatimTime = Date.now();
-        var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&postalcode=' + encodeURIComponent(cp4);
+        /* Call server-side proxy (handles GeoAPI + Nominatim + cache) */
+        var url = 'api.php?action=geocode&cp=' + encodeURIComponent(cp);
         var xhr = new XMLHttpRequest();
-        xhr.timeout = 10000;
+        xhr.timeout = 15000;
         xhr.open('GET', url);
-        xhr.setRequestHeader('Accept-Language', 'pt');
         xhr.onload = function () {
-            /* Retry on 429 (rate limit) up to 2 times with increasing delay */
-            if (xhr.status === 429 && retryCount < 2) {
-                setTimeout(function () {
-                    fireNominatimRequest(cp, cp4, retryCount + 1);
-                }, 2000 * (retryCount + 1));
+            if (xhr.status === 404) {
+                showDeliveryError('C\u00f3digo postal n\u00e3o encontrado. Verifique e tente novamente.');
                 return;
             }
             if (xhr.status !== 200) {
-                showDeliveryError('N\u00e3o foi poss\u00edvel verificar o c\u00f3digo postal (erro ' + xhr.status + '). Tente novamente.');
+                showDeliveryError('Erro ao verificar c\u00f3digo postal. Tente novamente.');
                 return;
             }
             try {
-                var results = JSON.parse(xhr.responseText);
-                if (!results || results.length === 0) {
-                    showDeliveryError('C\u00f3digo postal n\u00e3o encontrado. Verifique e tente novamente.');
+                var data = JSON.parse(xhr.responseText);
+                if (data.error) {
+                    showDeliveryError(data.error);
                     return;
                 }
-                var lat = parseFloat(results[0].lat);
-                var lng = parseFloat(results[0].lon);
-                var name = results[0].display_name || '';
-                var nameParts = name.split(',');
-                var locality = nameParts.length > 2
-                    ? nameParts.slice(1, -1).join(',').trim()
-                    : nameParts.length > 1 ? nameParts[1].trim() : cp4;
+                var lat = parseFloat(data.lat);
+                var lng = parseFloat(data.lng);
+                var locality = data.locality || '';
 
-                cpCache[cp4] = { lat: lat, lng: lng, locality: locality };
+                cpCache[cp] = { lat: lat, lng: lng, locality: locality };
                 localityEl.textContent = locality;
-                deliveryAddress = cp + ' ' + locality;
+                deliveryAddress = locality;
                 showClientOnMap(lat, lng);
                 calcRouteDistance(lat, lng);
             } catch (e) {
-                showDeliveryError('Erro ao processar c\u00f3digo postal.');
+                showDeliveryError('Erro ao processar resposta.');
             }
         };
         xhr.onerror = function () { showDeliveryError('Erro de liga\u00e7\u00e3o. Verifique a sua internet.'); };
-        xhr.ontimeout = function () {
-            if (retryCount < 2) {
-                setTimeout(function () { fireNominatimRequest(cp, cp4, retryCount + 1); }, 1500);
-            } else {
-                showDeliveryError('O servidor demorou a responder. Tente novamente.');
-            }
-        };
+        xhr.ontimeout = function () { showDeliveryError('O servidor demorou a responder. Tente novamente.'); };
         xhr.send();
     }
 
