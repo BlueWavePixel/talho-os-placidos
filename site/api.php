@@ -713,11 +713,11 @@ switch ($action) {
             }
         }
 
-        /* Fallback: Nominatim with CP4 */
+        /* Fallback 1: Nominatim with postalcode=CP4 */
         if (!$result) {
             $cp4 = substr($cp, 0, 4);
-            $nom_url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&postalcode=' . urlencode($cp4);
             $nom_ctx = stream_context_create(['http' => ['timeout' => 8, 'header' => "User-Agent: TalhoOsPlacidos/1.0\r\nAccept-Language: pt\r\n"]]);
+            $nom_url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&postalcode=' . urlencode($cp4);
             $nom_raw = @file_get_contents($nom_url, false, $nom_ctx);
 
             if ($nom_raw !== false) {
@@ -733,6 +733,31 @@ switch ($action) {
                         'lng' => (float)$nom[0]['lon'],
                         'locality' => $locality,
                         'source' => 'nominatim'
+                    ];
+                }
+            }
+        }
+
+        /* Fallback 2: Nominatim with q=CP4+Portugal (different search method) */
+        if (!$result) {
+            sleep(1); /* respect Nominatim rate limit */
+            $cp4 = substr($cp, 0, 4);
+            $nom_ctx2 = stream_context_create(['http' => ['timeout' => 8, 'header' => "User-Agent: TalhoOsPlacidos/1.0\r\nAccept-Language: pt\r\n"]]);
+            $nom_url2 = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' . urlencode($cp4 . ' Portugal');
+            $nom_raw2 = @file_get_contents($nom_url2, false, $nom_ctx2);
+
+            if ($nom_raw2 !== false) {
+                $nom2 = json_decode($nom_raw2, true);
+                if ($nom2 && count($nom2) > 0) {
+                    $name = $nom2[0]['display_name'] ?? '';
+                    $parts = explode(',', $name);
+                    $locality = count($parts) > 1 ? trim($parts[0]) : $cp4;
+                    if (count($parts) > 2) $locality .= ', ' . trim($parts[1]);
+                    $result = [
+                        'lat' => (float)$nom2[0]['lat'],
+                        'lng' => (float)$nom2[0]['lon'],
+                        'locality' => $locality,
+                        'source' => 'nominatim-q'
                     ];
                 }
             }
