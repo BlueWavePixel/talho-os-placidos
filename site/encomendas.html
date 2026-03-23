@@ -72,128 +72,162 @@
                 </div>
             </div>
 
-            <!-- Instruções -->
-            <div class="order-steps">
-                <div class="order-step">
+            <!-- Wizard Navigation -->
+            <div class="wizard-nav" id="wizard-nav">
+                <div class="wizard-nav-step active" data-step="1">
                     <span class="step-number">1</span>
                     <span class="step-text">Escolha os produtos</span>
                 </div>
-                <div class="order-step-arrow">
+                <div class="wizard-nav-arrow">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </div>
-                <div class="order-step">
+                <div class="wizard-nav-step" data-step="2">
                     <span class="step-number">2</span>
-                    <span class="step-text">Verificar o carrinho e finalizar</span>
-                </div>
-                <div class="order-step-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </div>
-                <div class="order-step">
-                    <span class="step-number">3</span>
-                    <span class="step-text">Envie por WhatsApp</span>
+                    <span class="step-text">Finalizar encomenda</span>
                 </div>
             </div>
 
-            <!-- Filtros + Pesquisa (sticky) -->
-            <div class="order-filters-bar">
-                <div class="order-filters">
-                    <button class="order-filter" data-filter="novilho">Novilho</button>
-                    <button class="order-filter" data-filter="porco">Porco</button>
-                    <button class="order-filter" data-filter="aves">Aves</button>
-                    <button class="order-filter" data-filter="cabrito">Cabrito</button>
-                    <button class="order-filter" data-filter="borrego">Borrego</button>
-                    <button class="order-filter" data-filter="coelho">Coelho</button>
-                    <button class="order-filter" data-filter="enchidos">Enchidos</button>
-                    <button class="order-filter" data-filter="preparados">Preparados</button>
-                    <button class="order-filter" data-filter="all">Todos</button>
-                </div>
-                <div class="order-search-wrap">
-                    <svg class="order-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-                    <input type="text" class="order-search" id="order-search" placeholder="Procurar produto...">
-                </div>
-            </div>
+            <p class="order-info-note">Preços sujeitos a alteração — Os valores podem ser ajustados a qualquer momento devido a variações dos fornecedores. O preço final é sempre confirmado pelo Talho antes da recolha em loja ou entrega ao domicílio.</p>
 
-            <!-- Mensagem inicial -->
-            <div class="order-grid-hint" id="order-grid-hint">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
-                <p><strong>Selecione uma categoria</strong> para ver os produtos disponíveis</p>
-            </div>
-
-            <!-- Grid de produtos -->
-            <div class="order-grid" id="order-grid">
-                <!-- Preenchido via JS -->
-            </div>
-
-            <!-- Carrinho flutuante -->
-            <div class="order-cart cart-empty-state" id="order-cart">
-                <div class="cart-header" id="cart-header">
-                    <div class="cart-header-left">
-                        <h3>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                            A sua encomenda
-                        </h3>
-                        <span class="cart-count" id="cart-count">0 itens</span>
-                    </div>
-                    <button class="cart-close-btn" id="cart-close-btn" aria-label="Fechar carrinho">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                    </button>
-                    <svg class="cart-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
-                </div>
-                <div class="cart-body">
-                <div class="cart-items" id="cart-items">
-                    <p class="cart-empty">Nenhum produto selecionado.<br>Adicione produtos usando os botões + ao lado de cada item.</p>
-                </div>
-                <div class="cart-footer" id="cart-footer" style="display:none;">
-                    <div class="cart-pickup-wrap">
-                        <label>Método de recolha:</label>
-                        <div class="cart-pickup-options">
-                            <label class="cart-pickup-option">
-                                <input type="radio" name="pickup-method" value="loja" checked>
-                                <span class="cart-pickup-label">
-                                    <strong>Recolha em loja</strong>
-                                    <small>Mercado de Brejos de Azeitão</small>
-                                </span>
-                            </label>
-                            <label class="cart-pickup-option">
-                                <input type="radio" name="pickup-method" value="domicilio">
-                                <span class="cart-pickup-label">
-                                    <strong>Entrega ao domicílio</strong>
-                                    <small>Terça a Quinta · 15h às 18h</small>
-                                </span>
-                            </label>
-                        </div>
-                        <div class="cart-delivery-info" id="cart-delivery-info" style="display:none;">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                            <div>
-                                <p><strong>Entregas ao domicílio</strong></p>
-                                <p class="delivery-schedule">As entregas são realizadas de <strong>terça a quinta-feira</strong>, da parte da tarde, entre as <strong>15h e as 18h</strong>.</p>
-                                <p class="delivery-schedule">Disponível num raio limitado a partir do talho. Taxa de entrega aplicável.</p>
-                                <p class="delivery-note">O endereço, raio de entrega e taxa serão confirmados via WhatsApp após o envio da encomenda.</p>
+            <!-- ==================== STEP 1: PRODUCTS ==================== -->
+            <div class="wizard-step wizard-step-active" id="wizard-step-1">
+                <div class="wizard-layout">
+                    <div class="wizard-main">
+                        <!-- Filtros + Pesquisa (sticky) -->
+                        <div class="order-filters-bar">
+                            <div class="order-filters">
+                                <button class="order-filter" data-filter="novilho">Novilho</button>
+                                <button class="order-filter" data-filter="porco">Porco</button>
+                                <button class="order-filter" data-filter="aves">Aves</button>
+                                <button class="order-filter" data-filter="cabrito">Cabrito</button>
+                                <button class="order-filter" data-filter="borrego">Borrego</button>
+                                <button class="order-filter" data-filter="coelho">Coelho</button>
+                                <button class="order-filter" data-filter="enchidos">Enchidos</button>
+                                <button class="order-filter" data-filter="preparados">Preparados</button>
+                                <button class="order-filter" data-filter="all">Todos</button>
+                            </div>
+                            <div class="order-search-wrap">
+                                <svg class="order-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                                <input type="text" class="order-search" id="order-search" placeholder="Procurar produto...">
                             </div>
                         </div>
-                    </div>
-                    <div class="cart-name-wrap">
-                        <label for="cart-name">O seu nome:</label>
-                        <input type="text" id="cart-name" placeholder="Nome para a encomenda">
-                    </div>
-                    <div class="cart-payment-wrap">
-                        <label>Modo de pagamento:</label>
-                        <div class="cart-payment-options">
-                            <label class="cart-payment-option">
-                                <input type="radio" name="payment-method" value="dinheiro" checked>
-                                <span class="cart-payment-label">Dinheiro</span>
-                            </label>
-                            <label class="cart-payment-option">
-                                <input type="radio" name="payment-method" value="mb">
-                                <span class="cart-payment-label">Multibanco (MB)</span>
-                            </label>
-                            <label class="cart-payment-option cart-payment-disabled">
-                                <input type="radio" name="payment-method" value="mbway" disabled>
-                                <span class="cart-payment-label">MBWay</span>
-                                <span class="cart-payment-soon">Brevemente</span>
-                            </label>
+
+                        <!-- Mensagem inicial -->
+                        <div class="order-grid-hint" id="order-grid-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+                            <p><strong>Selecione uma categoria</strong> para ver os produtos disponíveis</p>
+                        </div>
+
+                        <!-- Grid de produtos -->
+                        <div class="order-grid" id="order-grid">
+                            <!-- Preenchido via JS -->
                         </div>
                     </div>
+
+                    <!-- Sidebar carrinho (desktop) -->
+                    <aside class="wizard-sidebar" id="wizard-sidebar">
+                        <div class="sidebar-header">
+                            <h3>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                                A sua encomenda
+                            </h3>
+                            <span class="sidebar-count" id="sidebar-count">0 itens</span>
+                        </div>
+                        <div class="sidebar-items" id="sidebar-items">
+                            <p class="cart-empty">Nenhum produto selecionado.<br>Adicione produtos usando os botões + ao lado de cada item.</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- ==================== STEP 2: FINALIZE ==================== -->
+            <div class="wizard-step" id="wizard-step-2">
+
+                <button class="wizard-back-btn" id="wizard-back-top">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Voltar aos produtos
+                </button>
+
+                <!-- Resumo da encomenda -->
+                <div class="finalize-section">
+                    <h3 class="finalize-title">Resumo da encomenda</h3>
+                    <div class="finalize-summary" id="finalize-summary">
+                        <!-- JS renders order summary -->
+                    </div>
+                </div>
+
+                <!-- Método de recolha -->
+                <div class="finalize-section">
+                    <h3 class="finalize-title">Método de recolha</h3>
+                    <div class="cart-pickup-options">
+                        <label class="cart-pickup-option">
+                            <input type="radio" name="pickup-method" value="loja" checked>
+                            <span class="cart-pickup-label">
+                                <strong>Recolha em loja</strong>
+                                <small>Mercado de Brejos de Azeitão</small>
+                            </span>
+                        </label>
+                        <label class="cart-pickup-option">
+                            <input type="radio" name="pickup-method" value="domicilio">
+                            <span class="cart-pickup-label">
+                                <strong>Entrega ao domicílio</strong>
+                                <small>Terça a Quinta · 15h às 18h</small>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="cart-delivery-info" id="cart-delivery-info" style="display:none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        <div>
+                            <p><strong>Entregas ao domicílio</strong></p>
+                            <p class="delivery-schedule">As entregas são realizadas de <strong>terça a quinta-feira</strong>, da parte da tarde, entre as <strong>15h e as 18h</strong>.</p>
+                            <p class="delivery-schedule">Disponível num raio limitado a partir do talho. Taxa de entrega aplicável.</p>
+                            <p class="delivery-note">O endereço, raio de entrega e taxa serão confirmados via WhatsApp após o envio da encomenda.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dados de contacto -->
+                <div class="finalize-section">
+                    <h3 class="finalize-title">Dados de contacto</h3>
+                    <div class="finalize-fields">
+                        <div class="finalize-field">
+                            <label for="cart-name">Nome <span class="field-required">*</span></label>
+                            <input type="text" id="cart-name" placeholder="Nome para a encomenda" required>
+                        </div>
+                        <div class="finalize-field">
+                            <label for="cart-phone">Telefone / WhatsApp <span class="field-required">*</span></label>
+                            <input type="tel" id="cart-phone" placeholder="912 345 678" required>
+                            <small class="field-hint">Número principal para contacto sobre a encomenda</small>
+                        </div>
+                        <div class="finalize-field">
+                            <label for="cart-phone-alt">Contacto alternativo</label>
+                            <input type="tel" id="cart-phone-alt" placeholder="Outro número (opcional)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modo de pagamento -->
+                <div class="finalize-section">
+                    <h3 class="finalize-title">Modo de pagamento</h3>
+                    <div class="cart-payment-options">
+                        <label class="cart-payment-option">
+                            <input type="radio" name="payment-method" value="dinheiro" checked>
+                            <span class="cart-payment-label">Dinheiro</span>
+                        </label>
+                        <label class="cart-payment-option">
+                            <input type="radio" name="payment-method" value="mb">
+                            <span class="cart-payment-label">Multibanco (MB)</span>
+                        </label>
+                        <label class="cart-payment-option cart-payment-disabled">
+                            <input type="radio" name="payment-method" value="mbway" disabled>
+                            <span class="cart-payment-label">MBWay</span>
+                            <span class="cart-payment-soon">Brevemente</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Consentimento + Envio -->
+                <div class="finalize-section">
                     <div class="cart-consent-wrap">
                         <label class="cart-consent-label">
                             <input type="checkbox" id="cart-consent">
@@ -210,11 +244,28 @@
                         </button>
                     </div>
                 </div>
-                </div>
             </div>
 
         </div>
     </section>
+
+    <!-- Fixed bottom bar -->
+    <div class="wizard-bottom-bar" id="wizard-bottom-bar">
+        <div class="wizard-bottom-left">
+            <span class="wizard-bottom-label">Total estimado</span>
+            <span class="wizard-bottom-value" id="wizard-total">0.00 &#8364;</span>
+        </div>
+        <div class="wizard-bottom-right">
+            <button class="wizard-bottom-back" id="wizard-back-btn" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Voltar
+            </button>
+            <button class="btn btn-primary wizard-bottom-next" id="wizard-next-btn" disabled>
+                Seguinte
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </div>
 
     <!-- FOOTER -->
     <footer class="footer">
@@ -246,12 +297,29 @@
         </div>
     </footer>
 
-    <!-- Mobile cart FAB -->
+    <!-- Mobile cart FAB (step 1 only) -->
     <button class="cart-fab" id="cart-fab" aria-label="Ver encomenda">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         <span class="cart-fab-badge" id="cart-fab-badge"></span>
     </button>
+
+    <!-- Mobile cart drawer (step 1) -->
     <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                A sua encomenda
+            </h3>
+            <span class="cart-drawer-count" id="cart-drawer-count">0 itens</span>
+            <button class="cart-close-btn" id="cart-close-btn" aria-label="Fechar carrinho">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div class="cart-drawer-items" id="cart-drawer-items">
+            <p class="cart-empty">Nenhum produto selecionado.</p>
+        </div>
+    </div>
 
     <!-- MODAL: POLÍTICA DE PRIVACIDADE -->
     <div class="legal-modal" id="modal-privacidade">
