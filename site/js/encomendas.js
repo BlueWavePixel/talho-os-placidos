@@ -656,7 +656,9 @@
 
     function tryNominatim(cp) {
         var localityEl = document.getElementById('cp-locality');
-        var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&postalcode=' + encodeURIComponent(cp.replace('-', ''));
+        /* Nominatim only recognizes PT postal codes with 4 digits (CP4) */
+        var cp4 = cp.split('-')[0];
+        var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&postalcode=' + encodeURIComponent(cp4);
         var xhr = new XMLHttpRequest();
         xhr.timeout = 8000;
         xhr.open('GET', url);
@@ -672,7 +674,9 @@
                 var lat = parseFloat(results[0].lat);
                 var lng = parseFloat(results[0].lon);
                 var name = results[0].display_name || '';
-                var locality = name.split(',').slice(0, 2).join(',').trim();
+                /* Extract locality from "CP4, Localidade, Concelho, Portugal" */
+                var nameParts = name.split(',');
+                var locality = nameParts.length > 1 ? nameParts.slice(1, -1).join(',').trim() : name;
                 localityEl.textContent = locality;
                 deliveryAddress = cp + ' ' + locality;
                 showClientOnMap(lat, lng);
