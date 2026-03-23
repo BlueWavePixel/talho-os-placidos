@@ -30,6 +30,7 @@
     var deliveryFee = 0;
     var deliveryAddress = '';
     var geocodeTimer = null;
+    var cpCache = {};
 
     /* ---- Sanitize text for safe HTML insertion ---- */
     function esc(str) {
@@ -604,67 +605,36 @@
         var mapWrap = document.getElementById('delivery-map-wrap');
         var localityEl = document.getElementById('cp-locality');
 
+        /* Check cache first */
+        var cp4 = cp.split('-')[0];
+        if (cpCache[cp4]) {
+            var cached = cpCache[cp4];
+            localityEl.textContent = cached.locality;
+            deliveryAddress = cp + ' ' + cached.locality;
+            mapWrap.style.display = 'block';
+            initDeliveryMap();
+            showClientOnMap(cached.lat, cached.lng);
+            calcRouteDistance(cached.lat, cached.lng);
+            return;
+        }
+
         resultEl.className = 'delivery-result';
         resultEl.innerHTML = '<span class="delivery-searching">A verificar c\u00f3digo postal...</span>';
         mapWrap.style.display = 'block';
         localityEl.textContent = '';
         initDeliveryMap();
 
-        /* Try GeoAPI.pt first, fallback to Nominatim */
-        tryGeoApi(cp, function (success) {
-            if (!success) tryNominatim(cp);
-        });
-    }
-
-    function tryGeoApi(cp, callback) {
-        var localityEl = document.getElementById('cp-locality');
-        var url = 'https://json.geoapi.pt/cp/' + encodeURIComponent(cp);
-        var xhr = new XMLHttpRequest();
-        xhr.timeout = 5000;
-        xhr.open('GET', url);
-        xhr.onload = function () {
-            if (xhr.status !== 200) { callback(false); return; }
-            try {
-                var data = JSON.parse(xhr.responseText);
-                if (!data || (!data.centro && !data.latitude)) { callback(false); return; }
-                var lat, lng;
-                if (data.centro) {
-                    lat = data.centro[0]; lng = data.centro[1];
-                } else {
-                    lat = parseFloat(data.latitude); lng = parseFloat(data.longitude);
-                }
-
-                var parts = [];
-                if (data.Localidade) parts.push(data.Localidade);
-                else if (data.localidade) parts.push(data.localidade);
-                if (data.Concelho) parts.push(data.Concelho);
-                else if (data.concelho) parts.push(data.concelho);
-                if (data.Distrito) parts.push(data.Distrito);
-                else if (data.distrito) parts.push(data.distrito);
-                localityEl.textContent = parts.join(', ');
-
-                deliveryAddress = cp + ' ' + parts.join(', ');
-                showClientOnMap(lat, lng);
-                calcRouteDistance(lat, lng);
-                callback(true);
-            } catch (e) { callback(false); }
-        };
-        xhr.onerror = function () { callback(false); };
-        xhr.ontimeout = function () { callback(false); };
-        xhr.send();
-    }
-
-    function tryNominatim(cp) {
-        var localityEl = document.getElementById('cp-locality');
-        /* Nominatim only recognizes PT postal codes with 4 digits (CP4) */
-        var cp4 = cp.split('-')[0];
+        /* Nominatim with CP4 — reliable and no rate limit issues */
         var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&postalcode=' + encodeURIComponent(cp4);
         var xhr = new XMLHttpRequest();
         xhr.timeout = 8000;
         xhr.open('GET', url);
         xhr.setRequestHeader('Accept-Language', 'pt');
         xhr.onload = function () {
-            if (xhr.status !== 200) { showDeliveryError('N\u00e3o foi poss\u00edvel verificar o c\u00f3digo postal. Tente novamente.'); return; }
+            if (xhr.status !== 200) {
+                showDeliveryError('N\u00e3o foi poss\u00edvel verificar o c\u00f3digo postal. Tente novamente.');
+                return;
+            }
             try {
                 var results = JSON.parse(xhr.responseText);
                 if (!results || results.length === 0) {
@@ -674,9 +644,15 @@
                 var lat = parseFloat(results[0].lat);
                 var lng = parseFloat(results[0].lon);
                 var name = results[0].display_name || '';
-                /* Extract locality from "CP4, Localidade, Concelho, Portugal" */
+                /* Extract locality: "CP4, Localidade, Concelho, Distrito, Portugal" */
                 var nameParts = name.split(',');
-                var locality = nameParts.length > 1 ? nameParts.slice(1, -1).join(',').trim() : name;
+                var locality = nameParts.length > 2
+                    ? nameParts.slice(1, -1).join(',').trim()
+                    : nameParts.length > 1 ? nameParts[1].trim() : cp4;
+
+                /* Cache result */
+                cpCache[cp4] = { lat: lat, lng: lng, locality: locality };
+
                 localityEl.textContent = locality;
                 deliveryAddress = cp + ' ' + locality;
                 showClientOnMap(lat, lng);
