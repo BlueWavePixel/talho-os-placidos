@@ -773,7 +773,90 @@ switch ($action) {
             $lat = $result['lat'];
             $lng = $result['lng'];
             if ($lat < 36 || $lat > 43 || $lng < -10 || $lng > -6) {
-                $result = null; /* coordinates outside Portugal — discard */
+                $result = null;
+            }
+        }
+
+        /* Fallback 3: offline CP4 lookup table (zona de entrega + grandes cidades) */
+        if (!$result) {
+            $cp4 = substr($cp, 0, 4);
+            $cp4_map = [
+                '2925' => ['lat'=>38.500,'lng'=>-8.997,'locality'=>'Azeitão'],
+                '2900' => ['lat'=>38.531,'lng'=>-8.888,'locality'=>'Setúbal'],
+                '2910' => ['lat'=>38.524,'lng'=>-8.894,'locality'=>'Setúbal'],
+                '2950' => ['lat'=>38.561,'lng'=>-8.928,'locality'=>'Quinta do Anjo'],
+                '2970' => ['lat'=>38.445,'lng'=>-9.102,'locality'=>'Sesimbra'],
+                '2855' => ['lat'=>38.642,'lng'=>-9.155,'locality'=>'Corroios'],
+                '2800' => ['lat'=>38.678,'lng'=>-9.160,'locality'=>'Almada'],
+                '2810' => ['lat'=>38.667,'lng'=>-9.158,'locality'=>'Almada'],
+                '2820' => ['lat'=>38.606,'lng'=>-9.191,'locality'=>'Charneca de Caparica'],
+                '2825' => ['lat'=>38.650,'lng'=>-9.197,'locality'=>'Costa de Caparica'],
+                '2829' => ['lat'=>38.660,'lng'=>-9.195,'locality'=>'Caparica'],
+                '2830' => ['lat'=>38.648,'lng'=>-9.105,'locality'=>'Amora'],
+                '2835' => ['lat'=>38.622,'lng'=>-9.098,'locality'=>'Baixa da Banheira'],
+                '2840' => ['lat'=>38.596,'lng'=>-9.089,'locality'=>'Seixal'],
+                '2845' => ['lat'=>38.610,'lng'=>-9.083,'locality'=>'Amora'],
+                '2860' => ['lat'=>38.653,'lng'=>-9.055,'locality'=>'Moita'],
+                '2870' => ['lat'=>38.660,'lng'=>-9.013,'locality'=>'Montijo'],
+                '2890' => ['lat'=>38.614,'lng'=>-8.975,'locality'=>'Alcochete'],
+                '2730' => ['lat'=>38.747,'lng'=>-9.285,'locality'=>'Barcarena, Oeiras'],
+                '2745' => ['lat'=>38.760,'lng'=>-9.257,'locality'=>'Queluz'],
+                '2750' => ['lat'=>38.702,'lng'=>-9.415,'locality'=>'Cascais'],
+                '2760' => ['lat'=>38.681,'lng'=>-9.326,'locality'=>'Caxias, Oeiras'],
+                '2770' => ['lat'=>38.710,'lng'=>-9.310,'locality'=>'Paço de Arcos'],
+                '2775' => ['lat'=>38.721,'lng'=>-9.326,'locality'=>'Carcavelos'],
+                '2780' => ['lat'=>38.697,'lng'=>-9.294,'locality'=>'Oeiras'],
+                '2785' => ['lat'=>38.730,'lng'=>-9.300,'locality'=>'São Domingos de Rana'],
+                '2790' => ['lat'=>38.720,'lng'=>-9.240,'locality'=>'Carnaxide'],
+                '2795' => ['lat'=>38.734,'lng'=>-9.226,'locality'=>'Linda-a-Velha'],
+                '2600' => ['lat'=>38.884,'lng'=>-9.036,'locality'=>'Vila Franca de Xira'],
+                '2610' => ['lat'=>38.808,'lng'=>-9.108,'locality'=>'Amadora'],
+                '2614' => ['lat'=>38.803,'lng'=>-9.100,'locality'=>'Amadora'],
+                '2620' => ['lat'=>38.801,'lng'=>-9.146,'locality'=>'Póvoa de Santo Adrião'],
+                '2625' => ['lat'=>38.784,'lng'=>-9.162,'locality'=>'Forte da Casa'],
+                '2630' => ['lat'=>38.942,'lng'=>-9.055,'locality'=>'Arruda dos Vinhos'],
+                '2635' => ['lat'=>38.830,'lng'=>-9.165,'locality'=>'Rio de Mouro'],
+                '2640' => ['lat'=>38.865,'lng'=>-9.241,'locality'=>'Mafra'],
+                '2660' => ['lat'=>38.810,'lng'=>-9.067,'locality'=>'São Julião do Tojal'],
+                '2670' => ['lat'=>38.801,'lng'=>-9.064,'locality'=>'Loures'],
+                '2680' => ['lat'=>38.811,'lng'=>-9.107,'locality'=>'Camarate'],
+                '2685' => ['lat'=>38.796,'lng'=>-9.095,'locality'=>'Prior Velho'],
+                '2690' => ['lat'=>38.825,'lng'=>-9.140,'locality'=>'Santa Iria de Azoia'],
+                '2695' => ['lat'=>38.840,'lng'=>-9.085,'locality'=>'Bobadela'],
+                '2700' => ['lat'=>38.805,'lng'=>-9.113,'locality'=>'Amadora'],
+                '2710' => ['lat'=>38.751,'lng'=>-9.244,'locality'=>'Sintra'],
+                '2715' => ['lat'=>38.759,'lng'=>-9.215,'locality'=>'Pêro Pinheiro'],
+                '2720' => ['lat'=>38.760,'lng'=>-9.180,'locality'=>'Amadora'],
+                '2725' => ['lat'=>38.761,'lng'=>-9.223,'locality'=>'Mem Martins'],
+                '2735' => ['lat'=>38.737,'lng'=>-9.246,'locality'=>'Cacém'],
+                '2740' => ['lat'=>38.757,'lng'=>-9.185,'locality'=>'Porto Salvo'],
+                '2755' => ['lat'=>38.727,'lng'=>-9.336,'locality'=>'Alcabideche'],
+                '2765' => ['lat'=>38.704,'lng'=>-9.332,'locality'=>'Estoril'],
+                '1000' => ['lat'=>38.744,'lng'=>-9.140,'locality'=>'Lisboa'],
+                '1050' => ['lat'=>38.732,'lng'=>-9.139,'locality'=>'Lisboa'],
+                '1100' => ['lat'=>38.715,'lng'=>-9.133,'locality'=>'Lisboa'],
+                '1150' => ['lat'=>38.720,'lng'=>-9.138,'locality'=>'Lisboa'],
+                '1200' => ['lat'=>38.711,'lng'=>-9.146,'locality'=>'Lisboa'],
+                '1250' => ['lat'=>38.720,'lng'=>-9.155,'locality'=>'Lisboa'],
+                '1300' => ['lat'=>38.706,'lng'=>-9.171,'locality'=>'Lisboa'],
+                '1350' => ['lat'=>38.712,'lng'=>-9.151,'locality'=>'Lisboa'],
+                '1400' => ['lat'=>38.728,'lng'=>-9.162,'locality'=>'Lisboa'],
+                '1500' => ['lat'=>38.749,'lng'=>-9.174,'locality'=>'Lisboa'],
+                '1600' => ['lat'=>38.755,'lng'=>-9.153,'locality'=>'Lisboa'],
+                '1700' => ['lat'=>38.762,'lng'=>-9.133,'locality'=>'Lisboa'],
+                '1800' => ['lat'=>38.768,'lng'=>-9.103,'locality'=>'Lisboa'],
+                '1900' => ['lat'=>38.748,'lng'=>-9.100,'locality'=>'Lisboa'],
+                '1950' => ['lat'=>38.755,'lng'=>-9.105,'locality'=>'Lisboa'],
+                '1990' => ['lat'=>38.773,'lng'=>-9.093,'locality'=>'Sacavém'],
+            ];
+            if (isset($cp4_map[$cp4])) {
+                $m = $cp4_map[$cp4];
+                $result = [
+                    'lat' => $m['lat'],
+                    'lng' => $m['lng'],
+                    'locality' => $m['locality'],
+                    'source' => 'offline'
+                ];
             }
         }
 
