@@ -184,6 +184,16 @@ a {
     padding: 100px 20px 60px;
 }
 
+.hero-content h1 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #000;
+    margin-bottom: 24px;
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.5px;
+}
+
 .hero-logo {
     max-width: 450px;
     width: 80%;
@@ -200,11 +210,11 @@ a {
 
 .hero-subtitle {
     font-size: 1.15rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: #000;
     max-width: 500px;
     margin: 0 auto;
     line-height: 1.7;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.3);
 }
 
 /* ---------- BUTTONS ---------- */
