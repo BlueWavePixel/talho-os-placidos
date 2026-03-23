@@ -171,9 +171,9 @@ a {
     inset: 0;
     background: linear-gradient(
         to bottom,
-        rgba(26, 26, 26, 0.85) 0%,
-        rgba(26, 26, 26, 0.75) 50%,
-        rgba(26, 26, 26, 0.9) 100%
+        rgba(26, 26, 26, 0.55) 0%,
+        rgba(26, 26, 26, 0.45) 50%,
+        rgba(26, 26, 26, 0.65) 100%
     );
 }
 
@@ -1076,36 +1076,70 @@ a {
         font-size: 1.8rem;
     }
 
+    .carousel {
+        margin-left: -16px;
+        margin-right: -16px;
+        padding: 0 16px;
+    }
+
     .carousel-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        gap: 10px;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .carousel-slide {
+        padding: 0;
     }
 
     .carousel-item img {
-        height: 140px;
+        height: 130px;
     }
 
     .carousel-item span {
-        font-size: 0.8rem;
-        padding: 10px;
+        font-size: 0.78rem;
+        padding: 8px;
     }
 
     .carousel-slide-title {
         font-size: 1.4rem;
     }
 
+    /* Arrows below the grid on mobile */
     .carousel-arrow {
-        width: 40px;
-        height: 40px;
+        position: static;
+        transform: none;
+        width: 44px;
+        height: 44px;
     }
 
-    .carousel-arrow svg {
-        width: 20px;
-        height: 20px;
+    .carousel-arrow:hover {
+        transform: scale(1.1);
     }
 
-    .carousel-prev { left: -8px; }
-    .carousel-next { right: -8px; }
+    .carousel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .carousel-viewport {
+        width: 100%;
+        order: 1;
+    }
+
+    .carousel-prev,
+    .carousel-next {
+        left: auto;
+        right: auto;
+    }
+
+    /* Hide individual arrows, use dots + swipe on mobile */
+    .carousel-prev,
+    .carousel-next {
+        display: none;
+    }
 
     .contacts-grid {
         grid-template-columns: 1fr 1fr;
