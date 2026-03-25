@@ -4,14 +4,14 @@ Website e materiais do cliente Talho Os Plácidos. Projeto cliente BlueWavePixel
 
 ## Git
 
-- **Repositório:** https://github.com/pmmestanislau/Talho-Os-Placidos
+- **Repositório:** https://github.com/bluewavepixel/talho-os-placidos
 - **OBRIGATÓRIO:** Commit + push para o GitHub sempre que alteras alguma coisa.
-- **ANTES de push:** Verificar que o remote aponta para `Talho-Os-Placidos`:
+- **ANTES de push:** Verificar que o remote aponta para `bluewavepixel/talho-os-placidos`:
   ```bash
   git remote -v
-  # Deve mostrar: origin https://github.com/pmmestanislau/Talho-Os-Placidos.git
+  # Deve mostrar: origin https://github.com/bluewavepixel/talho-os-placidos.git
   ```
-- **NUNCA** fazer push para outro repositório que não seja `Talho-Os-Placidos`.
+- **NUNCA** fazer push para outro repositório que não seja `bluewavepixel/talho-os-placidos`.
 
 ## Deploy (FTP)
 

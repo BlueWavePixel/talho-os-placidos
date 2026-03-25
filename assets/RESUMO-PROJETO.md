@@ -33,7 +33,7 @@
 | Proposta (Cloudflare) | https://talho-os-placidos-proposta.pages.dev |
 | **Domínio final** | **www.talhoosplacidos.pt** (a registar) |
 | **Local (redundância)** | **http://localhost:3000** → correr `./ver-local.sh` |
-| Repositório GitHub | https://github.com/pmmestanislau/Talho-Os-Placidos |
+| Repositório GitHub | https://github.com/bluewavepixel/talho-os-placidos |
 | Instagram | https://www.instagram.com/talhoosplacidos/ |
 | Facebook | https://www.facebook.com/profile.php?id=61580335174008 |
 | Google Maps | https://maps.app.goo.gl/ (Talho - Os Plácidos) |

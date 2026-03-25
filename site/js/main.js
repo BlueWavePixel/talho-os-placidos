@@ -197,4 +197,19 @@ document.addEventListener('DOMContentLoaded', function () {
         observer.observe(el);
     });
 
+    // ---------- PAGE VIEW TRACKING (server-side, no cookies) ----------
+    (function () {
+        var path = window.location.pathname;
+        var page = null;
+        if (path === '/' || path.indexOf('index') !== -1) page = 'index';
+        else if (path.indexOf('encomendas') !== -1) page = 'encomendas';
+        if (!page) return;
+        try {
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'api.php?action=track');
+            xhr.setRequestHeader('Content-Type', 'application/json');
+            xhr.send(JSON.stringify({ page: page }));
+        } catch (e) { /* silent */ }
+    })();
+
 });

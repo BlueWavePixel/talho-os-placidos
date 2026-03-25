@@ -1222,6 +1222,9 @@
 /* RGPD Consent */
 .cart-consent-wrap {
     padding: 0 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .cart-consent-label {

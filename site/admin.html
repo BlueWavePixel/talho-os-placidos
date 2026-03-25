@@ -871,6 +871,196 @@
         }
         .dropdown-item:hover { background: var(--card-hover); }
 
+        /* ---------- REPORTS DASHBOARD ---------- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            border-left: 4px solid var(--red);
+        }
+
+        .stat-card-label {
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card-value {
+            font-size: 28px;
+            font-weight: 700;
+            font-family: var(--font-display);
+            line-height: 1.2;
+        }
+
+        .stat-card-sub {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .stat-card.green { border-left-color: var(--success); }
+        .stat-card.blue { border-left-color: #3498db; }
+        .stat-card.orange { border-left-color: #e67e22; }
+
+        .report-section {
+            background: var(--card);
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .report-section-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .report-section-header h2 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .report-section-body {
+            padding: 20px;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .report-table th {
+            text-align: left;
+            padding: 10px 12px;
+            color: var(--gray);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .report-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(51,51,51,0.3);
+        }
+
+        .report-table tr:last-child td { border-bottom: none; }
+
+        .report-table tr:hover td {
+            background: var(--card-hover);
+        }
+
+        .chart-container {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            padding: 10px 0;
+        }
+
+        .chart-bar-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .chart-bar {
+            width: 100%;
+            max-width: 20px;
+            background: var(--red);
+            border-radius: 3px 3px 0 0;
+            min-height: 2px;
+            transition: height 0.3s ease;
+        }
+
+        .chart-bar.zero { background: var(--border); }
+
+        .chart-label {
+            font-size: 9px;
+            color: var(--gray-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+            text-align: center;
+        }
+
+        .chart-value {
+            font-size: 10px;
+            color: var(--gray);
+        }
+
+        .badge-marketing {
+            background: rgba(46,204,64,0.15);
+            color: var(--success);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .badge-no-marketing {
+            background: var(--border);
+            color: var(--gray);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .btn-delete-client {
+            padding: 4px 8px;
+            font-size: 12px;
+            background: transparent;
+            color: var(--red);
+            border: 1px solid var(--red);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .btn-delete-client:hover {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .report-period-tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .report-period-tab {
+            padding: 4px 12px;
+            border-radius: var(--radius);
+            font-size: 12px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--gray);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .report-period-tab.active {
+            background: var(--red);
+            color: var(--white);
+            border-color: var(--red);
+        }
+
         /* ---------- RESPONSIVE (mobile <=768px) ---------- */
         @media (max-width: 768px) {
             .sidebar {
@@ -983,6 +1173,10 @@
                 <span class="icon">&#127807;</span>
                 <span>Sazonais</span>
             </div>
+            <div class="sidebar-item" data-view="relatorios">
+                <span class="icon">&#128202;</span>
+                <span>Relatórios</span>
+            </div>
         </nav>
 
         <!-- Main content -->
@@ -991,6 +1185,7 @@
             <div id="view-produtos" class="view-panel"></div>
             <div id="view-categorias" class="view-panel"></div>
             <div id="view-sazonais" class="view-panel"></div>
+            <div id="view-relatorios" class="view-panel"></div>
         </main>
     </div>
 </div>
@@ -1231,6 +1426,7 @@
             case 'produtos': renderProdutos(); break;
             case 'categorias': renderCategorias(); break;
             case 'sazonais': renderSazonais(); break;
+            case 'relatorios': renderRelatorios(); break;
         }
     }
 
@@ -2054,6 +2250,130 @@
         }
     }
 
+    /* ============ VIEW 5: RELATÓRIOS ============ */
+    var reportStats = null;
+    var reportClients = null;
+
+    function renderRelatorios() {
+        var panel = document.getElementById('view-relatorios');
+        panel.innerHTML = '<div class="loading-spinner"><div class="spinner"></div> A carregar relat\u00f3rios...</div>';
+
+        var loaded = 0;
+        function checkReady() {
+            loaded++;
+            if (loaded >= 2) buildRelatoriosView();
+        }
+
+        apiGet('stats', function(err, d) {
+            if (err) { panel.innerHTML = '<div class="empty-state"><div class="empty-icon">&#128202;</div><p>Erro ao carregar estat\u00edsticas</p></div>'; return; }
+            reportStats = d;
+            checkReady();
+        });
+
+        apiGet('clientes', function(err, d) {
+            reportClients = err ? [] : d;
+            checkReady();
+        });
+    }
+
+    function formatValor(arr) {
+        if (!arr || arr.length < 2) return '0,00 \u20ac';
+        var min = arr[0], max = arr[1];
+        if (Math.abs(min - max) < 0.01) return min.toFixed(2).replace('.', ',') + ' \u20ac';
+        return min.toFixed(2).replace('.', ',') + ' \u2013 ' + max.toFixed(2).replace('.', ',') + ' \u20ac';
+    }
+
+    function buildRelatoriosView() {
+        /* Note: All dynamic text is escaped via esc() which uses createTextNode.
+           This panel is admin-only (behind auth) and data comes from our own API. */
+        var panel = document.getElementById('view-relatorios');
+        var s = reportStats;
+        if (!s) { panel.innerHTML = ''; return; }
+
+        var html = '<h1 class="view-title">Relat\u00f3rios</h1>';
+
+        html += '<div class="stats-grid">';
+        html += '<div class="stat-card"><div class="stat-card-label">Encomendas Hoje</div><div class="stat-card-value">' + parseInt(s.encomendas.hoje) + '</div><div class="stat-card-sub">' + formatValor(s.valor.hoje) + '</div></div>';
+        html += '<div class="stat-card green"><div class="stat-card-label">Esta Semana</div><div class="stat-card-value">' + parseInt(s.encomendas.semana) + '</div><div class="stat-card-sub">' + formatValor(s.valor.semana) + '</div></div>';
+        html += '<div class="stat-card blue"><div class="stat-card-label">Este M\u00eas</div><div class="stat-card-value">' + parseInt(s.encomendas.mes) + '</div><div class="stat-card-sub">' + formatValor(s.valor.mes) + '</div></div>';
+        html += '<div class="stat-card orange"><div class="stat-card-label">Total</div><div class="stat-card-value">' + parseInt(s.encomendas.total) + '</div><div class="stat-card-sub">' + formatValor(s.valor.total) + '</div></div>';
+        html += '</div>';
+
+        html += '<div class="stats-grid">';
+        html += '<div class="stat-card"><div class="stat-card-label">Total Clientes</div><div class="stat-card-value">' + parseInt(s.total_clientes) + '</div><div class="stat-card-sub">' + parseInt(s.clientes_marketing) + ' aceitam marketing</div></div>';
+        var pvTotal = s.pageviews_30d ? (parseInt(s.pageviews_30d.index) + parseInt(s.pageviews_30d.encomendas)) : 0;
+        html += '<div class="stat-card green"><div class="stat-card-label">Visitas (30 dias)</div><div class="stat-card-value">' + pvTotal + '</div><div class="stat-card-sub">Homepage: ' + (s.pageviews_30d ? parseInt(s.pageviews_30d.index) : 0) + ' \u00b7 Encomendas: ' + (s.pageviews_30d ? parseInt(s.pageviews_30d.encomendas) : 0) + '</div></div>';
+        if (s.pageviews_30d && s.pageviews_30d.encomendas > 0 && s.encomendas.mes > 0) {
+            var convRate = ((s.encomendas.mes / s.pageviews_30d.encomendas) * 100).toFixed(1);
+            html += '<div class="stat-card blue"><div class="stat-card-label">Taxa de Convers\u00e3o</div><div class="stat-card-value">' + convRate + '%</div><div class="stat-card-sub">Visitas encomendas \u2192 encomendas</div></div>';
+        }
+        html += '</div>';
+
+        /* Chart */
+        html += '<div class="report-section"><div class="report-section-header"><h2>Encomendas por Dia (\u00faltimos 30 dias)</h2></div><div class="report-section-body">';
+        var days = s.encomendas_por_dia || [];
+        var maxCount = 1;
+        for (var i = 0; i < days.length; i++) { if (days[i].count > maxCount) maxCount = days[i].count; }
+        html += '<div class="chart-container">';
+        for (var i = 0; i < days.length; i++) {
+            var d = days[i];
+            var h = Math.max(2, (d.count / maxCount) * 160);
+            var dayLabel = d.data.substring(8, 10) + '/' + d.data.substring(5, 7);
+            html += '<div class="chart-bar-wrap">';
+            if (d.count > 0) html += '<div class="chart-value">' + parseInt(d.count) + '</div>';
+            html += '<div class="chart-bar' + (d.count === 0 ? ' zero' : '') + '" style="height:' + h + 'px"></div>';
+            if (i % 3 === 0 || i === days.length - 1) html += '<div class="chart-label">' + esc(dayLabel) + '</div>';
+            html += '</div>';
+        }
+        html += '</div></div></div>';
+
+        /* Top Products */
+        if (s.top_produtos && s.top_produtos.length > 0) {
+            html += '<div class="report-section"><div class="report-section-header"><h2>Top 10 Produtos Mais Pedidos</h2></div><div class="report-section-body">';
+            html += '<table class="report-table"><thead><tr><th>#</th><th>Produto</th><th>Vezes Pedido</th><th>Total kg</th><th>Total un</th></tr></thead><tbody>';
+            for (var i = 0; i < s.top_produtos.length; i++) {
+                var tp = s.top_produtos[i];
+                html += '<tr><td>' + (i + 1) + '</td><td>' + esc(tp.nome) + '</td><td><strong>' + parseInt(tp.count) + '</strong></td><td>' + (tp.kg > 0 ? parseFloat(tp.kg).toFixed(1) + ' kg' : '-') + '</td><td>' + (tp.un > 0 ? parseInt(tp.un) : '-') + '</td></tr>';
+            }
+            html += '</tbody></table></div></div>';
+        }
+
+        /* Client List */
+        html += '<div class="report-section"><div class="report-section-header"><h2>Clientes (' + (reportClients ? reportClients.length : 0) + ')</h2>';
+        html += '<a href="api.php?action=exportar-clientes" class="btn btn-secondary btn-small" target="_blank">&#128190; Exportar CSV</a></div>';
+        html += '<div class="report-section-body">';
+        if (reportClients && reportClients.length > 0) {
+            html += '<table class="report-table"><thead><tr><th>Nome</th><th>Telefone</th><th>Enc.</th><th>Valor Total</th><th>\u00daltima</th><th>Mkt</th><th></th></tr></thead><tbody>';
+            for (var i = 0; i < reportClients.length; i++) {
+                var cl = reportClients[i];
+                var valStr = formatValor([cl.valor_total_min || 0, cl.valor_total_max || 0]);
+                var mktBadge = cl.consente_marketing ? '<span class="badge-marketing">Sim</span>' : '<span class="badge-no-marketing">N\u00e3o</span>';
+                html += '<tr><td><strong>' + esc(cl.nome || '') + '</strong></td><td>' + esc(cl.telefone || '') + '</td><td>' + parseInt(cl.total_encomendas || 0) + '</td><td>' + valStr + '</td><td>' + esc(cl.ultima_encomenda || '') + '</td><td>' + mktBadge + '</td><td><button class="btn-delete-client" data-phone="' + esc(cl.telefone || '') + '" data-nome="' + esc(cl.nome || '') + '">&#128465;</button></td></tr>';
+            }
+            html += '</tbody></table>';
+        } else {
+            html += '<div class="empty-state"><p>Ainda sem clientes registados.</p></div>';
+        }
+        html += '</div></div>';
+
+        panel.innerHTML = html;
+    }
+
+    function handleRelatoriosClick(e) {
+        var delBtn = e.target.closest('.btn-delete-client');
+        if (delBtn) {
+            var phone = delBtn.getAttribute('data-phone');
+            var nome = delBtn.getAttribute('data-nome');
+            confirmAction('Apagar todos os dados de "' + nome + '" (' + phone + ')? Irrevers\u00edvel (RGPD).', function() {
+                apiPost('apagar-cliente', { telefone: phone }, function(err) {
+                    if (err) { showToast(err, 'error'); return; }
+                    showToast('Dados do cliente apagados', 'success');
+                    renderRelatorios();
+                });
+            });
+        }
+    }
+
     /* ============ LOGIN / AUTH ============ */
     $loginForm.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -2106,6 +2426,7 @@
     document.getElementById('view-produtos').addEventListener('click', handleProdutosClick);
     document.getElementById('view-categorias').addEventListener('click', handleCategoriasClick);
     document.getElementById('view-sazonais').addEventListener('click', handleSazonaisClick);
+    document.getElementById('view-relatorios').addEventListener('click', handleRelatoriosClick);
 
     /* ============ INIT ============ */
     function init() {

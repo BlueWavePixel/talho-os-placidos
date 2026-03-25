@@ -19,6 +19,10 @@ define('DATA_FILE',       __DIR__ . '/produtos.json');
 define('BACKUP_FILE',     __DIR__ . '/produtos.backup.json');
 define('ATTEMPTS_FILE',   __DIR__ . '/login_attempts.json');
 define('IMAGES_DIR',      __DIR__ . '/assets/images/produtos/');
+define('DATA_DIR',        __DIR__ . '/data/');
+define('ORDERS_FILE',     DATA_DIR . 'encomendas.json');
+define('CLIENTS_FILE',    DATA_DIR . 'clientes.json');
+define('PAGEVIEWS_FILE',  DATA_DIR . 'pageviews.json');
 define('MAX_ATTEMPTS',    5);
 define('LOCKOUT_MINS',    15);
 define('MAX_UPLOAD_SIZE', 5 * 1024 * 1024);
@@ -123,6 +127,61 @@ function unique_slug($base, $existing) {
         $i++;
     }
     return $base . '-' . $i;
+}
+
+/* ---- Data directory helpers ---- */
+function ensure_data_dir() {
+    if (!is_dir(DATA_DIR)) mkdir(DATA_DIR, 0755, true);
+}
+
+function read_orders() {
+    ensure_data_dir();
+    if (!file_exists(ORDERS_FILE)) return [];
+    $data = json_decode(file_get_contents(ORDERS_FILE), true);
+    return is_array($data) ? $data : [];
+}
+
+function write_orders($orders) {
+    ensure_data_dir();
+    file_put_contents(ORDERS_FILE, json_encode($orders, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+}
+
+function read_clients() {
+    ensure_data_dir();
+    if (!file_exists(CLIENTS_FILE)) return [];
+    $data = json_decode(file_get_contents(CLIENTS_FILE), true);
+    return is_array($data) ? $data : [];
+}
+
+function write_clients($clients) {
+    ensure_data_dir();
+    file_put_contents(CLIENTS_FILE, json_encode($clients, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+}
+
+function read_pageviews() {
+    ensure_data_dir();
+    if (!file_exists(PAGEVIEWS_FILE)) return [];
+    $data = json_decode(file_get_contents(PAGEVIEWS_FILE), true);
+    return is_array($data) ? $data : [];
+}
+
+function write_pageviews($views) {
+    ensure_data_dir();
+    file_put_contents(PAGEVIEWS_FILE, json_encode($views, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+}
+
+function sanitize_phone($phone) {
+    return preg_replace('/[^\d+]/', '', $phone);
+}
+
+function generate_order_id() {
+    $date = date('Ymd');
+    $orders = read_orders();
+    $todayCount = 0;
+    foreach ($orders as $o) {
+        if (strpos($o['id'] ?? '', 'ENC-' . $date) === 0) $todayCount++;
+    }
+    return 'ENC-' . $date . '-' . str_pad($todayCount + 1, 3, '0', STR_PAD_LEFT);
 }
 
 /* ---- Routing ---- */
@@ -881,6 +940,349 @@ switch ($action) {
 
         json_response($result);
         break;
+
+    /* ===================== ORDER REGISTRATION (public) ===================== */
+
+    case 'registar-encomenda':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        if (!is_array($input)) json_response(['error' => 'Dados inválidos'], 400);
+
+        $nome = trim($input['nome'] ?? '');
+        $telefone = sanitize_phone($input['telefone'] ?? '');
+        $telefone_alt = sanitize_phone($input['telefone_alt'] ?? '');
+        $produtos = $input['produtos'] ?? [];
+        $total_min = floatval($input['total_min'] ?? 0);
+        $total_max = floatval($input['total_max'] ?? 0);
+        $metodo_recolha = in_array($input['metodo_recolha'] ?? '', ['loja', 'domicilio']) ? $input['metodo_recolha'] : 'loja';
+        $cp = trim($input['cp'] ?? '');
+        $localidade = trim($input['localidade'] ?? '');
+        $pagamento = trim($input['pagamento'] ?? 'dinheiro');
+        $taxa_entrega = floatval($input['taxa_entrega'] ?? 0);
+        $distancia_km = isset($input['distancia_km']) ? floatval($input['distancia_km']) : null;
+        $consente_armazenamento = !empty($input['consente_armazenamento']);
+        $consente_marketing = !empty($input['consente_marketing']);
+
+        if ($nome === '' || $telefone === '') {
+            json_response(['error' => 'Nome e telefone obrigatórios'], 400);
+        }
+        if (!is_array($produtos) || count($produtos) === 0) {
+            json_response(['error' => 'Encomenda sem produtos'], 400);
+        }
+        if (!$consente_armazenamento) {
+            json_response(['error' => 'Consentimento de armazenamento obrigatório'], 400);
+        }
+
+        /* Sanitize products */
+        $clean_produtos = [];
+        foreach ($produtos as $item) {
+            if (!is_array($item)) continue;
+            $clean_produtos[] = [
+                'slug' => preg_replace('/[^a-z0-9\-]/', '', $item['slug'] ?? ''),
+                'nome' => substr(trim($item['nome'] ?? ''), 0, 200),
+                'kg'   => max(0, floatval($item['kg'] ?? 0)),
+                'un'   => max(0, intval($item['un'] ?? 0)),
+                'obs'  => substr(trim($item['obs'] ?? ''), 0, 500),
+            ];
+        }
+
+        $order_id = generate_order_id();
+        $order = [
+            'id'       => $order_id,
+            'data'     => date('c'),
+            'cliente'  => [
+                'nome'         => substr($nome, 0, 200),
+                'telefone'     => substr($telefone, 0, 20),
+                'telefone_alt' => substr($telefone_alt, 0, 20),
+            ],
+            'produtos'         => $clean_produtos,
+            'total_estimado'   => ['min' => round($total_min, 2), 'max' => round($total_max, 2)],
+            'metodo_recolha'   => $metodo_recolha,
+            'morada'           => ['cp' => $cp, 'localidade' => substr($localidade, 0, 200)],
+            'pagamento'        => $pagamento,
+            'taxa_entrega'     => round($taxa_entrega, 2),
+            'distancia_km'     => $distancia_km,
+            'consente_marketing' => $consente_marketing,
+        ];
+
+        /* Save order */
+        $orders = read_orders();
+        $orders[] = $order;
+        write_orders($orders);
+
+        /* Update client record */
+        $clients = read_clients();
+        $phone_key = $telefone;
+        if (!isset($clients[$phone_key])) {
+            $clients[$phone_key] = [
+                'nome'              => $order['cliente']['nome'],
+                'telefone'          => $telefone,
+                'telefone_alt'      => $telefone_alt,
+                'total_encomendas'  => 0,
+                'valor_total_min'   => 0,
+                'valor_total_max'   => 0,
+                'primeira_encomenda' => date('Y-m-d'),
+                'ultima_encomenda'  => date('Y-m-d'),
+                'consente_marketing' => $consente_marketing,
+            ];
+        }
+        $clients[$phone_key]['nome'] = $order['cliente']['nome'];
+        if ($telefone_alt) $clients[$phone_key]['telefone_alt'] = $telefone_alt;
+        $clients[$phone_key]['total_encomendas']++;
+        $clients[$phone_key]['valor_total_min'] = round($clients[$phone_key]['valor_total_min'] + $total_min, 2);
+        $clients[$phone_key]['valor_total_max'] = round($clients[$phone_key]['valor_total_max'] + $total_max, 2);
+        $clients[$phone_key]['ultima_encomenda'] = date('Y-m-d');
+        if ($consente_marketing) $clients[$phone_key]['consente_marketing'] = true;
+        write_clients($clients);
+
+        json_response(['ok' => true, 'id' => $order_id]);
+        break;
+
+    /* ===================== STATS (admin) ===================== */
+
+    case 'stats':
+        require_auth();
+
+        $orders = read_orders();
+        $clients = read_clients();
+        $pageviews = read_pageviews();
+
+        $now = time();
+        $today = date('Y-m-d');
+        $week_start = date('Y-m-d', strtotime('monday this week'));
+        $month_start = date('Y-m-01');
+
+        $stats = [
+            'encomendas' => ['hoje' => 0, 'semana' => 0, 'mes' => 0, 'total' => count($orders)],
+            'valor'      => ['hoje' => [0,0], 'semana' => [0,0], 'mes' => [0,0], 'total' => [0,0]],
+            'top_produtos' => [],
+            'encomendas_por_dia' => [],
+            'total_clientes' => count($clients),
+            'clientes_marketing' => 0,
+        ];
+
+        /* Product frequency counter */
+        $product_counts = [];
+
+        /* Orders per day (last 30 days) */
+        $day_counts = [];
+        for ($i = 29; $i >= 0; $i--) {
+            $d = date('Y-m-d', strtotime("-{$i} days"));
+            $day_counts[$d] = 0;
+        }
+
+        foreach ($orders as $o) {
+            $order_date = substr($o['data'] ?? '', 0, 10);
+            $tmin = $o['total_estimado']['min'] ?? 0;
+            $tmax = $o['total_estimado']['max'] ?? 0;
+
+            $stats['valor']['total'][0] += $tmin;
+            $stats['valor']['total'][1] += $tmax;
+
+            if ($order_date === $today) {
+                $stats['encomendas']['hoje']++;
+                $stats['valor']['hoje'][0] += $tmin;
+                $stats['valor']['hoje'][1] += $tmax;
+            }
+            if ($order_date >= $week_start) {
+                $stats['encomendas']['semana']++;
+                $stats['valor']['semana'][0] += $tmin;
+                $stats['valor']['semana'][1] += $tmax;
+            }
+            if ($order_date >= $month_start) {
+                $stats['encomendas']['mes']++;
+                $stats['valor']['mes'][0] += $tmin;
+                $stats['valor']['mes'][1] += $tmax;
+            }
+
+            if (isset($day_counts[$order_date])) {
+                $day_counts[$order_date]++;
+            }
+
+            foreach ($o['produtos'] ?? [] as $item) {
+                $key = $item['slug'] ?? $item['nome'] ?? 'desconhecido';
+                if (!isset($product_counts[$key])) {
+                    $product_counts[$key] = ['nome' => $item['nome'] ?? $key, 'count' => 0, 'kg' => 0, 'un' => 0];
+                }
+                $product_counts[$key]['count']++;
+                $product_counts[$key]['kg'] += $item['kg'] ?? 0;
+                $product_counts[$key]['un'] += $item['un'] ?? 0;
+            }
+        }
+
+        /* Sort top products */
+        uasort($product_counts, function($a, $b) { return $b['count'] - $a['count']; });
+        $stats['top_produtos'] = array_values(array_slice($product_counts, 0, 10));
+
+        /* Orders per day */
+        $stats['encomendas_por_dia'] = [];
+        foreach ($day_counts as $d => $c) {
+            $stats['encomendas_por_dia'][] = ['data' => $d, 'count' => $c];
+        }
+
+        /* Round values */
+        foreach (['hoje', 'semana', 'mes', 'total'] as $k) {
+            $stats['valor'][$k][0] = round($stats['valor'][$k][0], 2);
+            $stats['valor'][$k][1] = round($stats['valor'][$k][1], 2);
+        }
+
+        /* Marketing consent count */
+        foreach ($clients as $c) {
+            if (!empty($c['consente_marketing'])) $stats['clientes_marketing']++;
+        }
+
+        /* Page views summary (last 30 days) */
+        $pv_total = ['index' => 0, 'encomendas' => 0];
+        for ($i = 29; $i >= 0; $i--) {
+            $d = date('Y-m-d', strtotime("-{$i} days"));
+            if (isset($pageviews[$d])) {
+                $pv_total['index'] += $pageviews[$d]['index'] ?? 0;
+                $pv_total['encomendas'] += $pageviews[$d]['encomendas'] ?? 0;
+            }
+        }
+        $stats['pageviews_30d'] = $pv_total;
+
+        json_response($stats);
+        break;
+
+    /* ===================== CLIENTS LIST (admin) ===================== */
+
+    case 'clientes':
+        require_auth();
+        $clients = read_clients();
+        /* Convert to array and sort by last order */
+        $list = [];
+        foreach ($clients as $phone => $c) {
+            $c['telefone'] = $phone;
+            $list[] = $c;
+        }
+        usort($list, function($a, $b) {
+            return strcmp($b['ultima_encomenda'] ?? '', $a['ultima_encomenda'] ?? '');
+        });
+        json_response($list);
+        break;
+
+    /* ===================== DELETE CLIENT (admin) ===================== */
+
+    case 'apagar-cliente':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+        require_auth();
+        verify_csrf();
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $telefone = sanitize_phone($input['telefone'] ?? '');
+        if ($telefone === '') json_response(['error' => 'Telefone obrigatório'], 400);
+
+        /* Remove client */
+        $clients = read_clients();
+        if (!isset($clients[$telefone])) json_response(['error' => 'Cliente não encontrado'], 404);
+        unset($clients[$telefone]);
+        write_clients($clients);
+
+        /* Remove their orders */
+        $orders = read_orders();
+        $orders = array_values(array_filter($orders, function($o) use ($telefone) {
+            return ($o['cliente']['telefone'] ?? '') !== $telefone;
+        }));
+        write_orders($orders);
+
+        json_response(['ok' => true]);
+        break;
+
+    /* ===================== CLIENT ORDERS (public - lookup by phone) ===================== */
+
+    case 'minhas-encomendas':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $telefone = sanitize_phone($input['telefone'] ?? '');
+        if ($telefone === '' || strlen($telefone) < 9) {
+            json_response(['error' => 'Número de telefone inválido'], 400);
+        }
+
+        $orders = read_orders();
+        $my_orders = array_values(array_filter($orders, function($o) use ($telefone) {
+            return ($o['cliente']['telefone'] ?? '') === $telefone;
+        }));
+
+        /* Only return limited info */
+        $safe_orders = [];
+        foreach ($my_orders as $o) {
+            $safe_orders[] = [
+                'id'       => $o['id'],
+                'data'     => $o['data'],
+                'produtos' => array_map(function($p) {
+                    return ['nome' => $p['nome'], 'kg' => $p['kg'], 'un' => $p['un']];
+                }, $o['produtos'] ?? []),
+                'total_estimado' => $o['total_estimado'],
+                'metodo_recolha' => $o['metodo_recolha'],
+            ];
+        }
+
+        /* Return in reverse chronological order */
+        usort($safe_orders, function($a, $b) {
+            return strcmp($b['data'], $a['data']);
+        });
+
+        json_response(['encomendas' => $safe_orders]);
+        break;
+
+    /* ===================== PAGE TRACKING (public, no cookies) ===================== */
+
+    case 'track':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $page = trim($input['page'] ?? '');
+        if (!in_array($page, ['index', 'encomendas'])) {
+            json_response(['error' => 'Página inválida'], 400);
+        }
+
+        $today = date('Y-m-d');
+        $views = read_pageviews();
+        if (!isset($views[$today])) $views[$today] = ['index' => 0, 'encomendas' => 0];
+        $views[$today][$page]++;
+
+        /* Clean entries older than 90 days */
+        $cutoff = date('Y-m-d', strtotime('-90 days'));
+        foreach (array_keys($views) as $d) {
+            if ($d < $cutoff) unset($views[$d]);
+        }
+
+        write_pageviews($views);
+        json_response(['ok' => true]);
+        break;
+
+    /* ===================== EXPORT CLIENTS CSV (admin) ===================== */
+
+    case 'exportar-clientes':
+        require_auth();
+
+        $clients = read_clients();
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="clientes-talho-' . date('Y-m-d') . '.csv"');
+
+        $out = fopen('php://output', 'w');
+        /* UTF-8 BOM for Excel */
+        fprintf($out, chr(0xEF) . chr(0xBB) . chr(0xBF));
+        fputcsv($out, ['Nome', 'Telefone', 'Telefone Alt.', 'N.º Encomendas', 'Valor Total (mín)', 'Valor Total (máx)', 'Primeira Encomenda', 'Última Encomenda', 'Marketing']);
+
+        foreach ($clients as $phone => $c) {
+            fputcsv($out, [
+                $c['nome'] ?? '',
+                $phone,
+                $c['telefone_alt'] ?? '',
+                $c['total_encomendas'] ?? 0,
+                number_format($c['valor_total_min'] ?? 0, 2, ',', '.') . ' €',
+                number_format($c['valor_total_max'] ?? 0, 2, ',', '.') . ' €',
+                $c['primeira_encomenda'] ?? '',
+                $c['ultima_encomenda'] ?? '',
+                !empty($c['consente_marketing']) ? 'Sim' : 'Não',
+            ]);
+        }
+        fclose($out);
+        exit;
 
     /* ===================== DEFAULT ===================== */
 

@@ -32,6 +32,10 @@
     var geocodeTimer = null;
     var cpCache = {};
     var lastNominatimTime = 0;
+    var useGoogleMaps = typeof google !== 'undefined' && google.maps;
+    var gDirectionsService = null;
+    var gDirectionsRenderer = null;
+    var gTalhoMarker = null;
 
     /* ---- Sanitize text for safe HTML insertion ---- */
     function esc(str) {
@@ -582,27 +586,72 @@
 
     /* ---- Delivery: map + geocoding + distance ---- */
     function initDeliveryMap() {
+        /* Re-check Google Maps availability (async script may load late) */
+        if (!useGoogleMaps && typeof google !== 'undefined' && google.maps) useGoogleMaps = true;
+
         if (deliveryMap) {
-            /* Force re-render when map container becomes visible */
-            setTimeout(function () { deliveryMap.invalidateSize(); }, 300);
+            if (useGoogleMaps) {
+                google.maps.event.trigger(deliveryMap, 'resize');
+            } else {
+                setTimeout(function () { deliveryMap.invalidateSize(); }, 300);
+            }
             return;
         }
+
         var mapEl = document.getElementById('delivery-map');
         if (!mapEl) return;
 
-        deliveryMap = L.map(mapEl).setView([TALHO_LAT, TALHO_LNG], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap',
-            maxZoom: 18
-        }).addTo(deliveryMap);
+        if (useGoogleMaps) {
+            /* ---- Google Maps ---- */
+            deliveryMap = new google.maps.Map(mapEl, {
+                center: { lat: TALHO_LAT, lng: TALHO_LNG },
+                zoom: 13,
+                mapTypeControl: false,
+                streetViewControl: false,
+                fullscreenControl: false,
+                styles: [
+                    { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+                    { featureType: 'transit', stylers: [{ visibility: 'off' }] }
+                ]
+            });
 
-        var talhoIcon = L.divIcon({
-            className: 'talho-marker',
-            html: '<div style="background:#CC0000;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.3);">' + esc(TALHO_NAME) + '</div>',
-            iconSize: null,
-            iconAnchor: [60, 15]
-        });
-        L.marker([TALHO_LAT, TALHO_LNG], { icon: talhoIcon }).addTo(deliveryMap);
+            gTalhoMarker = new google.maps.Marker({
+                position: { lat: TALHO_LAT, lng: TALHO_LNG },
+                map: deliveryMap,
+                title: TALHO_NAME,
+                label: { text: TALHO_NAME, color: '#fff', fontSize: '12px', fontWeight: '700' },
+                icon: {
+                    path: google.maps.SymbolPath.CIRCLE,
+                    scale: 10,
+                    fillColor: '#CC0000',
+                    fillOpacity: 1,
+                    strokeColor: '#fff',
+                    strokeWeight: 2
+                }
+            });
+
+            gDirectionsService = new google.maps.DirectionsService();
+            gDirectionsRenderer = new google.maps.DirectionsRenderer({
+                map: deliveryMap,
+                suppressMarkers: true,
+                polylineOptions: { strokeColor: '#CC0000', strokeWeight: 4, strokeOpacity: 0.7 }
+            });
+        } else {
+            /* ---- Leaflet fallback ---- */
+            deliveryMap = L.map(mapEl).setView([TALHO_LAT, TALHO_LNG], 13);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap',
+                maxZoom: 18
+            }).addTo(deliveryMap);
+
+            var talhoIcon = L.divIcon({
+                className: 'talho-marker',
+                html: '<div style="background:#CC0000;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.3);">' + esc(TALHO_NAME) + '</div>',
+                iconSize: null,
+                iconAnchor: [60, 15]
+            });
+            L.marker([TALHO_LAT, TALHO_LNG], { icon: talhoIcon }).addTo(deliveryMap);
+        }
     }
 
     function lookupPostalCode(cp) {
@@ -668,55 +717,102 @@
 
     function showClientOnMap(lat, lng) {
         if (!deliveryMap) return;
-        if (deliveryMarkerClient) deliveryMap.removeLayer(deliveryMarkerClient);
-        if (deliveryRouteLine) deliveryMap.removeLayer(deliveryRouteLine);
 
-        var clientIcon = L.divIcon({
-            className: 'client-marker',
-            html: '<div style="background:#2E7D32;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.3);">Entrega</div>',
-            iconSize: null,
-            iconAnchor: [30, 15]
-        });
-        deliveryMarkerClient = L.marker([lat, lng], { icon: clientIcon }).addTo(deliveryMap);
+        if (useGoogleMaps) {
+            /* Google Maps */
+            if (deliveryMarkerClient) deliveryMarkerClient.setMap(null);
+            if (gDirectionsRenderer) gDirectionsRenderer.setDirections({ routes: [] });
 
-        /* Delay fitBounds to ensure map is fully visible and sized */
-        setTimeout(function () {
-            deliveryMap.invalidateSize();
-            var bounds = L.latLngBounds([[TALHO_LAT, TALHO_LNG], [lat, lng]]);
-            deliveryMap.fitBounds(bounds, { padding: [50, 50] });
-        }, 400);
+            deliveryMarkerClient = new google.maps.Marker({
+                position: { lat: lat, lng: lng },
+                map: deliveryMap,
+                title: 'Entrega',
+                icon: {
+                    path: google.maps.SymbolPath.CIRCLE,
+                    scale: 10,
+                    fillColor: '#2E7D32',
+                    fillOpacity: 1,
+                    strokeColor: '#fff',
+                    strokeWeight: 2
+                }
+            });
+
+            setTimeout(function () {
+                var bounds = new google.maps.LatLngBounds();
+                bounds.extend({ lat: TALHO_LAT, lng: TALHO_LNG });
+                bounds.extend({ lat: lat, lng: lng });
+                deliveryMap.fitBounds(bounds, { top: 50, right: 50, bottom: 50, left: 50 });
+            }, 200);
+        } else {
+            /* Leaflet */
+            if (deliveryMarkerClient) deliveryMap.removeLayer(deliveryMarkerClient);
+            if (deliveryRouteLine) deliveryMap.removeLayer(deliveryRouteLine);
+
+            var clientIcon = L.divIcon({
+                className: 'client-marker',
+                html: '<div style="background:#2E7D32;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.3);">Entrega</div>',
+                iconSize: null,
+                iconAnchor: [30, 15]
+            });
+            deliveryMarkerClient = L.marker([lat, lng], { icon: clientIcon }).addTo(deliveryMap);
+
+            setTimeout(function () {
+                deliveryMap.invalidateSize();
+                var bounds = L.latLngBounds([[TALHO_LAT, TALHO_LNG], [lat, lng]]);
+                deliveryMap.fitBounds(bounds, { padding: [50, 50] });
+            }, 400);
+        }
     }
 
     function calcRouteDistance(lat, lng) {
-        var url = 'https://router.project-osrm.org/route/v1/driving/' +
-            TALHO_LNG + ',' + TALHO_LAT + ';' + lng + ',' + lat +
-            '?overview=full&geometries=geojson';
+        if (useGoogleMaps && gDirectionsService) {
+            /* Google Directions API */
+            gDirectionsService.route({
+                origin: { lat: TALHO_LAT, lng: TALHO_LNG },
+                destination: { lat: lat, lng: lng },
+                travelMode: google.maps.TravelMode.DRIVING
+            }, function (result, status) {
+                if (status === google.maps.DirectionsStatus.OK && result.routes.length > 0) {
+                    var leg = result.routes[0].legs[0];
+                    var distKm = Math.round(leg.distance.value / 100) / 10;
 
-        var xhr = new XMLHttpRequest();
-        xhr.open('GET', url);
-        xhr.onload = function () {
-            if (xhr.status !== 200) { showDeliveryFallback(lat, lng); return; }
-            try {
-                var data = JSON.parse(xhr.responseText);
-                if (!data.routes || data.routes.length === 0) { showDeliveryFallback(lat, lng); return; }
+                    gDirectionsRenderer.setDirections(result);
+                    showDeliveryResult(distKm);
+                } else {
+                    showDeliveryFallback(lat, lng);
+                }
+            });
+        } else {
+            /* OSRM fallback */
+            var url = 'https://router.project-osrm.org/route/v1/driving/' +
+                TALHO_LNG + ',' + TALHO_LAT + ';' + lng + ',' + lat +
+                '?overview=full&geometries=geojson';
 
-                var route = data.routes[0];
-                var distKm = Math.round(route.distance / 100) / 10;
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', url);
+            xhr.onload = function () {
+                if (xhr.status !== 200) { showDeliveryFallback(lat, lng); return; }
+                try {
+                    var data = JSON.parse(xhr.responseText);
+                    if (!data.routes || data.routes.length === 0) { showDeliveryFallback(lat, lng); return; }
 
-                /* Draw route on map */
-                if (deliveryRouteLine) deliveryMap.removeLayer(deliveryRouteLine);
-                deliveryRouteLine = L.geoJSON(route.geometry, {
-                    style: { color: '#CC0000', weight: 4, opacity: 0.7 }
-                }).addTo(deliveryMap);
+                    var route = data.routes[0];
+                    var distKm = Math.round(route.distance / 100) / 10;
 
-                var bounds = deliveryRouteLine.getBounds();
-                deliveryMap.fitBounds(bounds, { padding: [40, 40] });
+                    if (deliveryRouteLine) deliveryMap.removeLayer(deliveryRouteLine);
+                    deliveryRouteLine = L.geoJSON(route.geometry, {
+                        style: { color: '#CC0000', weight: 4, opacity: 0.7 }
+                    }).addTo(deliveryMap);
 
-                showDeliveryResult(distKm);
-            } catch (e) { showDeliveryFallback(lat, lng); }
-        };
-        xhr.onerror = function () { showDeliveryFallback(lat, lng); };
-        xhr.send();
+                    var bounds = deliveryRouteLine.getBounds();
+                    deliveryMap.fitBounds(bounds, { padding: [40, 40] });
+
+                    showDeliveryResult(distKm);
+                } catch (e) { showDeliveryFallback(lat, lng); }
+            };
+            xhr.onerror = function () { showDeliveryFallback(lat, lng); };
+            xhr.send();
+        }
     }
 
     function showDeliveryFallback(lat, lng) {
@@ -996,6 +1092,58 @@
                         showDeliveryError('Aguarde o c\u00e1lculo da dist\u00e2ncia ou verifique o c\u00f3digo postal.');
                         return;
                     }
+                }
+
+                /* ---- Save order to server before WhatsApp ---- */
+                var storageConsent = document.getElementById('cart-consent-storage');
+                var marketingConsent = document.getElementById('cart-consent-marketing');
+
+                if (storageConsent && storageConsent.checked) {
+                    var phoneAlt = document.getElementById('cart-phone-alt').value.trim();
+                    var pickup = pickupEl ? pickupEl.value : 'loja';
+                    var paymentEl = document.querySelector('input[name="payment-method"]:checked');
+                    var payment = paymentEl ? paymentEl.value : 'dinheiro';
+                    var totals = calcTotals();
+
+                    var orderProducts = [];
+                    for (var slug in cart) {
+                        var c = cart[slug];
+                        if (!cartHasItems(slug)) continue;
+                        var product = PRODUCTS.find(function (p) { return p.slug === slug; });
+                        if (!product) continue;
+                        orderProducts.push({
+                            slug: product.slug,
+                            nome: product.nome,
+                            kg: c.kg || 0,
+                            un: c.un || 0,
+                            obs: c.obs || ''
+                        });
+                    }
+
+                    var orderData = {
+                        nome: name,
+                        telefone: phone,
+                        telefone_alt: phoneAlt,
+                        produtos: orderProducts,
+                        total_min: totals.min,
+                        total_max: totals.max,
+                        metodo_recolha: pickup,
+                        cp: pickup === 'domicilio' ? (document.getElementById('cart-cp').value.trim()) : '',
+                        localidade: pickup === 'domicilio' ? deliveryAddress : '',
+                        pagamento: payment,
+                        taxa_entrega: deliveryFee,
+                        distancia_km: deliveryDistance,
+                        consente_armazenamento: true,
+                        consente_marketing: marketingConsent ? marketingConsent.checked : false
+                    };
+
+                    /* Fire and forget — don't block WhatsApp */
+                    try {
+                        var xhr = new XMLHttpRequest();
+                        xhr.open('POST', 'api.php?action=registar-encomenda');
+                        xhr.setRequestHeader('Content-Type', 'application/json');
+                        xhr.send(JSON.stringify(orderData));
+                    } catch (e) { /* silently fail — WhatsApp is the primary channel */ }
                 }
 
                 var msg = buildMessage();
