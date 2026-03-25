@@ -1134,7 +1134,8 @@
                         taxa_entrega: deliveryFee,
                         distancia_km: deliveryDistance,
                         consente_armazenamento: true,
-                        consente_marketing: marketingConsent ? marketingConsent.checked : false
+                        consente_marketing: marketingConsent ? marketingConsent.checked : false,
+                        pin: (document.getElementById('cart-pin') || {}).value || ''
                     };
 
                     /* Fire and forget — don't block WhatsApp */

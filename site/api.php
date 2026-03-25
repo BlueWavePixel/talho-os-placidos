@@ -174,6 +174,36 @@ function sanitize_phone($phone) {
     return preg_replace('/[^\d+]/', '', $phone);
 }
 
+function sanitize_pin($pin) {
+    return preg_replace('/[^\d]/', '', $pin);
+}
+
+function check_lookup_rate_limit() {
+    $file = DATA_DIR . 'lookup_attempts.json';
+    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $data = file_exists($file) ? json_decode(file_get_contents($file), true) : [];
+    if (!is_array($data)) $data = [];
+
+    /* Clean entries older than 15 minutes */
+    $cutoff = time() - 900;
+    foreach ($data as $k => $v) {
+        if (($v['last'] ?? 0) < $cutoff) unset($data[$k]);
+    }
+
+    if (isset($data[$ip]) && ($data[$ip]['count'] ?? 0) >= 10) {
+        $remaining = 900 - (time() - $data[$ip]['last']);
+        if ($remaining > 0) {
+            json_response(['error' => 'Demasiadas tentativas. Tente novamente em ' . ceil($remaining / 60) . ' minutos.'], 429);
+        }
+        unset($data[$ip]);
+    }
+
+    if (!isset($data[$ip])) $data[$ip] = ['count' => 0, 'last' => 0];
+    $data[$ip]['count']++;
+    $data[$ip]['last'] = time();
+    @file_put_contents($file, json_encode($data), LOCK_EX);
+}
+
 function generate_order_id() {
     $date = date('Ymd');
     $orders = read_orders();
@@ -963,6 +993,7 @@ switch ($action) {
         $distancia_km = isset($input['distancia_km']) ? floatval($input['distancia_km']) : null;
         $consente_armazenamento = !empty($input['consente_armazenamento']);
         $consente_marketing = !empty($input['consente_marketing']);
+        $pin = sanitize_pin($input['pin'] ?? '');
 
         if ($nome === '' || $telefone === '') {
             json_response(['error' => 'Nome e telefone obrigatórios'], 400);
@@ -1034,6 +1065,10 @@ switch ($action) {
         $clients[$phone_key]['valor_total_max'] = round($clients[$phone_key]['valor_total_max'] + $total_max, 2);
         $clients[$phone_key]['ultima_encomenda'] = date('Y-m-d');
         if ($consente_marketing) $clients[$phone_key]['consente_marketing'] = true;
+        /* Store PIN hash (only set on first order or if client provides a new one) */
+        if ($pin !== '' && strlen($pin) === 4) {
+            $clients[$phone_key]['pin_hash'] = password_hash($pin, PASSWORD_BCRYPT);
+        }
         write_clients($clients);
 
         json_response(['ok' => true, 'id' => $order_id]);
@@ -1195,18 +1230,40 @@ switch ($action) {
     case 'minhas-encomendas':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
 
+        /* Rate limiting: 10 attempts per 15 minutes per IP */
+        check_lookup_rate_limit();
+
         $input = json_decode(file_get_contents('php://input'), true);
         $telefone = sanitize_phone($input['telefone'] ?? '');
+        $pin = sanitize_pin($input['pin'] ?? '');
+
         if ($telefone === '' || strlen($telefone) < 9) {
             json_response(['error' => 'Número de telefone inválido'], 400);
         }
+        if ($pin === '' || strlen($pin) !== 4) {
+            json_response(['error' => 'PIN de 4 dígitos obrigatório'], 400);
+        }
 
+        /* Verify PIN */
+        $clients = read_clients();
+        if (!isset($clients[$telefone])) {
+            /* Don't reveal if phone exists or not */
+            json_response(['error' => 'Telefone ou PIN incorretos'], 401);
+        }
+        $client = $clients[$telefone];
+        if (empty($client['pin_hash'])) {
+            json_response(['error' => 'Conta sem PIN definido. Defina o PIN na próxima encomenda.'], 400);
+        }
+        if (!password_verify($pin, $client['pin_hash'])) {
+            json_response(['error' => 'Telefone ou PIN incorretos'], 401);
+        }
+
+        /* PIN verified — return orders */
         $orders = read_orders();
         $my_orders = array_values(array_filter($orders, function($o) use ($telefone) {
             return ($o['cliente']['telefone'] ?? '') === $telefone;
         }));
 
-        /* Only return limited info */
         $safe_orders = [];
         foreach ($my_orders as $o) {
             $safe_orders[] = [
@@ -1220,7 +1277,6 @@ switch ($action) {
             ];
         }
 
-        /* Return in reverse chronological order */
         usort($safe_orders, function($a, $b) {
             return strcmp($b['data'], $a['data']);
         });
