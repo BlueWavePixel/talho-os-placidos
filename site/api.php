@@ -991,6 +991,7 @@ switch ($action) {
         $pagamento = trim($input['pagamento'] ?? 'dinheiro');
         $taxa_entrega = floatval($input['taxa_entrega'] ?? 0);
         $distancia_km = isset($input['distancia_km']) ? floatval($input['distancia_km']) : null;
+        $nif = preg_replace('/[^\d]/', '', $input['nif'] ?? '');
         $consente_armazenamento = !empty($input['consente_armazenamento']);
         $consente_marketing = !empty($input['consente_marketing']);
         $pin = sanitize_pin($input['pin'] ?? '');
@@ -1032,6 +1033,7 @@ switch ($action) {
             'metodo_recolha'   => $metodo_recolha,
             'morada'           => ['cp' => $cp, 'localidade' => substr($localidade, 0, 200)],
             'pagamento'        => $pagamento,
+            'nif'              => $nif ? substr($nif, 0, 9) : '',
             'taxa_entrega'     => round($taxa_entrega, 2),
             'distancia_km'     => $distancia_km,
             'consente_marketing' => $consente_marketing,

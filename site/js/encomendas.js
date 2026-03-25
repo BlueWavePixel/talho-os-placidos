@@ -499,10 +499,14 @@
             msg += '\n(Valor a confirmar na recolha/entrega)';
         }
 
+        var nifField = document.getElementById('cart-nif');
+        var nifValue = nifField ? nifField.value.replace(/[\s\-]/g, '') : '';
+        if (nifValue) msg += '\n\nNIF: ' + nifValue;
+
         var paymentEl = document.querySelector('input[name="payment-method"]:checked');
         var payment = paymentEl ? paymentEl.value : 'dinheiro';
         var paymentLabel = payment === 'mb' ? 'Multibanco (MB)' : 'Dinheiro';
-        msg += '\n\nPagamento: ' + paymentLabel;
+        msg += '\nPagamento: ' + paymentLabel;
 
         if (isDelivery) {
             msg += '\nRecolha: Entrega ao domic\u00edlio';
@@ -1020,6 +1024,8 @@
                     if (isDomicilio && deliveryMap) {
                         setTimeout(function () { deliveryMap.invalidateSize(); }, 200);
                     }
+                    /* NIF: obrigatório para domicílio, facultativo para loja */
+                    updateNifRequirement(isDomicilio);
                 });
             });
 
@@ -1044,6 +1050,48 @@
                     geocodeTimer = setTimeout(function () {
                         lookupPostalCode(raw);
                     }, 300);
+                });
+            }
+
+            /* NIF field logic */
+            function updateNifRequirement(isDomicilio) {
+                var nifHint = document.getElementById('nif-hint');
+                var nifStar = document.querySelector('.nif-required-star');
+                var nifInput = document.getElementById('cart-nif');
+                if (isDomicilio) {
+                    if (nifStar) nifStar.style.display = 'inline';
+                    if (nifHint) nifHint.textContent = 'Obrigatório para entregas ao domicílio (necessário para faturação).';
+                    if (nifInput) nifInput.setAttribute('required', 'required');
+                } else {
+                    if (nifStar) nifStar.style.display = 'none';
+                    if (nifHint) nifHint.textContent = 'Facultativo para recolha em loja. Pode solicitar a fatura com NIF no momento do pagamento.';
+                    if (nifInput) nifInput.removeAttribute('required');
+                }
+            }
+
+            function validateNIF(nif) {
+                nif = nif.replace(/[\s\-]/g, '');
+                if (!/^\d{9}$/.test(nif)) return false;
+                /* Portuguese NIF validation (modulus 11) */
+                var firstDigit = parseInt(nif[0]);
+                if ([1,2,3,5,6,7,8,9].indexOf(firstDigit) === -1) return false;
+                var sum = 0;
+                for (var i = 0; i < 8; i++) { sum += parseInt(nif[i]) * (9 - i); }
+                var remainder = sum % 11;
+                var checkDigit = remainder < 2 ? 0 : 11 - remainder;
+                return parseInt(nif[8]) === checkDigit;
+            }
+
+            /* NIF auto-format */
+            var nifInput = document.getElementById('cart-nif');
+            if (nifInput) {
+                nifInput.addEventListener('input', function () {
+                    this.style.borderColor = '';
+                    var raw = this.value.replace(/[^\d]/g, '');
+                    if (raw.length > 9) raw = raw.substring(0, 9);
+                    if (raw.length > 6) raw = raw.substring(0, 3) + ' ' + raw.substring(3, 6) + ' ' + raw.substring(6);
+                    else if (raw.length > 3) raw = raw.substring(0, 3) + ' ' + raw.substring(3);
+                    this.value = raw;
                 });
             }
 
@@ -1094,6 +1142,29 @@
                     }
                 }
 
+                /* Validate NIF if delivery */
+                var nifVal = (document.getElementById('cart-nif') || {}).value || '';
+                var nifClean = nifVal.replace(/[\s\-]/g, '');
+                if (pickupEl && pickupEl.value === 'domicilio') {
+                    if (!nifClean) {
+                        document.getElementById('cart-nif').focus();
+                        document.getElementById('cart-nif').style.borderColor = '#CC0000';
+                        return;
+                    }
+                    if (!validateNIF(nifClean)) {
+                        document.getElementById('cart-nif').focus();
+                        document.getElementById('cart-nif').style.borderColor = '#CC0000';
+                        alert('NIF inv\u00e1lido. Verifique o n\u00famero introduzido.');
+                        return;
+                    }
+                } else if (nifClean && !validateNIF(nifClean)) {
+                    /* Optional for loja, but validate if provided */
+                    document.getElementById('cart-nif').focus();
+                    document.getElementById('cart-nif').style.borderColor = '#CC0000';
+                    alert('NIF inv\u00e1lido. Verifique o n\u00famero ou deixe em branco.');
+                    return;
+                }
+
                 /* ---- Save order to server before WhatsApp ---- */
                 var storageConsent = document.getElementById('cart-consent-storage');
                 var marketingConsent = document.getElementById('cart-consent-marketing');
@@ -1133,6 +1204,7 @@
                         pagamento: payment,
                         taxa_entrega: deliveryFee,
                         distancia_km: deliveryDistance,
+                        nif: nifClean || '',
                         consente_armazenamento: true,
                         consente_marketing: marketingConsent ? marketingConsent.checked : false,
                         pin: (document.getElementById('cart-pin') || {}).value || ''
