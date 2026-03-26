@@ -218,6 +218,31 @@
     line-height: 1.5;
 }
 
+.me-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #f8f8f8;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    max-width: 480px;
+    margin: 0 auto 28px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.me-banner a {
+    color: #CC0000;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.me-banner a:hover {
+    text-decoration: underline;
+}
+
 /* ---------- WIZARD STEPS ---------- */
 .wizard-step {
     display: none;
