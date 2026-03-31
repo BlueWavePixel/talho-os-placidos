@@ -381,7 +381,11 @@
             renderFinalizeSummary();
         }
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        var nav = document.getElementById('wizard-nav');
+        if (nav) {
+            var offset = nav.getBoundingClientRect().top + window.pageYOffset - 80;
+            window.scrollTo({ top: offset, behavior: 'smooth' });
+        }
     }
 
     /* ---- Render finalize summary ---- */
