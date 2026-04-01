@@ -5,9 +5,7 @@
 (function () {
   var CONSENT_KEY = "placidos_cookie_consent";
 
-  if (localStorage.getItem(CONSENT_KEY)) return;
-
-  // Estilos
+  // Estilos (banner + botão preferências)
   var style = document.createElement("style");
   style.textContent =
     "#cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:9999;padding:16px;animation:cookieSlideUp .5s ease-out}" +
@@ -27,12 +25,50 @@
     ".cookie-reject:hover{color:#fff;border-color:#999}" +
     ".cookie-accept{padding:8px 20px;font-size:13px;font-weight:600;color:#1a2a3a;background:#00E5FF;border:none;border-radius:8px;cursor:pointer;transition:all .2s}" +
     ".cookie-accept:hover{box-shadow:0 4px 16px rgba(0,229,255,.3)}" +
-    "@media(max-width:640px){.cookie-inner{flex-direction:column}.cookie-btns{width:100%;justify-content:flex-end}}";
+    "@media(max-width:640px){.cookie-inner{flex-direction:column}.cookie-btns{width:100%;justify-content:flex-end}}" +
+    "#cookie-prefs-btn{position:fixed;bottom:16px;left:16px;z-index:9998;width:40px;height:40px;background:rgba(26,42,58,.8);backdrop-filter:blur(8px);border:1px solid rgba(0,229,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(0,0,0,.3)}" +
+    "#cookie-prefs-btn:hover{border-color:rgba(0,229,255,.5);box-shadow:0 4px 16px rgba(0,229,255,.2)}" +
+    "#cookie-prefs-btn svg{width:16px;height:16px;color:#999;transition:color .2s}" +
+    "#cookie-prefs-btn:hover svg{color:#00E5FF}";
   document.head.appendChild(style);
 
+  var bannerActive = false;
+
   function hideBanner(banner) {
+    bannerActive = false;
     banner.classList.add("cookie-hiding");
-    setTimeout(function () { banner.remove(); }, 300);
+    setTimeout(function () { banner.remove(); showPrefsButton(); }, 300);
+  }
+
+  function showPrefsButton() {
+    if (document.getElementById("cookie-prefs-btn")) return;
+    var btn = document.createElement("button");
+    btn.id = "cookie-prefs-btn";
+    btn.setAttribute("aria-label", "Preferências de cookies");
+    btn.setAttribute("title", "Preferências de cookies");
+
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    var gear1 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    gear1.setAttribute("cx", "12"); gear1.setAttribute("cy", "12"); gear1.setAttribute("r", "3");
+    var gear2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    gear2.setAttribute("d", "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z");
+    svg.appendChild(gear1);
+    svg.appendChild(gear2);
+    btn.appendChild(svg);
+
+    btn.addEventListener("click", function () {
+      if (bannerActive) return;
+      btn.remove();
+      showBanner();
+    });
+
+    document.body.appendChild(btn);
   }
 
   function buildBanner() {
@@ -44,7 +80,6 @@
     var inner = document.createElement("div");
     inner.className = "cookie-inner";
 
-    // Texto
     var textWrap = document.createElement("div");
     textWrap.className = "cookie-text";
 
@@ -94,7 +129,6 @@
     textWrap.appendChild(icon);
     textWrap.appendChild(textDiv);
 
-    // Botões
     var btns = document.createElement("div");
     btns.className = "cookie-btns";
 
@@ -124,8 +158,16 @@
     return banner;
   }
 
-  // Mostrar com pequeno delay
-  setTimeout(function () {
+  function showBanner() {
+    bannerActive = true;
     document.body.appendChild(buildBanner());
-  }, 800);
+  }
+
+  // Primeira visita: mostrar banner com delay
+  // Visita seguinte: mostrar só o botão de preferências
+  if (!localStorage.getItem(CONSENT_KEY)) {
+    setTimeout(function () { showBanner(); }, 800);
+  } else {
+    showPrefsButton();
+  }
 })();
