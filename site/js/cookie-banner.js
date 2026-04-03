@@ -26,8 +26,7 @@
     ".cookie-accept{padding:8px 20px;font-size:13px;font-weight:600;color:#1a2a3a;background:#00E5FF;border:none;border-radius:8px;cursor:pointer;transition:all .2s}" +
     ".cookie-accept:hover{box-shadow:0 4px 16px rgba(0,229,255,.3)}" +
     "@media(max-width:640px){.cookie-inner{flex-direction:column}.cookie-btns{width:100%;justify-content:flex-end}}" +
-    "#cookie-prefs-btn{position:fixed;bottom:16px;z-index:9998;width:36px;height:36px;background:rgba(26,42,58,.7);backdrop-filter:blur(8px);border:1px solid rgba(0,229,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:.6}" +
-    "#cookie-prefs-btn.cookie-pos-left{left:16px}" +
+    "#cookie-prefs-btn{position:fixed;bottom:16px;left:16px;z-index:9998;width:36px;height:36px;background:rgba(26,42,58,.7);backdrop-filter:blur(8px);border:1px solid rgba(0,229,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:.6}" +
     "#cookie-prefs-btn.cookie-pos-center{left:50%;transform:translateX(-50%)}" +
     "#cookie-prefs-btn:hover{opacity:1;border-color:rgba(0,229,255,.5);box-shadow:0 4px 16px rgba(0,229,255,.2)}" +
     "#cookie-prefs-btn svg{width:16px;height:16px;color:#999;transition:color .2s}" +
@@ -46,7 +45,7 @@
     if (document.getElementById("cookie-prefs-btn")) return;
     var btn = document.createElement("button");
     btn.id = "cookie-prefs-btn";
-    btn.className = /encomendas/i.test(location.pathname) ? "cookie-pos-center" : "cookie-pos-left";
+    if (/encomendas/i.test(location.pathname)) btn.className = "cookie-pos-center";
     btn.setAttribute("aria-label", "Preferências de cookies");
     btn.setAttribute("title", "Preferências de cookies");
 

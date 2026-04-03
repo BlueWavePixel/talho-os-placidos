@@ -13,8 +13,16 @@ session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 /* ---- Config ---- */
-define('ADMIN_USER',      'vitorplacido');
-define('ADMIN_HASH',      '$2y$12$oGtNcLmi3E8A1Q91jzfOZeDpTNhdvCoinLviigHHgDnTu.Xa95Nhm');
+$ADMIN_USERS = [
+    'vitorplacido' => [
+        'hash' => '$2y$12$oGtNcLmi3E8A1Q91jzfOZeDpTNhdvCoinLviigHHgDnTu.Xa95Nhm',
+        'role' => 'admin',
+    ],
+    'pestanislau' => [
+        'hash' => '$2b$12$Zs.n2Q5yejVsa3HELK3tr.7PhRmHJVIVMFmtTCclDjfyZxTKZlDym',
+        'role' => 'bwp',
+    ],
+];
 define('DATA_FILE',       __DIR__ . '/produtos.json');
 define('BACKUP_FILE',     __DIR__ . '/produtos.backup.json');
 define('ATTEMPTS_FILE',   __DIR__ . '/login_attempts.json');
@@ -23,6 +31,7 @@ define('DATA_DIR',        __DIR__ . '/data/');
 define('ORDERS_FILE',     DATA_DIR . 'encomendas.json');
 define('CLIENTS_FILE',    DATA_DIR . 'clientes.json');
 define('PAGEVIEWS_FILE',  DATA_DIR . 'pageviews.json');
+define('BWP_NOTES_FILE',  DATA_DIR . 'bwp-notes.json');
 define('MAX_ATTEMPTS',    5);
 define('LOCKOUT_MINS',    15);
 define('MAX_UPLOAD_SIZE', 5 * 1024 * 1024);
@@ -226,10 +235,12 @@ switch ($action) {
         if (is_locked_out()) json_response(['error' => 'Demasiadas tentativas. Tente novamente em ' . LOCKOUT_MINS . ' minutos.'], 429);
         $username = $_POST['username'] ?? '';
         $password = $_POST['password'] ?? '';
-        if ($username === ADMIN_USER && password_verify($password, ADMIN_HASH)) {
+        if (isset($ADMIN_USERS[$username]) && password_verify($password, $ADMIN_USERS[$username]['hash'])) {
             $_SESSION['admin_authed'] = true;
+            $_SESSION['admin_role'] = $ADMIN_USERS[$username]['role'];
+            $_SESSION['admin_user'] = $username;
             clear_attempts();
-            json_response(['ok' => true, 'csrf_token' => get_csrf_token()]);
+            json_response(['ok' => true, 'csrf_token' => get_csrf_token(), 'role' => $ADMIN_USERS[$username]['role']]);
         }
         record_attempt();
         json_response(['error' => 'Utilizador ou password incorretos'], 401);
@@ -243,7 +254,11 @@ switch ($action) {
         break;
 
     case 'status':
-        json_response(['authed' => is_authed(), 'csrf_token' => is_authed() ? get_csrf_token() : null]);
+        json_response([
+            'authed'     => is_authed(),
+            'csrf_token' => is_authed() ? get_csrf_token() : null,
+            'role'       => is_authed() ? ($_SESSION['admin_role'] ?? 'admin') : null,
+        ]);
         break;
 
     /* ===================== READ PRODUCTS ===================== */
@@ -1341,6 +1356,33 @@ switch ($action) {
         }
         fclose($out);
         exit;
+
+    /* ===================== BWP NOTES (super admin only) ===================== */
+
+    case 'bwp-notes':
+        require_auth();
+        if (($_SESSION['admin_role'] ?? '') !== 'bwp') {
+            json_response(['error' => 'Acesso restrito'], 403);
+        }
+
+        ensure_data_dir();
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            verify_csrf();
+            $input = json_decode(file_get_contents('php://input'), true);
+            if (!is_array($input)) json_response(['error' => 'Dados inválidos'], 400);
+            $notes = trim($input['notes'] ?? '');
+            file_put_contents(BWP_NOTES_FILE, json_encode(['notes' => $notes, 'updated' => date('c')], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+            json_response(['ok' => true]);
+        }
+
+        /* GET */
+        if (!file_exists(BWP_NOTES_FILE)) {
+            json_response(['notes' => '', 'updated' => null]);
+        }
+        $data = json_decode(file_get_contents(BWP_NOTES_FILE), true);
+        json_response(is_array($data) ? $data : ['notes' => '', 'updated' => null]);
+        break;
 
     /* ===================== DEFAULT ===================== */
 

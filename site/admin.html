@@ -1111,6 +1111,131 @@
 
             .view-toolbar { flex-direction: column; align-items: stretch; }
         }
+
+        /* ---------- BWP SECTION ---------- */
+        .bwp-section-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            margin: 28px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            color: var(--white);
+        }
+        .bwp-section-title:first-child { margin-top: 0; }
+
+        .bwp-template-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .bwp-template-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: background var(--transition);
+            user-select: none;
+        }
+        .bwp-template-header:hover { background: var(--card-hover); }
+
+        .bwp-template-header .template-name {
+            font-weight: 600;
+            font-size: 15px;
+            flex: 1;
+        }
+
+        .bwp-template-header .chevron {
+            transition: transform var(--transition);
+            color: var(--gray);
+            font-size: 12px;
+        }
+        .bwp-template-header.collapsed .chevron { transform: rotate(-90deg); }
+
+        .bwp-template-body {
+            padding: 0 18px 16px;
+        }
+        .bwp-template-header.collapsed + .bwp-template-body { display: none; }
+
+        .bwp-template-text {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--gray);
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-bottom: 10px;
+        }
+
+        .btn-copy {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            background: transparent;
+            color: var(--gray);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: var(--font-body);
+        }
+        .btn-copy:hover { color: var(--white); border-color: var(--gray); }
+        .btn-copy.copied { color: var(--success); border-color: var(--success); }
+
+        .bwp-notes-area {
+            width: 100%;
+            min-height: 200px;
+            padding: 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            transition: border var(--transition);
+        }
+        .bwp-notes-area:focus { border-color: var(--red); }
+
+        .bwp-notes-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .bwp-notes-meta .meta-text {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .sidebar-separator {
+            height: 1px;
+            background: var(--border);
+            margin: 12px 16px;
+        }
+
+        .sidebar-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+            padding: 4px 20px 8px;
+            font-weight: 700;
+        }
     </style>
 </head>
 <body>
@@ -1177,6 +1302,13 @@
                 <span class="icon">&#128202;</span>
                 <span>Relatórios</span>
             </div>
+            <!-- BWP section - hidden by default, shown only for BWP role -->
+            <div id="sidebar-bwp-separator" class="sidebar-separator" style="display:none;"></div>
+            <div id="sidebar-bwp-label" class="sidebar-label" style="display:none;">BlueWavePixel</div>
+            <div class="sidebar-item" id="sidebar-bwp-item" data-view="bwp" style="display:none;">
+                <span class="icon">&#127754;</span>
+                <span>BWP</span>
+            </div>
         </nav>
 
         <!-- Main content -->
@@ -1186,6 +1318,7 @@
             <div id="view-categorias" class="view-panel"></div>
             <div id="view-sazonais" class="view-panel"></div>
             <div id="view-relatorios" class="view-panel"></div>
+            <div id="view-bwp" class="view-panel"></div>
         </main>
     </div>
 </div>
@@ -1226,6 +1359,7 @@
     /* ============ STATE ============ */
     var csrfToken = '';
     var adminData = null;
+    var adminRole = 'admin';
     var currentView = 'precos';
     var modalSaveCallback = null;
     var confirmCallback = null;
@@ -1427,6 +1561,7 @@
             case 'categorias': renderCategorias(); break;
             case 'sazonais': renderSazonais(); break;
             case 'relatorios': renderRelatorios(); break;
+            case 'bwp': renderBwp(); break;
         }
     }
 
@@ -2392,6 +2527,7 @@
                 return;
             }
             csrfToken = data.csrf_token || '';
+            adminRole = data.role || 'admin';
             showAdmin();
         });
     });
@@ -2401,6 +2537,8 @@
         apiPost('logout', {}, function() {
             csrfToken = '';
             adminData = null;
+            adminRole = 'admin';
+            toggleBwpSidebar(false);
             $adminView.style.display = 'none';
             $loginView.style.display = 'flex';
         });
@@ -2414,9 +2552,205 @@
     function showAdmin() {
         $loginView.style.display = 'none';
         $adminView.style.display = 'block';
+        toggleBwpSidebar(adminRole === 'bwp');
         loadAdminData(function() {
             switchView('precos');
         });
+    }
+
+    function toggleBwpSidebar(show) {
+        var d = show ? '' : 'none';
+        document.getElementById('sidebar-bwp-separator').style.display = d;
+        document.getElementById('sidebar-bwp-label').style.display = d;
+        document.getElementById('sidebar-bwp-item').style.display = d;
+    }
+
+    /* ============ VIEW BWP (BlueWavePixel) ============ */
+    var bwpTemplates = [
+        {
+            section: 'Apresentação',
+            items: [
+                {
+                    name: 'Post de Apresentação (Instagram / Facebook)',
+                    text: 'Já conhece o Talho Os Plácidos? \ud83e\udd69\n\nSomos um talho familiar com anos de experiência, agora no novo Mercado de Brejos de Azeitão. Selecionamos diariamente as melhores carnes frescas e produzimos charcutaria artesanal com todo o cuidado.\n\nUm Talho do Futuro... com a tradição do passado!\n\n\ud83d\udccd Mercado de Brejos de Azeitão\n   R. Mário Viegas 1, Brejos de Azeitão\n\ud83d\udd56 Terça a Sábado, das 07h às 13h\n\ud83d\udcde 939 372 440\n\ud83c\udf10 talhoosplacidos.pt\n\n\u2705 Agora também pode fazer encomendas online!\nEscolha os seus produtos no nosso site, indique as quantidades e envie a encomenda diretamente por WhatsApp. Simples e rápido.\n\n\ud83d\udc49 talhoosplacidos.pt/encomendas.html\n\n#TalhoOsPlácidos #Azeitão #BrejosDeAzeitão #TalhoFamiliar #CarnesFrescas #Charcutaria #MercadoDeAzeitão #ComércioLocal #EncomendaOnline #CarneDeQualidade #Setúbal #TalhoTradicional'
+                }
+            ]
+        },
+        {
+            section: 'Páscoa',
+            items: [
+                {
+                    name: 'Post de Páscoa (Instagram / Facebook)',
+                    text: '\ud83d\udc11 A Páscoa é já este domingo!\n\nNo Talho Os Plácidos temos tudo o que precisa para a sua mesa pascal:\n\n\ud83d\udc10 Cabrito Inteiro ou Metades\n\ud83d\udc11 Borrego Inteiro, Metades ou Quartos\n\nCarne fresca, selecionada com o cuidado de sempre.\n\n\u26a0\ufe0f Não deixe para a última hora — faça já a sua encomenda para garantir o cabrito ou borrego para o almoço de Páscoa!\n\n\ud83d\udcf2 Encomende online: talhoosplacidos.pt/encomendas.html\n\ud83d\udcde Ou ligue: 939 372 440\n\n\ud83d\udccd Mercado de Brejos de Azeitão\n\ud83d\udd56 Terça a Sábado, 07h - 13h\n\nBoa Páscoa a todos! \ud83c\udf3f\n\n#Páscoa #Páscoa2026 #Cabrito #Borrego #TalhoOsPlácidos #Azeitão #BrejosDeAzeitão #MesaPascal #EncomendaPáscoa #CarnesFrescas #ComércioLocal #TalhoTradicional'
+                }
+            ]
+        },
+        {
+            section: 'Produtos',
+            items: [
+                {
+                    name: 'Template — Produto em Destaque',
+                    text: '\ud83e\udd69 [NOME DO PRODUTO] — em destaque esta semana!\n\n[Breve descrição do produto ou sugestão de preparação, 1-2 frases. Ex: "Perfeito para grelhar com um fio de azeite e flor de sal." ou "Ideal para um estufado reconfortante em família."]\n\n\ud83d\udcb0 [PREÇO] \u20ac/kg\n\nDisponível no nosso talho e para encomenda online:\n\ud83d\udc49 talhoosplacidos.pt/encomendas.html\n\n\ud83d\udccd Mercado de Brejos de Azeitão\n\ud83d\udd56 Terça a Sábado, 07h - 13h\n\n#TalhoOsPlácidos #[NomeDoProduto] #CarnesFrescas #Azeitão #BrejosDeAzeitão #ComércioLocal #[CategoriaExemplo: Novilho, Porco, Aves]'
+                }
+            ]
+        },
+        {
+            section: 'Mensagem Facebook',
+            items: [
+                {
+                    name: 'Versão A (mais curta)',
+                    text: 'Olá [nome]! Tudo bem?\n\nQueria só avisar-te que o Talho Os Plácidos já tem página no Facebook e um site novo com encomendas online.\n\nSe precisares de carnes frescas ou charcutaria, dá uma vista de olhos: talhoosplacidos.pt\n\nAbraços!'
+                },
+                {
+                    name: 'Versão B (mais completa)',
+                    text: 'Olá [nome], como estás?\n\nEstou a divulgar a nova página do Talho Os Plácidos — o nosso talho no Mercado de Brejos de Azeitão.\n\nLançámos um site novo onde podes ver todos os produtos e até fazer encomendas online por WhatsApp: talhoosplacidos.pt\n\nSe puderes seguir a página e partilhar com quem possa ter interesse, agradeço muito!\n\nUm abraço'
+                },
+                {
+                    name: 'Versão C (zona de Azeitão)',
+                    text: 'Olá [nome]! Tudo bem contigo?\n\nNão sei se já conheces, mas o Talho Os Plácidos está no novo Mercado de Brejos de Azeitão. Temos carnes frescas todos os dias, de terça a sábado, das 7h às 13h.\n\nAgora também dá para fazer encomendas pelo site: talhoosplacidos.pt\n\nSe precisares de alguma coisa, é só dizer. Abraço!'
+                }
+            ]
+        }
+    ];
+
+    function renderBwp() {
+        var panel = document.getElementById('view-bwp');
+        if (adminRole !== 'bwp') {
+            panel.textContent = 'Acesso restrito.';
+            return;
+        }
+
+        var html = '<h1 class="view-title">BlueWavePixel</h1>';
+
+        /* --- Social Media Templates --- */
+        html += '<h2 class="bwp-section-title">Templates Redes Sociais</h2>';
+
+        for (var s = 0; s < bwpTemplates.length; s++) {
+            var section = bwpTemplates[s];
+            html += '<h3 style="font-size:14px;color:var(--gray);text-transform:uppercase;letter-spacing:0.5px;margin:20px 0 10px;font-weight:600;">' + esc(section.section) + '</h3>';
+
+            for (var t = 0; t < section.items.length; t++) {
+                var tmpl = section.items[t];
+                var tmplId = 'tmpl-' + s + '-' + t;
+                html += '<div class="bwp-template-card">';
+                html += '<div class="bwp-template-header" onclick="this.classList.toggle(\'collapsed\');var b=this.nextElementSibling;b.style.display=this.classList.contains(\'collapsed\')?\'none\':\'\'">';
+                html += '<span class="template-name">' + esc(tmpl.name) + '</span>';
+                html += '<span class="chevron">&#9660;</span>';
+                html += '</div>';
+                html += '<div class="bwp-template-body">';
+                html += '<div class="bwp-template-text" id="' + tmplId + '">' + esc(tmpl.text) + '</div>';
+                html += '<button class="btn-copy" data-tmpl-id="' + tmplId + '">&#128203; Copiar</button>';
+                html += '</div>';
+                html += '</div>';
+            }
+        }
+
+        /* --- Notes / Tasks --- */
+        html += '<h2 class="bwp-section-title">Notas do Projeto</h2>';
+        html += '<div id="bwp-notes-wrap">';
+        html += '<div class="loading-spinner"><div class="spinner"></div> A carregar notas...</div>';
+        html += '</div>';
+
+        panel.innerHTML = html;
+
+        /* Load notes from API */
+        apiGet('bwp-notes', function(err, data) {
+            var wrap = document.getElementById('bwp-notes-wrap');
+            if (!wrap) return;
+            if (err) {
+                wrap.textContent = 'Erro ao carregar notas.';
+                return;
+            }
+            var notes = (data && data.notes) ? data.notes : '';
+            var updated = (data && data.updated) ? data.updated : null;
+            var metaText = updated ? 'Última gravação: ' + new Date(updated).toLocaleString('pt-PT') : 'Sem gravações anteriores';
+
+            /* Build notes UI via DOM to avoid innerHTML with user content */
+            wrap.innerHTML = '';
+            var ta = document.createElement('textarea');
+            ta.className = 'bwp-notes-area';
+            ta.id = 'bwp-notes-textarea';
+            ta.placeholder = 'Escreva aqui as notas sobre o projeto...';
+            ta.value = notes;
+            wrap.appendChild(ta);
+
+            var metaDiv = document.createElement('div');
+            metaDiv.className = 'bwp-notes-meta';
+
+            var metaSpan = document.createElement('span');
+            metaSpan.className = 'meta-text';
+            metaSpan.id = 'bwp-notes-meta';
+            metaSpan.textContent = metaText;
+            metaDiv.appendChild(metaSpan);
+
+            var saveBtn = document.createElement('button');
+            saveBtn.className = 'btn btn-primary btn-small';
+            saveBtn.id = 'btn-save-bwp-notes';
+            saveBtn.textContent = 'Guardar Notas';
+            metaDiv.appendChild(saveBtn);
+
+            wrap.appendChild(metaDiv);
+        });
+    }
+
+    function handleBwpClick(e) {
+        /* Copy button */
+        var copyBtn = e.target.closest('.btn-copy');
+        if (copyBtn) {
+            var tmplId = copyBtn.getAttribute('data-tmpl-id');
+            var el = document.getElementById(tmplId);
+            if (el) {
+                var text = el.textContent;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function() {
+                        copyBtn.textContent = '\u2713 Copiado!';
+                        copyBtn.classList.add('copied');
+                        setTimeout(function() {
+                            copyBtn.innerHTML = '&#128203; Copiar';
+                            copyBtn.classList.remove('copied');
+                        }, 2000);
+                    });
+                } else {
+                    var tmpTa = document.createElement('textarea');
+                    tmpTa.value = text;
+                    tmpTa.style.position = 'fixed';
+                    tmpTa.style.opacity = '0';
+                    document.body.appendChild(tmpTa);
+                    tmpTa.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tmpTa);
+                    copyBtn.textContent = '\u2713 Copiado!';
+                    copyBtn.classList.add('copied');
+                    setTimeout(function() {
+                        copyBtn.innerHTML = '&#128203; Copiar';
+                        copyBtn.classList.remove('copied');
+                    }, 2000);
+                }
+            }
+            return;
+        }
+
+        /* Save notes button */
+        if (e.target.id === 'btn-save-bwp-notes' || e.target.closest('#btn-save-bwp-notes')) {
+            var textarea = document.getElementById('bwp-notes-textarea');
+            if (!textarea) return;
+            var notesVal = textarea.value;
+            var btn = document.getElementById('btn-save-bwp-notes');
+            btn.disabled = true;
+            btn.textContent = 'A guardar...';
+
+            apiPost('bwp-notes', { notes: notesVal }, function(err) {
+                btn.disabled = false;
+                btn.textContent = 'Guardar Notas';
+                if (err) {
+                    showToast(typeof err === 'string' ? err : 'Erro ao guardar notas', 'error');
+                    return;
+                }
+                showToast('Notas guardadas com sucesso');
+                var meta = document.getElementById('bwp-notes-meta');
+                if (meta) meta.textContent = 'Última gravação: ' + new Date().toLocaleString('pt-PT');
+            });
+        }
     }
 
     /* ============ ONE-TIME EVENT DELEGATION ============ */
@@ -2427,6 +2761,7 @@
     document.getElementById('view-categorias').addEventListener('click', handleCategoriasClick);
     document.getElementById('view-sazonais').addEventListener('click', handleSazonaisClick);
     document.getElementById('view-relatorios').addEventListener('click', handleRelatoriosClick);
+    document.getElementById('view-bwp').addEventListener('click', handleBwpClick);
 
     /* ============ INIT ============ */
     function init() {
@@ -2436,6 +2771,7 @@
                 return;
             }
             csrfToken = data.csrf_token || '';
+            adminRole = data.role || 'admin';
             showAdmin();
         });
     }
