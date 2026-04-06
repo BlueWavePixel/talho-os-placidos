@@ -166,12 +166,12 @@
 
 | Header / Verificação | Estado |
 |----------------------|--------|
-| X-Frame-Options: DENY | ✅ |
+| X-Frame-Options: SAMEORIGIN | ✅ |
 | X-Content-Type-Options: nosniff | ✅ |
 | Referrer-Policy: strict-origin-when-cross-origin | ✅ |
-| HSTS (Strict-Transport-Security) | ⚠️ Em falta |
-| Permissions-Policy | ⚠️ Em falta |
-| Content-Security-Policy | ⚠️ Em falta |
+| HSTS (Strict-Transport-Security: max-age=31536000) | ✅ |
+| Permissions-Policy (camera, mic, geo, payment bloqueados) | ✅ |
+| Content-Security-Policy (self + Google Maps + Leaflet) | ✅ |
 | Sessões PHP: HttpOnly + Secure + SameSite=Strict | ✅ |
 | Brute-force protection (login) | ✅ |
 | CSRF tokens | ✅ |
@@ -202,11 +202,11 @@
 
 | Tarefa | Prioridade | Estado |
 |--------|------------|--------|
-| Adicionar HSTS (Strict-Transport-Security) ao .htaccess | 🔴 Alta | ⏳ Pendente |
-| Adicionar Permissions-Policy ao .htaccess | 🔴 Alta | ⏳ Pendente |
-| Adicionar Content-Security-Policy ao .htaccess | 🟡 Média | ⏳ Pendente |
+| ~~Adicionar HSTS (Strict-Transport-Security) ao .htaccess~~ | 🔴 Alta | ✅ Concluído (2026-04-06) |
+| ~~Adicionar Permissions-Policy ao .htaccess~~ | 🔴 Alta | ✅ Concluído (2026-04-06) |
+| ~~Adicionar Content-Security-Policy ao .htaccess~~ | 🟡 Média | ✅ Concluído (2026-04-06) |
 | Obter telefone e WhatsApp do cliente para CRM | 🟡 Média | ⏳ Pendente |
-| Atualizar Instagram no clientes.json (@talhoosplacidos vs @osplacidos) | 🟡 Média | ⏳ Pendente |
+| ~~Atualizar Instagram no clientes.json (@talhoosplacidos vs @osplacidos)~~ | 🟡 Média | ✅ Concluído (2026-04-06) |
 | Configurar email com domínio (geral@talhoosplacidos.pt) | 🟡 Média | ⏳ Pendente |
 | Otimização Google Business Profile | 🟢 Baixa | ⏳ Pendente |
 | Estratégia redes sociais (templates já criados) | 🟢 Baixa | ⏳ Pendente |
