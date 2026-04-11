@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de Administração — Os Plácidos</title>
+    <title>Painel de Administração · Os Plácidos</title>
     <meta name="robots" content="noindex, nofollow">
 
     <link rel="icon" type="image/png" href="assets/images/logo-black.png">    <link rel="stylesheet" href="css/fonts.css">
 
     <style>
         /* ========================================
-           ADMIN SPA — OS PLÁCIDOS
+           ADMIN SPA · OS PLÁCIDOS
            ======================================== */
 
         /* ---------- RESET & BASE ---------- */
@@ -1953,8 +1953,8 @@
         var ativo = document.getElementById('modal-prod-ativo').checked;
         var fileInput = document.getElementById('modal-prod-file');
 
-        if (!nome) { showToast('Nome obrigatorio', 'error'); return; }
-        if (!cat) { showToast('Categoria obrigatoria', 'error'); return; }
+        if (!nome) { showToast('Nome obrigatório', 'error'); return; }
+        if (!cat) { showToast('Categoria obrigatória', 'error'); return; }
 
         var payload = {
             nome: nome,
@@ -2020,7 +2020,7 @@
             html += '<button class="btn-icon btn-cat-up" data-id="' + esc(cat.id) + '"' + (i === 0 ? ' disabled' : '') + ' title="Mover para cima">&uarr;</button>';
             html += '<button class="btn-icon btn-cat-down" data-id="' + esc(cat.id) + '"' + (i === cats.length - 1 ? ' disabled' : '') + ' title="Mover para baixo">&darr;</button>';
             html += '<button class="btn-icon btn-cat-edit" data-id="' + esc(cat.id) + '" title="Editar">&#9998;</button>';
-            html += '<button class="btn-icon btn-cat-delete" data-id="' + esc(cat.id) + '" data-nome="' + esc(cat.nome) + '"' + (prodCount > 0 ? ' disabled title="Nao pode apagar categoria com produtos"' : ' title="Apagar"') + ' style="color:var(--red)">&#128465;</button>';
+            html += '<button class="btn-icon btn-cat-delete" data-id="' + esc(cat.id) + '" data-nome="' + esc(cat.nome) + '"' + (prodCount > 0 ? ' disabled title="Não pode apagar categoria com produtos"' : ' title="Apagar"') + ' style="color:var(--red)">&#128465;</button>';
             html += '</div>';
             html += '</div>';
 
@@ -2034,7 +2034,7 @@
                     html += '<span class="subcat-name">' + esc(sub.nome) + '</span>';
                     html += '<span class="badge badge-count" style="font-size:10px">' + subProdCount + '</span>';
                     html += '<button class="btn-icon btn-small btn-subcat-edit" data-cat-id="' + esc(cat.id) + '" data-subcat-id="' + esc(sub.id) + '" title="Editar">&#9998;</button>';
-                    html += '<button class="btn-icon btn-small btn-subcat-delete" data-cat-id="' + esc(cat.id) + '" data-subcat-id="' + esc(sub.id) + '" data-nome="' + esc(sub.nome) + '"' + (subProdCount > 0 ? ' disabled title="Nao pode apagar subcategoria com produtos"' : ' title="Apagar"') + ' style="color:var(--red);font-size:11px">&#128465;</button>';
+                    html += '<button class="btn-icon btn-small btn-subcat-delete" data-cat-id="' + esc(cat.id) + '" data-subcat-id="' + esc(sub.id) + '" data-nome="' + esc(sub.nome) + '"' + (subProdCount > 0 ? ' disabled title="Não pode apagar subcategoria com produtos"' : ' title="Apagar"') + ' style="color:var(--red);font-size:11px">&#128465;</button>';
                     html += '</div>';
                 }
             }
@@ -2134,7 +2134,7 @@
             var emoji = document.getElementById('modal-cat-emoji').value.trim();
             var sazonal = document.getElementById('modal-cat-sazonal').checked;
 
-            if (!nome) { showToast('Nome obrigatorio', 'error'); return; }
+            if (!nome) { showToast('Nome obrigatório', 'error'); return; }
 
             var payload = { nome: nome, emoji: emoji, sazonal: sazonal };
             if (cat) {
@@ -2170,7 +2170,7 @@
 
         openModal(title, html, function() {
             var nome = document.getElementById('modal-subcat-nome').value.trim();
-            if (!nome) { showToast('Nome obrigatorio', 'error'); return; }
+            if (!nome) { showToast('Nome obrigatório', 'error'); return; }
 
             var subcats = (cat.subcategorias || []).slice();
 
@@ -2277,7 +2277,7 @@
             html += '<span class="cat-emoji">' + esc(cat.emoji) + '</span>';
             html += '<span class="cat-name">' + esc(cat.nome) + '</span>';
             html += '<div class="toggle-wrap">';
-            html += '<span class="toggle-label">Visivel no catalogo</span>';
+            html += '<span class="toggle-label">Visível no catálogo</span>';
             html += '<label class="toggle"><input type="checkbox" class="toggle-visivel" data-id="' + esc(cat.id) + '"' + (cat.visivel ? ' checked' : '') + '><span class="toggle-slider"></span></label>';
             html += '</div>';
             html += '</div>';
@@ -2356,7 +2356,7 @@
                     toggleInput.checked = !visivel;
                     return;
                 }
-                showToast(visivel ? 'Categoria visivel' : 'Categoria oculta', 'success');
+                showToast(visivel ? 'Categoria visível' : 'Categoria oculta', 'success');
                 loadAdminData(function() {}); // silent refresh
             });
             return;
@@ -2581,7 +2581,7 @@
             items: [
                 {
                     name: 'Post de Páscoa (Instagram / Facebook)',
-                    text: '\ud83d\udc11 A Páscoa é já este domingo!\n\nNo Talho Os Plácidos temos tudo o que precisa para a sua mesa pascal:\n\n\ud83d\udc10 Cabrito Inteiro ou Metades\n\ud83d\udc11 Borrego Inteiro, Metades ou Quartos\n\nCarne fresca, selecionada com o cuidado de sempre.\n\n\u26a0\ufe0f Não deixe para a última hora — faça já a sua encomenda para garantir o cabrito ou borrego para o almoço de Páscoa!\n\n\ud83d\udcf2 Encomende online: talhoosplacidos.pt/encomendas.html\n\ud83d\udcde Ou ligue: 939 372 440\n\n\ud83d\udccd Mercado de Brejos de Azeitão\n\ud83d\udd56 Terça a Sábado, 07h - 13h\n\nBoa Páscoa a todos! \ud83c\udf3f\n\n#Páscoa #Páscoa2026 #Cabrito #Borrego #TalhoOsPlácidos #Azeitão #BrejosDeAzeitão #MesaPascal #EncomendaPáscoa #CarnesFrescas #ComércioLocal #TalhoTradicional'
+                    text: '\ud83d\udc11 A Páscoa é já este domingo!\n\nNo Talho Os Plácidos temos tudo o que precisa para a sua mesa pascal:\n\n\ud83d\udc10 Cabrito Inteiro ou Metades\n\ud83d\udc11 Borrego Inteiro, Metades ou Quartos\n\nCarne fresca, selecionada com o cuidado de sempre.\n\n\u26a0\ufe0f Não deixe para a última hora, faça já a sua encomenda para garantir o cabrito ou borrego para o almoço de Páscoa!\n\n\ud83d\udcf2 Encomende online: talhoosplacidos.pt/encomendas.html\n\ud83d\udcde Ou ligue: 939 372 440\n\n\ud83d\udccd Mercado de Brejos de Azeitão\n\ud83d\udd56 Terça a Sábado, 07h - 13h\n\nBoa Páscoa a todos! \ud83c\udf3f\n\n#Páscoa #Páscoa2026 #Cabrito #Borrego #TalhoOsPlácidos #Azeitão #BrejosDeAzeitão #MesaPascal #EncomendaPáscoa #CarnesFrescas #ComércioLocal #TalhoTradicional'
                 }
             ]
         },
@@ -2589,8 +2589,8 @@
             section: 'Produtos',
             items: [
                 {
-                    name: 'Template — Produto em Destaque',
-                    text: '\ud83e\udd69 [NOME DO PRODUTO] — em destaque esta semana!\n\n[Breve descrição do produto ou sugestão de preparação, 1-2 frases. Ex: "Perfeito para grelhar com um fio de azeite e flor de sal." ou "Ideal para um estufado reconfortante em família."]\n\n\ud83d\udcb0 [PREÇO] \u20ac/kg\n\nDisponível no nosso talho e para encomenda online:\n\ud83d\udc49 talhoosplacidos.pt/encomendas.html\n\n\ud83d\udccd Mercado de Brejos de Azeitão\n\ud83d\udd56 Terça a Sábado, 07h - 13h\n\n#TalhoOsPlácidos #[NomeDoProduto] #CarnesFrescas #Azeitão #BrejosDeAzeitão #ComércioLocal #[CategoriaExemplo: Novilho, Porco, Aves]'
+                    name: 'Template: Produto em Destaque',
+                    text: '\ud83e\udd69 [NOME DO PRODUTO], em destaque esta semana!\n\n[Breve descrição do produto ou sugestão de preparação, 1-2 frases. Ex: "Perfeito para grelhar com um fio de azeite e flor de sal." ou "Ideal para um estufado reconfortante em família."]\n\n\ud83d\udcb0 [PREÇO] \u20ac/kg\n\nDisponível no nosso talho e para encomenda online:\n\ud83d\udc49 talhoosplacidos.pt/encomendas.html\n\n\ud83d\udccd Mercado de Brejos de Azeitão\n\ud83d\udd56 Terça a Sábado, 07h - 13h\n\n#TalhoOsPlácidos #[NomeDoProduto] #CarnesFrescas #Azeitão #BrejosDeAzeitão #ComércioLocal #[CategoriaExemplo: Novilho, Porco, Aves]'
                 }
             ]
         },
@@ -2603,7 +2603,7 @@
                 },
                 {
                     name: 'Versão B (mais completa)',
-                    text: 'Olá [nome], como estás?\n\nEstou a divulgar a nova página do Talho Os Plácidos — o nosso talho no Mercado de Brejos de Azeitão.\n\nLançámos um site novo onde podes ver todos os produtos e até fazer encomendas online por WhatsApp: talhoosplacidos.pt\n\nSe puderes seguir a página e partilhar com quem possa ter interesse, agradeço muito!\n\nUm abraço'
+                    text: 'Olá [nome], como estás?\n\nEstou a divulgar a nova página do Talho Os Plácidos, o nosso talho no Mercado de Brejos de Azeitão.\n\nLançámos um site novo onde podes ver todos os produtos e até fazer encomendas online por WhatsApp: talhoosplacidos.pt\n\nSe puderes seguir a página e partilhar com quem possa ter interesse, agradeço muito!\n\nUm abraço'
                 },
                 {
                     name: 'Versão C (zona de Azeitão)',
