@@ -1284,7 +1284,7 @@
         <nav class="sidebar" id="sidebar">
             <div class="sidebar-item active" data-view="precos">
                 <span class="icon">&#128176;</span>
-                <span>Precos</span>
+                <span>Preços</span>
             </div>
             <div class="sidebar-item" data-view="produtos">
                 <span class="icon">&#128230;</span>
@@ -1593,7 +1593,7 @@
         if (!adminData) { panel.innerHTML = '<div class="loading-spinner"><div class="spinner"></div> A carregar...</div>'; return; }
 
         var cats = getCategoriesSorted();
-        var html = '<h1 class="view-title">Precos</h1>';
+        var html = '<h1 class="view-title">Preços</h1>';
 
         for (var i = 0; i < cats.length; i++) {
             var cat = cats[i];
@@ -1640,7 +1640,7 @@
             html += '</div></div>';
         }
 
-        html += '<div class="save-bar"><button class="btn btn-primary" id="btn-save-precos">Guardar Precos</button></div>';
+        html += '<div class="save-bar"><button class="btn btn-primary" id="btn-save-precos">Guardar Preços</button></div>';
         panel.innerHTML = html;
     }
 
@@ -1656,7 +1656,7 @@
         }
         apiPost('guardar-precos', data, function(err, res) {
             if (err) { showToast(err, 'error'); return; }
-            showToast('Precos guardados com sucesso!', 'success');
+            showToast('Preços guardados com sucesso!', 'success');
             loadAdminData(renderCurrentView);
         });
     }
