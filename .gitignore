@@ -15,5 +15,12 @@ multimedia/**/Imagem com Logo.png
 site/produtos.backup.json
 site/login_attempts.json
 
+# Dados geridos pelo admin (NUNCA committar — descarregados do servidor para backup local)
+site/data/pageviews.json
+site/data/bwp-notes.json
+site/data/.rate-limits.json
+site/data/clientes.json.SERVER-BACKUP
+site/data/*.SERVER-BACKUP
+
 # Dependências
 node_modules/

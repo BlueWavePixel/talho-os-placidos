@@ -32,11 +32,21 @@ const DATA_FILES = [
   "data/encomendas.json",
   "data/clientes.json",
   "data/analytics.json",
+  "data/pageviews.json",
+  "data/bwp-notes.json",
 ];
 
-// Diretórios de DADOS — imagens carregadas pelo admin
+// Diretórios de DADOS — imagens carregadas pelo admin, NUNCA sobrescrever
 const DATA_DIRS = [
   "assets/images/produtos/",
+];
+
+// Ficheiros INTERNOS — NUNCA enviar para o servidor público
+const EXCLUDE_FILES = [
+  "plano.html",            // proposta comercial confidencial BWP
+  "migrate.php",           // script de migração antigo
+  "catalogo.json",         // formato antigo (substituído por produtos.json)
+  "catalogo.legacy.json",  // formato antigo
 ];
 
 // Ficheiros de CÓDIGO — seguros para sobrescrever
@@ -129,9 +139,15 @@ async function main() {
           await client.cd(REMOTE_ROOT); // reset to root
           await uploadDir(localFullPath, remoteFullPath);
         } else {
-          // Skip data files
+          // Skip data files (geridos pelo admin)
           if (DATA_FILES.includes(relativePath)) {
             skipped.push(`${relativePath} (ficheiro de dados)`);
+            continue;
+          }
+
+          // Skip ficheiros internos que NÃO devem estar online
+          if (EXCLUDE_FILES.includes(relativePath)) {
+            skipped.push(`${relativePath} (interno, nunca enviar)`);
             continue;
           }
 

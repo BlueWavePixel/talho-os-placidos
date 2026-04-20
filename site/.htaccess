@@ -8,6 +8,16 @@
     Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; base-uri 'self'; form-action 'self'"
 </IfModule>
 
+# Bloquear acesso a ficheiros internos que nunca devem ser servidos
+<FilesMatch "^(plano\.html|migrate\.php|catalogo\.json|catalogo\.legacy\.json|deploy\.js|\.env.*|.*\.md|.*\.sh|package(-lock)?\.json)$">
+    Require all denied
+</FilesMatch>
+
+# Bloquear acesso a diretórios internos
+RedirectMatch 403 ^/\.git(/|$)
+RedirectMatch 403 ^/node_modules(/|$)
+RedirectMatch 403 ^/docs(/|$)
+
 # Upload limits
 php_value upload_max_filesize 6M
 php_value post_max_size 7M
