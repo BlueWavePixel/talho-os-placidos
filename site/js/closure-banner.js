@@ -28,13 +28,13 @@
   if (sessionStorage.getItem(DISMISS_KEY) === state) return;
 
   var DATES_V1 = [
-    { d: "Sábado, 25 de abril", t: "encerramento do Mercado Municipal (Dia da Liberdade)" },
-    { d: "Sexta, 1 de maio", t: "Dia do Trabalhador" },
-    { d: "Sábado, 2 de maio", t: "dia de descanso" }
+    { d: "Sábado, 25 de abril", t: "Encerramento do Mercado Municipal (Dia da Liberdade)" },
+    { d: "Sexta, 1 de maio", t: "Encerramento do Mercado Municipal (Dia do Trabalhador)" },
+    { d: "Sábado, 2 de maio", t: "Encerramento do Talho Os Plácidos (Dia de descanso)" }
   ];
   var DATES_V2 = [
-    { d: "Sexta, 1 de maio", t: "Dia do Trabalhador" },
-    { d: "Sábado, 2 de maio", t: "dia de descanso" }
+    { d: "Sexta, 1 de maio", t: "Encerramento do Mercado Municipal (Dia do Trabalhador)" },
+    { d: "Sábado, 2 de maio", t: "Encerramento do Talho Os Plácidos (Dia de descanso)" }
   ];
   var dates = state === "v1" ? DATES_V1 : DATES_V2;
 

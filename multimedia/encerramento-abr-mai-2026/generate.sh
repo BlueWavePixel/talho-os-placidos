@@ -62,11 +62,11 @@ convert _bg_feed.jpg \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 44 -gravity north -annotate +0+320 "INFORMAÇÃO AOS CLIENTES" \
   -font "$FONT_REG"  -fill "$WHITE" -pointsize 26 -annotate +0+395 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 30 -annotate +0+470 "Sábado, 25 de abril" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 22 -annotate +0+515 "Dia da Liberdade - encerramento do Mercado Municipal" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 20 -annotate +0+515 "Encerramento do Mercado Municipal (Dia da Liberdade)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 30 -annotate +0+580 "Sexta, 1 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 22 -annotate +0+625 "Dia do Trabalhador" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 20 -annotate +0+625 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 30 -annotate +0+690 "Sábado, 2 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 22 -annotate +0+735 "Dia de descanso" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 20 -annotate +0+735 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
   -font "$FONT_IT"   -fill "$GRAY"  -pointsize 21 -gravity south \
     -annotate +0+95 "Obrigado pela compreensão." \
     -annotate +0+65 "Contamos consigo no regresso!" \
@@ -77,9 +77,9 @@ convert _bg_feed.jpg \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 44 -gravity north -annotate +0+360 "INFORMAÇÃO AOS CLIENTES" \
   -font "$FONT_REG"  -fill "$WHITE" -pointsize 26 -annotate +0+435 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 30 -annotate +0+520 "Sexta, 1 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 22 -annotate +0+565 "Dia do Trabalhador" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 20 -annotate +0+565 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 30 -annotate +0+635 "Sábado, 2 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 22 -annotate +0+680 "Dia de descanso" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 20 -annotate +0+680 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
   -font "$FONT_IT"   -fill "$GRAY"  -pointsize 21 -gravity south \
     -annotate +0+95 "Obrigado pela compreensão." \
     -annotate +0+65 "Contamos consigo no regresso!" \
@@ -92,11 +92,11 @@ convert _bg_story.jpg \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 60 -gravity north -annotate +0+480 "INFORMAÇÃO AOS CLIENTES" \
   -font "$FONT_REG"  -fill "$WHITE" -pointsize 36 -annotate +0+580 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 40 -annotate +0+720 "Sábado, 25 de abril" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 30 -annotate +0+785 "Dia da Liberdade - encerramento do Mercado" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 26 -annotate +0+785 "Encerramento do Mercado Municipal (Dia da Liberdade)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 40 -annotate +0+900 "Sexta, 1 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 30 -annotate +0+965 "Dia do Trabalhador" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 26 -annotate +0+965 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 40 -annotate +0+1080 "Sábado, 2 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 30 -annotate +0+1145 "Dia de descanso" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 26 -annotate +0+1145 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
   -font "$FONT_IT"   -fill "$GRAY"  -pointsize 28 -gravity south \
     -annotate +0+240 "Obrigado pela compreensão." \
     -annotate +0+195 "Contamos consigo no regresso!" \
@@ -107,9 +107,9 @@ convert _bg_story.jpg \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 60 -gravity north -annotate +0+540 "INFORMAÇÃO AOS CLIENTES" \
   -font "$FONT_REG"  -fill "$WHITE" -pointsize 36 -annotate +0+640 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 40 -annotate +0+800 "Sexta, 1 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 30 -annotate +0+865 "Dia do Trabalhador" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 26 -annotate +0+865 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 40 -annotate +0+970 "Sábado, 2 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 30 -annotate +0+1035 "Dia de descanso" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 26 -annotate +0+1035 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
   -font "$FONT_IT"   -fill "$GRAY"  -pointsize 28 -gravity south \
     -annotate +0+240 "Obrigado pela compreensão." \
     -annotate +0+195 "Contamos consigo no regresso!" \
@@ -122,11 +122,11 @@ convert _bg_a4.jpg \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 110 -gravity north -annotate +540+730 "INFORMAÇÃO AOS CLIENTES" \
   -font "$FONT_REG"  -fill "$WHITE" -pointsize 54 -annotate +540+890 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 72 -annotate +540+1050 "Sábado, 25 de abril" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 46 -annotate +540+1160 "Dia da Liberdade - encerramento do Mercado Municipal" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 40 -annotate +540+1160 "Encerramento do Mercado Municipal (Dia da Liberdade)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 72 -annotate +540+1280 "Sexta, 1 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 46 -annotate +540+1390 "Dia do Trabalhador" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 40 -annotate +540+1390 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 72 -annotate +540+1510 "Sábado, 2 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 46 -annotate +540+1620 "Dia de descanso" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 40 -annotate +540+1620 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
   -font "$FONT_REG"  -fill "$GRAY"  -pointsize 42 -gravity north \
     -annotate +540+1750 "Obrigado pela compreensão. Contamos consigo no regresso!" \
   _a4_v1.jpg
@@ -137,9 +137,9 @@ convert _bg_a4.jpg \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 110 -gravity north -annotate +540+800 "INFORMAÇÃO AOS CLIENTES" \
   -font "$FONT_REG"  -fill "$WHITE" -pointsize 54 -annotate +540+960 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 72 -annotate +540+1140 "Sexta, 1 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 46 -annotate +540+1250 "Dia do Trabalhador" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 40 -annotate +540+1250 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 72 -annotate +540+1390 "Sábado, 2 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 46 -annotate +540+1500 "Dia de descanso" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 40 -annotate +540+1500 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
   -font "$FONT_REG"  -fill "$GRAY"  -pointsize 42 -gravity north \
     -annotate +540+1680 "Obrigado pela compreensão. Contamos consigo no regresso!" \
   _a4_v2.jpg
