@@ -56,6 +56,7 @@
     ".cls-box-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}" +
     ".cls-box-icon{width:44px;height:44px;background:#8B1A1A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:2px solid #FFC857}" +
     ".cls-box-title{font-size:20px;font-weight:700;color:#FFC857;margin:0;letter-spacing:.3px}" +
+    ".cls-box-tagline{font-size:12px;font-style:italic;color:#c8d0d8;margin:2px 0 0;letter-spacing:.2px}" +
     ".cls-box-intro{font-size:15px;line-height:1.55;margin:0 0 14px;color:#e8e8e8}" +
     ".cls-box-intro strong{color:#FFC857;font-weight:700}" +
     ".cls-box-list{list-style:none;padding:0;margin:0 0 16px}" +
@@ -134,11 +135,17 @@
     bIcon.className = "cls-box-icon";
     bIcon.setAttribute("aria-hidden", "true");
     bIcon.textContent = "\u26A0\uFE0F";
+    var titleWrap = document.createElement("div");
     var title = document.createElement("h2");
     title.className = "cls-box-title";
     title.textContent = "Informação aos clientes";
+    var tagline = document.createElement("p");
+    tagline.className = "cls-box-tagline";
+    tagline.textContent = "Um Talho do Futuro... Com a tradição do passado!";
+    titleWrap.appendChild(title);
+    titleWrap.appendChild(tagline);
     header.appendChild(bIcon);
-    header.appendChild(title);
+    header.appendChild(titleWrap);
 
     var intro = document.createElement("p");
     intro.className = "cls-box-intro";

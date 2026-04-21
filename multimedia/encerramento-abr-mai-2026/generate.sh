@@ -7,12 +7,13 @@ MM=".."
 
 FONT_BOLD="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT_REG="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-FONT_IT="/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"
+FONT_IT="/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf"
 
 GOLD="#FFC857"
 WHITE="#ffffff"
 OFFWHITE="#e8e8e8"
 GRAY="#c8d0d8"
+TAGLINE="Um Talho do Futuro... Com a tradição do passado!"
 
 echo "[1/3] Backgrounds..."
 convert "$MM/Base_wide.jpg" -resize 1080x -gravity north -crop 1080x1080+0+0 +repage _bg_feed.jpg
@@ -59,14 +60,15 @@ echo "[2/3] IG Feed (1080x1080)..."
 
 # --- FEED v1 (3 datas) ---
 convert _bg_feed.jpg \
-  -font "$FONT_BOLD" -fill "$GOLD" -pointsize 44 -gravity north -annotate +0+320 "INFORMAÇÃO AOS CLIENTES" \
-  -font "$FONT_REG"  -fill "$WHITE" -pointsize 26 -annotate +0+395 "Estaremos encerrados nos seguintes dias:" \
+  -font "$FONT_IT"   -fill "$OFFWHITE" -pointsize 18 -gravity north -annotate +0+285 "$TAGLINE" \
+  -font "$FONT_BOLD" -fill "$GOLD" -pointsize 34 -annotate +0+320 "INFORMAÇÃO AOS CLIENTES" \
+  -font "$FONT_REG"  -fill "$WHITE" -pointsize 20 -annotate +0+395 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 30 -annotate +0+470 "Sábado, 25 de abril" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 20 -annotate +0+515 "Encerramento do Mercado Municipal (Dia da Liberdade)" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 16 -annotate +0+515 "Encerramento do Mercado Municipal (Dia da Liberdade)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 30 -annotate +0+580 "Sexta, 1 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 20 -annotate +0+625 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 16 -annotate +0+625 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 30 -annotate +0+690 "Sábado, 2 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 20 -annotate +0+735 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 16 -annotate +0+735 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
   -font "$FONT_IT"   -fill "$GRAY"  -pointsize 21 -gravity south \
     -annotate +0+95 "Obrigado pela compreensão." \
     -annotate +0+65 "Contamos consigo no regresso!" \
@@ -74,12 +76,13 @@ convert _bg_feed.jpg \
 
 # --- FEED v2 (2 datas) ---
 convert _bg_feed.jpg \
-  -font "$FONT_BOLD" -fill "$GOLD" -pointsize 44 -gravity north -annotate +0+360 "INFORMAÇÃO AOS CLIENTES" \
-  -font "$FONT_REG"  -fill "$WHITE" -pointsize 26 -annotate +0+435 "Estaremos encerrados nos seguintes dias:" \
+  -font "$FONT_IT"   -fill "$OFFWHITE" -pointsize 18 -gravity north -annotate +0+325 "$TAGLINE" \
+  -font "$FONT_BOLD" -fill "$GOLD" -pointsize 34 -annotate +0+360 "INFORMAÇÃO AOS CLIENTES" \
+  -font "$FONT_REG"  -fill "$WHITE" -pointsize 20 -annotate +0+435 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 30 -annotate +0+520 "Sexta, 1 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 20 -annotate +0+565 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 16 -annotate +0+565 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 30 -annotate +0+635 "Sábado, 2 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 20 -annotate +0+680 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 16 -annotate +0+680 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
   -font "$FONT_IT"   -fill "$GRAY"  -pointsize 21 -gravity south \
     -annotate +0+95 "Obrigado pela compreensão." \
     -annotate +0+65 "Contamos consigo no regresso!" \
@@ -89,14 +92,15 @@ echo "[3/3] IG Story (1080x1920) + A4 PDF..."
 
 # --- STORY v1 (3 datas) ---
 convert _bg_story.jpg \
-  -font "$FONT_BOLD" -fill "$GOLD" -pointsize 60 -gravity north -annotate +0+480 "INFORMAÇÃO AOS CLIENTES" \
-  -font "$FONT_REG"  -fill "$WHITE" -pointsize 36 -annotate +0+580 "Estaremos encerrados nos seguintes dias:" \
+  -font "$FONT_IT"   -fill "$OFFWHITE" -pointsize 26 -gravity north -annotate +0+430 "$TAGLINE" \
+  -font "$FONT_BOLD" -fill "$GOLD" -pointsize 46 -annotate +0+480 "INFORMAÇÃO AOS CLIENTES" \
+  -font "$FONT_REG"  -fill "$WHITE" -pointsize 28 -annotate +0+580 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 40 -annotate +0+720 "Sábado, 25 de abril" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 26 -annotate +0+785 "Encerramento do Mercado Municipal (Dia da Liberdade)" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 22 -annotate +0+785 "Encerramento do Mercado Municipal (Dia da Liberdade)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 40 -annotate +0+900 "Sexta, 1 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 26 -annotate +0+965 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 22 -annotate +0+965 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 40 -annotate +0+1080 "Sábado, 2 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 26 -annotate +0+1145 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 22 -annotate +0+1145 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
   -font "$FONT_IT"   -fill "$GRAY"  -pointsize 28 -gravity south \
     -annotate +0+240 "Obrigado pela compreensão." \
     -annotate +0+195 "Contamos consigo no regresso!" \
@@ -104,12 +108,13 @@ convert _bg_story.jpg \
 
 # --- STORY v2 (2 datas) ---
 convert _bg_story.jpg \
-  -font "$FONT_BOLD" -fill "$GOLD" -pointsize 60 -gravity north -annotate +0+540 "INFORMAÇÃO AOS CLIENTES" \
-  -font "$FONT_REG"  -fill "$WHITE" -pointsize 36 -annotate +0+640 "Estaremos encerrados nos seguintes dias:" \
+  -font "$FONT_IT"   -fill "$OFFWHITE" -pointsize 26 -gravity north -annotate +0+490 "$TAGLINE" \
+  -font "$FONT_BOLD" -fill "$GOLD" -pointsize 46 -annotate +0+540 "INFORMAÇÃO AOS CLIENTES" \
+  -font "$FONT_REG"  -fill "$WHITE" -pointsize 28 -annotate +0+640 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 40 -annotate +0+800 "Sexta, 1 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 26 -annotate +0+865 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 22 -annotate +0+865 "Encerramento do Mercado Municipal (Dia do Trabalhador)" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 40 -annotate +0+970 "Sábado, 2 de maio" \
-  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 26 -annotate +0+1035 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
+  -font "$FONT_REG"  -fill "$OFFWHITE" -pointsize 22 -annotate +0+1035 "Encerramento do Talho Os Plácidos (Dia de descanso)" \
   -font "$FONT_IT"   -fill "$GRAY"  -pointsize 28 -gravity south \
     -annotate +0+240 "Obrigado pela compreensão." \
     -annotate +0+195 "Contamos consigo no regresso!" \
@@ -119,6 +124,7 @@ convert _bg_story.jpg \
 # Logo ocupa left até ~x=700. Texto à direita do logo.
 # Área de texto: x=800..3400, y=700..1850
 convert _bg_a4.jpg \
+  -font "$FONT_IT" -fill "$OFFWHITE" -pointsize 30 -gravity northwest -annotate +80+1060 "$TAGLINE" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 110 -gravity north -annotate +540+730 "INFORMAÇÃO AOS CLIENTES" \
   -font "$FONT_REG"  -fill "$WHITE" -pointsize 54 -annotate +540+890 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 72 -annotate +540+1050 "Sábado, 25 de abril" \
@@ -134,6 +140,7 @@ convert _a4_v1.jpg -density 300 -units PixelsPerInch a4_v1_3datas.pdf
 
 # --- A4 landscape v2 ---
 convert _bg_a4.jpg \
+  -font "$FONT_IT" -fill "$OFFWHITE" -pointsize 30 -gravity northwest -annotate +80+1060 "$TAGLINE" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 110 -gravity north -annotate +540+800 "INFORMAÇÃO AOS CLIENTES" \
   -font "$FONT_REG"  -fill "$WHITE" -pointsize 54 -annotate +540+960 "Estaremos encerrados nos seguintes dias:" \
   -font "$FONT_BOLD" -fill "$GOLD" -pointsize 72 -annotate +540+1140 "Sexta, 1 de maio" \
