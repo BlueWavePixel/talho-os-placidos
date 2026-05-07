@@ -1,0 +1,38 @@
+{
+  "name": "Os Plácidos Talho",
+  "tagline": "O Talho do futuro… Com a tradição do passado",
+  "short_tagline": "Tradição & Futuro",
+  "primary": "#A30000",
+  "secondary": "#1A1A1A",
+  "accent": "#B8860B",
+  "text_dark": "#1A1A1A",
+  "text_light": "#FFFFFF",
+  "neutral_warm": "#4A3520",
+  "logo_white": "multimedia/Logo_e_frase_white.png",
+  "logo_dark": "multimedia/Logo_e_frase_black.png",
+  "logo_icon_white": "multimedia/Talho-OsPlácidos-White.png",
+  "moldura": "multimedia/Moldura-Talho-OsPlácidos.png",
+  "font_heading": "Bebas Neue",
+  "font_body": "Inter",
+  "instagram": "@talhoosplacidos",
+  "facebook": "facebook.com/talhoosplacidos",
+  "website": "talhoosplacidos.pt",
+  "voice": "Tradição artesanal portuguesa com toque moderno. Confiança, qualidade premium, ligação local. Tom próximo, sem ser informal demais.",
+  "background_style": "dark",
+  "color_strategy": {
+    "post_bg_gradient": ["#1A1A1A", "#3A0808"],
+    "story_bg_gradient": ["#A30000", "#1A1A1A"],
+    "promotional_bg": "#A30000",
+    "educational_bg": "#1A1A1A",
+    "bts_bg": "#4A3520",
+    "sazonal_bg": "varies (Natal #1B5E20, Páscoa #B8860B, Verão #FF8F00)"
+  },
+  "design_notes": [
+    "Hooks sempre em #FFFFFF sobre fundos escuros",
+    "Accent dourado #B8860B reservado para CTA, hashtags, ou data",
+    "Logo branco usado em 95% dos casos (fundos sempre escuros)",
+    "Manter estética 'talho artesanal' — não fugir para genérico minimal",
+    "Imagens de carne podem aparecer como overlay sutil (opacity 0.3) em posts educativos",
+    "CTA típico: 'Reserva a tua peça' ou 'Encomenda já' em dourado"
+  ]
+}
