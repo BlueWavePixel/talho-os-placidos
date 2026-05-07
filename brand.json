@@ -19,6 +19,9 @@
   "facebook": "facebook.com/talhoosplacidos",
   "website": "talhoosplacidos.pt",
   "voice": "Tradição artesanal portuguesa com toque moderno. Confiança, qualidade premium, ligação local. Tom próximo, sem ser informal demais.",
+  "background_post": "multimedia/Base_wide.jpg",
+  "background_story": "multimedia/Base.jpg",
+  "bg_overlay": 0.62,
   "background_style": "dark",
   "color_strategy": {
     "post_bg_gradient": ["#1A1A1A", "#3A0808"],
