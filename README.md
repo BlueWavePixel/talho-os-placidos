@@ -7,7 +7,7 @@ Website do cliente Talho Os Plácidos.
 | **Cliente** | Talho Os Plácidos |
 | **Stack** | HTML estático |
 | **Deploy** | Cloudflare Pages |
-| **Domínio** | — |
+| **Domínio** | talhoosplacidos.pt |
 
 ---
 
