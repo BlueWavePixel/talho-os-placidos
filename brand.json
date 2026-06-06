@@ -9,6 +9,8 @@
   "text_light": "#FFFFFF",
   "neutral_warm": "#4A3520",
   "logo_white": "multimedia/Talho-OsPlácidos-WhiteTransp.png",
+  "logo_height_post": 120,
+  "logo_height_story": 140,
   "logo_dark": "multimedia/Talho-OsPlácidos-Transp.png",
   "logo_icon_dark": "multimedia/Talho-OsPlácidos-Transp.png",
   "logo_with_tagline_dark": "multimedia/Talho-OsPlácidos-Transp-Tagline.png",
