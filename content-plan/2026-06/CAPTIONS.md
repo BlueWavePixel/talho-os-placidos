@@ -16,7 +16,7 @@ Imagens em `images-png/` (PNG) ou `images/` (WebP).
 ```
 Junho é o mês em que a grelha volta a mandar. E nós estamos prontos.
 
-Picanha, costoletas de novilho, entrecosto piano, pernas de frango e as espetadas com bacon: o Verão começa no balcão dos Plácidos. As pré-encomendas para Santo António (13) e São João (24) já estão abertas. Reserva a tua peça pelo WhatsApp e levanta sem filas.
+Picanha, costoletas de novilho, entrecosto piano, pernas de frango e as espetadas de peru: o Verão começa no balcão dos Plácidos. Em Azeitão e em toda a região de Setúbal, Junho é mês de arraial e de brasa acesa. As pré-encomendas para Santo António (13) e São João (24) já estão abertas. Reserva pelo WhatsApp e levanta sem filas.
 
 Encomenda já: 939 372 440 (WhatsApp)
 
@@ -42,7 +42,7 @@ Visita-nos no Mercado de Brejos · Ter-Sáb 07h-13h
 ```
 A sardinha fica para a peixaria. A bifana, é connosco.
 
-Para o Santo António temos picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas com bacon e o bife de porco das bifanas, tudo pronto para a brasa. Preparamos à medida das encomendas, por isso reserva já a tua e levanta sem fila no sábado.
+Para o Santo António temos picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas de peru e o bife de porco das bifanas, tudo pronto para a brasa. Preparamos à medida das encomendas, por isso reserva já a tua e levanta sem fila no sábado.
 
 Reserva: 939 372 440
 
@@ -68,7 +68,7 @@ Guarda este post · ingredientes connosco
 ```
 Atrás de cada peça de carne, está o Vitor.
 
-É o Vitor que prepara, todos os dias, as espetadas com bacon, o lombo recheado, os hambúrgueres e os popietes. Tradição é isto: mãos que sabem o que fazem. Vem conhecer o Vitor no Mercado de Brejos.
+É o Vitor que prepara, todos os dias, as espetadas de peru, o lombo recheado, os hambúrgueres e os popietes. Tradição é isto: mãos que sabem o que fazem. Vem conhecer o Vitor no Mercado de Brejos.
 
 Conhece-nos · Ter-Sáb 07h-13h
 
@@ -81,7 +81,7 @@ Conhece-nos · Ter-Sáb 07h-13h
 ```
 Amanhã é São João. Picanha, costoletas, entrecosto piano: quem é que resiste?
 
-Para o São João temos picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas com bacon e as bifanas. Hoje (terça) ou amanhã cedinho é a tua janela para garantir. Reserva pelo WhatsApp e evita a fila.
+Para o São João temos picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas de peru e as bifanas. Hoje (terça) ou amanhã cedinho é a tua janela para garantir. Reserva pelo WhatsApp e evita a fila.
 
 Reserva: 939 372 440
 
@@ -101,17 +101,17 @@ Guarda e partilha com quem precisa
 #DicasDeTalho #ConservacaoDeCarne #SegurancaAlimentar #OsPlacidos #Azeitao #TalhoTradicional #Verao #BrejosDeAzeitao
 ```
 
-### 27/06 (Sábado) · Os cortes da semana
+### 27/06 (Sábado) · São Pedro, o santo de Setúbal
 `08-post-IG.webp` · tipo: produtos
 
 ```
-Fim de semana de grelha? Estes são os cortes que recomendamos.
+Segunda é São Pedro, o santo de Setúbal. Garante a carne para o arraial.
 
-Picanha, costoletas de novilho, entrecosto piano e pernas de frango: os quatro cortes que mandam no churrasco desta época, todos prontos para a brasa. Diz-nos o que vais grelhar e ajudamos-te a escolher a peça certa. O talho fecha hoje às 13h e só reabre na terça.
+São Pedro encerra os Santos Populares e em Setúbal é dia grande. Como fechamos à segunda, é este fim de semana que garantes os cortes para a brasa: picanha, costoletas de novilho, entrecosto piano e pernas de frango. O talho fecha hoje às 13h e só reabre na terça.
 
 Passa cá antes das 13h · 939 372 440
 
-#OsPlacidos #Churrasco #CarneDeQualidade #Azeitao #TalhoTradicional #BrejosDeAzeitao #Espetadas
+#SaoPedro #SantosPopulares #Setubal #Azeitao #OsPlacidos #TalhoTradicional #BrejosDeAzeitao
 ```
 
 ---
@@ -124,7 +124,7 @@ Passa cá antes das 13h · 939 372 440
 ```
 Pronto para o Santo António? Nós já estamos.
 
-Bifanas, espetadas com bacon e o balcão a abarrotar. Vem viver o Santo António connosco.
+Bifanas, espetadas de peru e o balcão a abarrotar. Vem viver o Santo António connosco.
 
 É hoje, vem buscar as tuas
 
@@ -194,7 +194,7 @@ Aberto até às 13h
 ### 16/06 (Terça) · Fresco do dia
 `07-story-IG.webp` · tipo: bts
 
-> Hoje no balcão: picanha, costoletas de novilho, pernas de frango e espetadas com bacon.
+> Hoje no balcão: picanha, costoletas de novilho, pernas de frango e espetadas de peru.
 
 ### 17/06 (Quarta) · Enquete do dia
 `08-story-IG.webp` · tipo: educativo
@@ -241,7 +241,7 @@ Cross-post adaptado: copy mais longa, 1-3 hashtags. Publicar manualmente.
 `09-post-FB.webp` · tipo: promocional
 
 ```
-Junho chegou ao Mercado de Brejos e com ele a época da grelha. Já estamos a preparar tudo para os Santos Populares: picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas com bacon. As pré-encomendas para Santo António (13) e São João (24) já estão abertas, basta enviar mensagem para 939 372 440 (WhatsApp). Aberto de Terça a Sábado, 07h-13h, e também no feriado de dia 10.
+Junho chegou ao Mercado de Brejos e com ele a época da grelha. Já estamos a preparar tudo para os Santos Populares: picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas de peru. As pré-encomendas para Santo António (13) e São João (24) já estão abertas, basta enviar mensagem para 939 372 440 (WhatsApp). Aberto de Terça a Sábado, 07h-13h, e também no feriado de dia 10.
 
 Mensagem 939 372 440
 ```
@@ -250,7 +250,7 @@ Mensagem 939 372 440
 `10-post-FB.webp` · tipo: promocional
 
 ```
-Amanhã é Santo António. Temos picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas com bacon prontas para a brasa, em quantidade preparada à medida das encomendas. Reserva pelo WhatsApp (939 372 440) ou passa cá no sábado antes das 13h. O Mercado de Brejos é já ao lado de quem mora em Azeitão, Vila Nogueira ou Quinta do Conde.
+Amanhã é Santo António. Temos picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas de peru prontas para a brasa, em quantidade preparada à medida das encomendas. Reserva pelo WhatsApp (939 372 440) ou passa cá no sábado antes das 13h. O Mercado de Brejos é já ao lado de quem mora em Azeitão, Vila Nogueira ou Quinta do Conde.
 
 Mensagem agora
 ```
@@ -259,7 +259,7 @@ Mensagem agora
 `11-post-FB.webp` · tipo: bts
 
 ```
-É o Vitor que está atrás do balcão, todos os dias, no Mercado de Brejos. Tradição é isto: mãos que sabem o que fazem. As espetadas com bacon, o lombo recheado e os hambúrgueres são preparados aqui. Passa cá e conhece quem prepara a carne que levas para casa. E para o fim de semana de Verão? Picanha, costoletas de novilho, entrecosto piano e pernas de frango prontos para a brasa.
+É o Vitor que está atrás do balcão, todos os dias, no Mercado de Brejos. Tradição é isto: mãos que sabem o que fazem. As espetadas de peru, o lombo recheado e os hambúrgueres são preparados aqui. Passa cá e conhece quem prepara a carne que levas para casa. E para o fim de semana de Verão? Picanha, costoletas de novilho, entrecosto piano e pernas de frango prontos para a brasa.
 
 Visita-nos · Ter-Sáb 07h-13h
 ```
@@ -268,7 +268,7 @@ Visita-nos · Ter-Sáb 07h-13h
 `12-post-FB.webp` · tipo: promocional
 
 ```
-Amanhã é São João: picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas com bacon e as bifanas. Pré-encomendas hoje pelo WhatsApp (939 372 440) ou quarta cedinho. Estamos abertos até às 13h. E para o resto do Verão, a grelha não pára, passa pelo Mercado de Brejos.
+Amanhã é São João: picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas de peru e as bifanas. Pré-encomendas hoje pelo WhatsApp (939 372 440) ou quarta cedinho. Estamos abertos até às 13h. E para o resto do Verão, a grelha não pára, passa pelo Mercado de Brejos.
 
 939 372 440
 ```
