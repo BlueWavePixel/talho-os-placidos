@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-06-06T14:49:04.331Z",
+  "generated_at": "2026-06-06T15:26:02.252Z",
   "cliente": "Os Plácidos Talho",
   "mes": "2026-06",
   "files": [
     {
       "relpath": "posts/01-post-IG.webp",
-      "size": 70070,
+      "size": 68528,
       "rede": "instagram",
       "data": "2026-06-06",
       "dia": "Sáb",
@@ -42,7 +42,7 @@
     },
     {
       "relpath": "posts/02-post-IG.webp",
-      "size": 61892,
+      "size": 61450,
       "rede": "instagram",
       "data": "2026-06-09",
       "dia": "Ter",
@@ -107,7 +107,7 @@
     },
     {
       "relpath": "posts/03-post-IG.webp",
-      "size": 54850,
+      "size": 54160,
       "rede": "instagram",
       "data": "2026-06-12",
       "dia": "Sex",
@@ -195,7 +195,7 @@
     },
     {
       "relpath": "posts/04-post-IG.webp",
-      "size": 50712,
+      "size": 49844,
       "rede": "instagram",
       "data": "2026-06-17",
       "dia": "Qua",
@@ -246,7 +246,7 @@
     },
     {
       "relpath": "posts/05-post-IG.webp",
-      "size": 36084,
+      "size": 35432,
       "rede": "instagram",
       "data": "2026-06-20",
       "dia": "Sáb",
@@ -290,7 +290,7 @@
     },
     {
       "relpath": "posts/06-post-IG.webp",
-      "size": 61172,
+      "size": 60340,
       "rede": "instagram",
       "data": "2026-06-23",
       "dia": "Ter",
@@ -363,7 +363,7 @@
     },
     {
       "relpath": "posts/07-post-IG.webp",
-      "size": 42756,
+      "size": 41952,
       "rede": "instagram",
       "data": "2026-06-26",
       "dia": "Sex",
@@ -400,7 +400,7 @@
     },
     {
       "relpath": "posts/08-post-IG.webp",
-      "size": 54744,
+      "size": 53632,
       "rede": "instagram",
       "data": "2026-06-27",
       "dia": "Sáb",
@@ -450,7 +450,7 @@
     },
     {
       "relpath": "posts/09-post-FB.webp",
-      "size": 17190,
+      "size": 17050,
       "rede": "facebook",
       "data": "2026-06-06",
       "dia": "Sáb",
@@ -464,7 +464,7 @@
     },
     {
       "relpath": "posts/10-post-FB.webp",
-      "size": 22022,
+      "size": 21388,
       "rede": "facebook",
       "data": "2026-06-12",
       "dia": "Sex",
@@ -478,7 +478,7 @@
     },
     {
       "relpath": "posts/11-post-FB.webp",
-      "size": 11252,
+      "size": 10920,
       "rede": "facebook",
       "data": "2026-06-20",
       "dia": "Sáb",
@@ -492,7 +492,7 @@
     },
     {
       "relpath": "posts/12-post-FB.webp",
-      "size": 13484,
+      "size": 13192,
       "rede": "facebook",
       "data": "2026-06-23",
       "dia": "Ter",
