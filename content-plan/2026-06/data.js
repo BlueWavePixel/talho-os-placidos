@@ -130,7 +130,7 @@ window.CONTENT = [
   {
     "relpath": "stories/04-story-IG.webp",
     "png": "stories/04-story-IG.png",
-    "size": 36088,
+    "size": 31322,
     "rede": "instagram",
     "data": "2026-06-11",
     "dia": "Qui",
@@ -169,7 +169,7 @@ window.CONTENT = [
   {
     "relpath": "stories/05-story-IG.webp",
     "png": "stories/05-story-IG.png",
-    "size": 35778,
+    "size": 30990,
     "rede": "instagram",
     "data": "2026-06-12",
     "dia": "Sex",
@@ -262,7 +262,7 @@ window.CONTENT = [
   {
     "relpath": "stories/08-story-IG.webp",
     "png": "stories/08-story-IG.png",
-    "size": 21440,
+    "size": 18020,
     "rede": "instagram",
     "data": "2026-06-17",
     "dia": "Qua",
@@ -362,7 +362,7 @@ window.CONTENT = [
   {
     "relpath": "stories/10-story-IG.webp",
     "png": "stories/10-story-IG.png",
-    "size": 29372,
+    "size": 24704,
     "rede": "instagram",
     "data": "2026-06-23",
     "dia": "Ter",

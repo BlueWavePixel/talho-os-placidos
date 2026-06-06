@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-06T16:00:13.102Z",
+  "generated_at": "2026-06-06T16:10:57.818Z",
   "cliente": "Os Plácidos Talho",
   "mes": "2026-06",
   "files": [
@@ -93,7 +93,7 @@
     },
     {
       "relpath": "stories/04-story-IG.webp",
-      "size": 36088,
+      "size": 31322,
       "rede": "instagram",
       "data": "2026-06-11",
       "dia": "Qui",
@@ -130,7 +130,7 @@
     },
     {
       "relpath": "stories/05-story-IG.webp",
-      "size": 35778,
+      "size": 30990,
       "rede": "instagram",
       "data": "2026-06-12",
       "dia": "Sex",
@@ -218,7 +218,7 @@
     },
     {
       "relpath": "stories/08-story-IG.webp",
-      "size": 21440,
+      "size": 18020,
       "rede": "instagram",
       "data": "2026-06-17",
       "dia": "Qua",
@@ -313,7 +313,7 @@
     },
     {
       "relpath": "stories/10-story-IG.webp",
-      "size": 29372,
+      "size": 24704,
       "rede": "instagram",
       "data": "2026-06-23",
       "dia": "Ter",
