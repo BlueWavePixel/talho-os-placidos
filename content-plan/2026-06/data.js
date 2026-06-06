@@ -1,20 +1,25 @@
-// Gerado a partir de manifest.json
+// Gerado a partir de manifest.json (build-gallery.mjs)
 window.STRATEGY = {
   "cliente": "Os Plácidos · Talho e Charcutaria",
   "mes_label": "Junho 2026",
   "periodo": "6 a 30 de Junho de 2026",
   "tema": "Santos Populares + arranque do churrasco de Verão",
-  "objetivo": "Gerar pré-encomendas para Santo António (13/06) e São João (24/06), e fixar na comunidade local o reflexo “Os Plácidos = churrasco do Verão”.",
+  "objetivo": "Gerar pré-encomendas para Santo António (13/06) e São João (24/06), com destaque para os cortes de churrasco da época: picanha, costoletas de novilho, entrecosto piano e pernas de frango.",
   "kpi": "Pré-encomendas por WhatsApp · 939 372 440",
   "tom": "Próximo, popular, orgulhoso da tradição",
   "redes": "Instagram @talhoosplacidos · Facebook",
-  "horario": "Ter a Sáb · 07h-13h",
+  "horario": "Ter a Sáb · 07h-13h (aberto no feriado de 10/06)",
   "volume": {
     "posts": 12,
-    "stories": 17,
+    "stories": 18,
     "reels": 4
   },
   "marcos": [
+    {
+      "data": "10/06",
+      "label": "Dia de Portugal",
+      "nota": "Quarta · talho aberto 07h-13h"
+    },
     {
       "data": "13/06",
       "label": "Santo António",
@@ -24,11 +29,6 @@ window.STRATEGY = {
       "data": "24/06",
       "label": "São João",
       "nota": "Quarta-feira"
-    },
-    {
-      "data": "10/06",
-      "label": "Dia de Portugal",
-      "nota": "Confirmar se abre"
     }
   ]
 };
@@ -36,14 +36,15 @@ window.STRATEGY = {
 window.CONTENT = [
   {
     "relpath": "posts/01-post-IG.webp",
-    "size": 59792,
+    "png": "posts/01-post-IG.png",
+    "size": 60660,
     "rede": "instagram",
     "data": "2026-06-06",
     "dia": "Sáb",
     "formato": "post",
     "tema": "Arranca a época do churrasco",
     "hook": "Junho é o mês em que a grelha volta a mandar. E nós estamos prontos.",
-    "copy": "Espetadas com bacon, entrecosto, entremeada e o bife de porco das bifanas: o Verão começa no balcão dos Plácidos. As pré-encomendas para Santo António (13) e São João (24) já estão abertas. Reserva a tua peça pelo WhatsApp e levanta sem filas.",
+    "copy": "Picanha, costoletas de novilho, entrecosto piano, pernas de frango e as espetadas com bacon: o Verão começa no balcão dos Plácidos. As pré-encomendas para Santo António (13) e São João (24) já estão abertas. Reserva a tua peça pelo WhatsApp e levanta sem filas.",
     "hashtags": [
       "#OsPlacidos",
       "#TalhoOsPlacidos",
@@ -58,21 +59,8 @@ window.CONTENT = [
     "tipo": "promocional"
   },
   {
-    "relpath": "posts/09-post-FB.webp",
-    "size": 16452,
-    "rede": "facebook",
-    "data": "2026-06-06",
-    "dia": "Sáb",
-    "formato": "post",
-    "tema": "Arranca o churrasco de Verão",
-    "hook": "",
-    "copy": "",
-    "hashtags": [],
-    "cta": "Mensagem 939 372 440",
-    "tipo": "promocional"
-  },
-  {
     "relpath": "stories/01-story-IG.webp",
+    "png": "stories/01-story-IG.png",
     "size": 22236,
     "rede": "instagram",
     "data": "2026-06-06",
@@ -87,6 +75,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/02-post-IG.webp",
+    "png": "posts/02-post-IG.png",
     "size": 60206,
     "rede": "instagram",
     "data": "2026-06-09",
@@ -110,20 +99,37 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/02-story-IG.webp",
-    "size": 22972,
+    "png": "stories/02-story-IG.png",
+    "size": 28144,
     "rede": "instagram",
     "data": "2026-06-09",
     "dia": "Ter",
     "formato": "story",
-    "tema": "Abrimos no feriado?",
-    "hook": "Amanhã, dia 10, abrimos? Fica atento aqui.",
+    "tema": "Amanhã, feriado, estamos abertos",
+    "hook": "Amanhã, dia 10, é feriado. E nós estamos cá, como sempre: 07h-13h.",
     "copy": "",
     "hashtags": [],
-    "cta": "enquete sim/não + lembrete",
+    "cta": "",
     "tipo": "bts"
   },
   {
     "relpath": "stories/03-story-IG.webp",
+    "png": "stories/03-story-IG.png",
+    "size": 41250,
+    "rede": "instagram",
+    "data": "2026-06-10",
+    "dia": "Qua",
+    "formato": "story",
+    "tema": "Dia de Portugal, talho aberto",
+    "hook": "Feriado, mas a grelha não espera. Aberto até às 13h com carne nacional para a brasa.",
+    "copy": "",
+    "hashtags": [],
+    "cta": "",
+    "tipo": "sazonal"
+  },
+  {
+    "relpath": "stories/04-story-IG.webp",
+    "png": "stories/04-story-IG.png",
     "size": 35516,
     "rede": "instagram",
     "data": "2026-06-11",
@@ -138,14 +144,15 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/03-post-IG.webp",
-    "size": 51290,
+    "png": "posts/03-post-IG.png",
+    "size": 54784,
     "rede": "instagram",
     "data": "2026-06-12",
     "dia": "Sex",
     "formato": "post",
     "tema": "Bifanas e espetadas para o Santo António",
     "hook": "A sardinha fica para a peixaria. A bifana, é connosco.",
-    "copy": "Para o Santo António temos o bife de porco das bifanas, a entremeada e as espetadas com bacon, prontas para a brasa ou para o pão. Preparamos à medida das encomendas, por isso reserva já a tua e levanta sem fila no sábado.",
+    "copy": "Para o Santo António temos picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas com bacon e o bife de porco das bifanas, tudo pronto para a brasa. Preparamos à medida das encomendas, por isso reserva já a tua e levanta sem fila no sábado.",
     "hashtags": [
       "#SantoAntonio",
       "#SantosPopulares",
@@ -160,21 +167,8 @@ window.CONTENT = [
     "tipo": "promocional"
   },
   {
-    "relpath": "posts/10-post-FB.webp",
-    "size": 21292,
-    "rede": "facebook",
-    "data": "2026-06-12",
-    "dia": "Sex",
-    "formato": "post",
-    "tema": "Bifanas e espetadas para o Santo António",
-    "hook": "",
-    "copy": "",
-    "hashtags": [],
-    "cta": "Mensagem agora",
-    "tipo": "promocional"
-  },
-  {
-    "relpath": "stories/04-story-IG.webp",
+    "relpath": "stories/05-story-IG.webp",
+    "png": "stories/05-story-IG.png",
     "size": 35162,
     "rede": "instagram",
     "data": "2026-06-12",
@@ -189,6 +183,7 @@ window.CONTENT = [
   },
   {
     "relpath": "reels/01-reel-IG.webp",
+    "png": "reels/01-reel-IG.png",
     "size": 41012,
     "rede": "instagram",
     "data": "2026-06-13",
@@ -211,7 +206,8 @@ window.CONTENT = [
     "tipo": "sazonal"
   },
   {
-    "relpath": "stories/05-story-IG.webp",
+    "relpath": "stories/06-story-IG.webp",
+    "png": "stories/06-story-IG.png",
     "size": 32100,
     "rede": "instagram",
     "data": "2026-06-13",
@@ -225,14 +221,15 @@ window.CONTENT = [
     "tipo": "promocional"
   },
   {
-    "relpath": "stories/06-story-IG.webp",
-    "size": 31168,
+    "relpath": "stories/07-story-IG.webp",
+    "png": "stories/07-story-IG.png",
+    "size": 35092,
     "rede": "instagram",
     "data": "2026-06-16",
     "dia": "Ter",
     "formato": "story",
     "tema": "Fresco do dia",
-    "hook": "Hoje no balcão: picanha fresca, espetadas com bacon e alheira de Mirandela.",
+    "hook": "Hoje no balcão: picanha, costoletas de novilho, pernas de frango e espetadas com bacon.",
     "copy": "",
     "hashtags": [],
     "cta": "",
@@ -240,14 +237,15 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/04-post-IG.webp",
-    "size": 49550,
+    "png": "posts/04-post-IG.png",
+    "size": 50644,
     "rede": "instagram",
     "data": "2026-06-17",
     "dia": "Qua",
     "formato": "post",
     "tema": "A marinada que faz a diferença",
     "hook": "5 ingredientes para a marinada que o teu vizinho vai querer copiar.",
-    "copy": "Alho, vinho branco, colorau doce, louro e um bom azeite. Esfrega bem o entrecosto (também resulta nas costoletas do lombo e na entremeada), deixa 4 horas no frio e o resto faz-se na grelha. Guarda este post para o próximo churrasco, e diz-nos como ficou.",
+    "copy": "Alho, vinho branco, colorau doce, louro e um bom azeite. Esfrega bem o entrecosto piano (também resulta nas costoletas de novilho e nas pernas de frango), deixa 4 horas no frio e o resto faz-se na grelha. Guarda este post para o próximo churrasco, e diz-nos como ficou.",
     "hashtags": [
       "#DicasDeTalho",
       "#Churrasco",
@@ -262,7 +260,8 @@ window.CONTENT = [
     "tipo": "educativo"
   },
   {
-    "relpath": "stories/07-story-IG.webp",
+    "relpath": "stories/08-story-IG.webp",
+    "png": "stories/08-story-IG.png",
     "size": 20756,
     "rede": "instagram",
     "data": "2026-06-17",
@@ -276,7 +275,8 @@ window.CONTENT = [
     "tipo": "educativo"
   },
   {
-    "relpath": "stories/08-story-IG.webp",
+    "relpath": "stories/09-story-IG.webp",
+    "png": "stories/09-story-IG.png",
     "size": 28018,
     "rede": "instagram",
     "data": "2026-06-19",
@@ -291,6 +291,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/05-post-IG.webp",
+    "png": "posts/05-post-IG.png",
     "size": 35618,
     "rede": "instagram",
     "data": "2026-06-20",
@@ -312,29 +313,16 @@ window.CONTENT = [
     "tipo": "bts"
   },
   {
-    "relpath": "posts/11-post-FB.webp",
-    "size": 10628,
-    "rede": "facebook",
-    "data": "2026-06-20",
-    "dia": "Sáb",
-    "formato": "post",
-    "tema": "Quem corta a tua carne",
-    "hook": "",
-    "copy": "",
-    "hashtags": [],
-    "cta": "Visita-nos · Ter-Sáb 07h-13h",
-    "tipo": "bts"
-  },
-  {
     "relpath": "reels/02-reel-IG.webp",
-    "size": 41004,
+    "png": "reels/02-reel-IG.png",
+    "size": 50088,
     "rede": "instagram",
     "data": "2026-06-20",
     "dia": "Sáb",
     "formato": "reel",
     "tema": "Cortes que mudam o churrasco",
     "hook": "O segredo do bom churrasco começa antes da grelha.",
-    "copy": "Do corte à brasa: mostramos-te como se prepara a carne certa para grelhar.",
+    "copy": "Picanha, costoletas de novilho, entrecosto piano e pernas de frango: do corte à brasa, mostramos-te como se prepara a carne certa para grelhar.",
     "hashtags": [
       "#Reels",
       "#Churrasco",
@@ -342,21 +330,22 @@ window.CONTENT = [
       "#Azeitao",
       "#OsPlacidos",
       "#BrejosDeAzeitao",
-      "#Espetadas"
+      "#Picanha"
     ],
     "cta": "Encomenda para o fim de semana",
     "tipo": "educativo"
   },
   {
     "relpath": "posts/06-post-IG.webp",
-    "size": 51190,
+    "png": "posts/06-post-IG.png",
+    "size": 59818,
     "rede": "instagram",
     "data": "2026-06-23",
     "dia": "Ter",
     "formato": "post",
-    "tema": "São João, bifanas, espetadas, entrecosto",
-    "hook": "Amanhã é São João. Bifanas das boas, quem é que resiste?",
-    "copy": "Para o São João temos as bifanas, espetadas com bacon, entrecosto, entremeada e salsicha fresca. Hoje (terça) ou amanhã cedinho é a tua janela para garantir. Reserva pelo WhatsApp e evita a fila.",
+    "tema": "São João: cortes para a brasa",
+    "hook": "Amanhã é São João. Picanha, costoletas, entrecosto piano: quem é que resiste?",
+    "copy": "Para o São João temos picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas com bacon e as bifanas. Hoje (terça) ou amanhã cedinho é a tua janela para garantir. Reserva pelo WhatsApp e evita a fila.",
     "hashtags": [
       "#SaoJoao",
       "#SantosPopulares",
@@ -371,21 +360,8 @@ window.CONTENT = [
     "tipo": "promocional"
   },
   {
-    "relpath": "posts/12-post-FB.webp",
-    "size": 12866,
-    "rede": "facebook",
-    "data": "2026-06-23",
-    "dia": "Ter",
-    "formato": "post",
-    "tema": "São João + Verão",
-    "hook": "",
-    "copy": "",
-    "hashtags": [],
-    "cta": "939 372 440",
-    "tipo": "promocional"
-  },
-  {
-    "relpath": "stories/09-story-IG.webp",
+    "relpath": "stories/10-story-IG.webp",
+    "png": "stories/10-story-IG.png",
     "size": 28894,
     "rede": "instagram",
     "data": "2026-06-23",
@@ -400,6 +376,7 @@ window.CONTENT = [
   },
   {
     "relpath": "reels/03-reel-IG.webp",
+    "png": "reels/03-reel-IG.png",
     "size": 34338,
     "rede": "instagram",
     "data": "2026-06-24",
@@ -421,7 +398,8 @@ window.CONTENT = [
     "tipo": "sazonal"
   },
   {
-    "relpath": "stories/10-story-IG.webp",
+    "relpath": "stories/11-story-IG.webp",
+    "png": "stories/11-story-IG.png",
     "size": 30626,
     "rede": "instagram",
     "data": "2026-06-24",
@@ -436,6 +414,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/07-post-IG.webp",
+    "png": "posts/07-post-IG.png",
     "size": 42316,
     "rede": "instagram",
     "data": "2026-06-26",
@@ -458,7 +437,8 @@ window.CONTENT = [
     "tipo": "educativo"
   },
   {
-    "relpath": "stories/11-story-IG.webp",
+    "relpath": "stories/12-story-IG.webp",
+    "png": "stories/12-story-IG.png",
     "size": 25218,
     "rede": "instagram",
     "data": "2026-06-26",
@@ -473,14 +453,15 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/08-post-IG.webp",
-    "size": 50328,
+    "png": "posts/08-post-IG.png",
+    "size": 52434,
     "rede": "instagram",
     "data": "2026-06-27",
     "dia": "Sáb",
     "formato": "post",
     "tema": "Os cortes da semana",
     "hook": "Fim de semana de grelha? Estes são os cortes que recomendamos.",
-    "copy": "Entrecosto à italiana, espetadas com bacon, costoletas do lombo, picanha e o bife de porco das bifanas: tudo pronto para a brasa. Diz-nos o que vais grelhar e ajudamos-te a escolher a peça certa. O talho fecha hoje às 13h e só reabre na terça.",
+    "copy": "Picanha, costoletas de novilho, entrecosto piano e pernas de frango: os quatro cortes que mandam no churrasco desta época, todos prontos para a brasa. Diz-nos o que vais grelhar e ajudamos-te a escolher a peça certa. O talho fecha hoje às 13h e só reabre na terça.",
     "hashtags": [
       "#OsPlacidos",
       "#Churrasco",
@@ -494,7 +475,8 @@ window.CONTENT = [
     "tipo": "produtos"
   },
   {
-    "relpath": "stories/12-story-IG.webp",
+    "relpath": "stories/13-story-IG.webp",
+    "png": "stories/13-story-IG.png",
     "size": 24044,
     "rede": "instagram",
     "data": "2026-06-27",
@@ -508,7 +490,8 @@ window.CONTENT = [
     "tipo": "bts"
   },
   {
-    "relpath": "stories/13-story-IG.webp",
+    "relpath": "stories/14-story-IG.webp",
+    "png": "stories/14-story-IG.png",
     "size": 28780,
     "rede": "instagram",
     "data": "2026-06-30",
@@ -520,5 +503,65 @@ window.CONTENT = [
     "hashtags": [],
     "cta": "",
     "tipo": "bts"
+  },
+  {
+    "relpath": "posts/09-post-FB.webp",
+    "png": "posts/09-post-FB.png",
+    "size": 16452,
+    "rede": "facebook",
+    "data": "2026-06-06",
+    "dia": "Sáb",
+    "formato": "post",
+    "tema": "Arranca o churrasco de Verão",
+    "hook": "",
+    "copy": "Junho chegou ao Mercado de Brejos e com ele a época da grelha. Já estamos a preparar tudo para os Santos Populares: picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas com bacon. As pré-encomendas para Santo António (13) e São João (24) já estão abertas, basta enviar mensagem para 939 372 440 (WhatsApp). Aberto de Terça a Sábado, 07h-13h, e também no feriado de dia 10.",
+    "hashtags": [],
+    "cta": "Mensagem 939 372 440",
+    "tipo": "promocional"
+  },
+  {
+    "relpath": "posts/10-post-FB.webp",
+    "png": "posts/10-post-FB.png",
+    "size": 21292,
+    "rede": "facebook",
+    "data": "2026-06-12",
+    "dia": "Sex",
+    "formato": "post",
+    "tema": "Bifanas e espetadas para o Santo António",
+    "hook": "",
+    "copy": "Amanhã é Santo António. Temos picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas com bacon prontas para a brasa, em quantidade preparada à medida das encomendas. Reserva pelo WhatsApp (939 372 440) ou passa cá no sábado antes das 13h. O Mercado de Brejos é já ao lado de quem mora em Azeitão, Vila Nogueira ou Quinta do Conde.",
+    "hashtags": [],
+    "cta": "Mensagem agora",
+    "tipo": "promocional"
+  },
+  {
+    "relpath": "posts/11-post-FB.webp",
+    "png": "posts/11-post-FB.png",
+    "size": 10628,
+    "rede": "facebook",
+    "data": "2026-06-20",
+    "dia": "Sáb",
+    "formato": "post",
+    "tema": "Quem corta a tua carne",
+    "hook": "",
+    "copy": "É o Vitor que está atrás do balcão, todos os dias, no Mercado de Brejos. Tradição é isto: mãos que sabem o que fazem. As espetadas com bacon, o lombo recheado e os hambúrgueres são preparados aqui. Passa cá e conhece quem prepara a carne que levas para casa. E para o fim de semana de Verão? Picanha, costoletas de novilho, entrecosto piano e pernas de frango prontos para a brasa.",
+    "hashtags": [],
+    "cta": "Visita-nos · Ter-Sáb 07h-13h",
+    "tipo": "bts"
+  },
+  {
+    "relpath": "posts/12-post-FB.webp",
+    "png": "posts/12-post-FB.png",
+    "size": 12866,
+    "rede": "facebook",
+    "data": "2026-06-23",
+    "dia": "Ter",
+    "formato": "post",
+    "tema": "São João + Verão",
+    "hook": "",
+    "copy": "Amanhã é São João: picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas com bacon e as bifanas. Pré-encomendas hoje pelo WhatsApp (939 372 440) ou quarta cedinho. Estamos abertos até às 13h. E para o resto do Verão, a grelha não pára, passa pelo Mercado de Brejos.",
+    "hashtags": [],
+    "cta": "939 372 440",
+    "tipo": "promocional"
   }
 ];

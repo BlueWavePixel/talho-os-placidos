@@ -16,7 +16,7 @@ Imagens em `images-png/` (PNG) ou `images/` (WebP).
 ```
 Junho é o mês em que a grelha volta a mandar. E nós estamos prontos.
 
-Espetadas com bacon, entrecosto, entremeada e o bife de porco das bifanas: o Verão começa no balcão dos Plácidos. As pré-encomendas para Santo António (13) e São João (24) já estão abertas. Reserva a tua peça pelo WhatsApp e levanta sem filas.
+Picanha, costoletas de novilho, entrecosto piano, pernas de frango e as espetadas com bacon: o Verão começa no balcão dos Plácidos. As pré-encomendas para Santo António (13) e São João (24) já estão abertas. Reserva a tua peça pelo WhatsApp e levanta sem filas.
 
 Encomenda já: 939 372 440 (WhatsApp)
 
@@ -42,7 +42,7 @@ Visita-nos no Mercado de Brejos · Ter-Sáb 07h-13h
 ```
 A sardinha fica para a peixaria. A bifana, é connosco.
 
-Para o Santo António temos o bife de porco das bifanas, a entremeada e as espetadas com bacon, prontas para a brasa ou para o pão. Preparamos à medida das encomendas, por isso reserva já a tua e levanta sem fila no sábado.
+Para o Santo António temos picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas com bacon e o bife de porco das bifanas, tudo pronto para a brasa. Preparamos à medida das encomendas, por isso reserva já a tua e levanta sem fila no sábado.
 
 Reserva: 939 372 440
 
@@ -55,7 +55,7 @@ Reserva: 939 372 440
 ```
 5 ingredientes para a marinada que o teu vizinho vai querer copiar.
 
-Alho, vinho branco, colorau doce, louro e um bom azeite. Esfrega bem o entrecosto (também resulta nas costoletas do lombo e na entremeada), deixa 4 horas no frio e o resto faz-se na grelha. Guarda este post para o próximo churrasco, e diz-nos como ficou.
+Alho, vinho branco, colorau doce, louro e um bom azeite. Esfrega bem o entrecosto piano (também resulta nas costoletas de novilho e nas pernas de frango), deixa 4 horas no frio e o resto faz-se na grelha. Guarda este post para o próximo churrasco, e diz-nos como ficou.
 
 Guarda este post · ingredientes connosco
 
@@ -75,13 +75,13 @@ Conhece-nos · Ter-Sáb 07h-13h
 #Bastidores #TalhoTradicional #OsPlacidos #Azeitao #Charcutaria #BrejosDeAzeitao #FeitoEmPortugal
 ```
 
-### 23/06 (Terça) · São João, bifanas, espetadas, entrecosto
+### 23/06 (Terça) · São João: cortes para a brasa
 `06-post-IG.webp` · tipo: promocional
 
 ```
-Amanhã é São João. Bifanas das boas, quem é que resiste?
+Amanhã é São João. Picanha, costoletas, entrecosto piano: quem é que resiste?
 
-Para o São João temos as bifanas, espetadas com bacon, entrecosto, entremeada e salsicha fresca. Hoje (terça) ou amanhã cedinho é a tua janela para garantir. Reserva pelo WhatsApp e evita a fila.
+Para o São João temos picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas com bacon e as bifanas. Hoje (terça) ou amanhã cedinho é a tua janela para garantir. Reserva pelo WhatsApp e evita a fila.
 
 Reserva: 939 372 440
 
@@ -107,7 +107,7 @@ Guarda e partilha com quem precisa
 ```
 Fim de semana de grelha? Estes são os cortes que recomendamos.
 
-Entrecosto à italiana, espetadas com bacon, costoletas do lombo, picanha e o bife de porco das bifanas: tudo pronto para a brasa. Diz-nos o que vais grelhar e ajudamos-te a escolher a peça certa. O talho fecha hoje às 13h e só reabre na terça.
+Picanha, costoletas de novilho, entrecosto piano e pernas de frango: os quatro cortes que mandam no churrasco desta época, todos prontos para a brasa. Diz-nos o que vais grelhar e ajudamos-te a escolher a peça certa. O talho fecha hoje às 13h e só reabre na terça.
 
 Passa cá antes das 13h · 939 372 440
 
@@ -117,7 +117,6 @@ Passa cá antes das 13h · 939 372 440
 ---
 
 ## Instagram · Reels (capa + legenda)
-
 
 ### 13/06 (Sábado) · Santo António no balcão
 `01-reel-IG.webp` · tipo: sazonal
@@ -138,11 +137,11 @@ Bifanas, espetadas com bacon e o balcão a abarrotar. Vem viver o Santo António
 ```
 O segredo do bom churrasco começa antes da grelha.
 
-Do corte à brasa: mostramos-te como se prepara a carne certa para grelhar.
+Picanha, costoletas de novilho, entrecosto piano e pernas de frango: do corte à brasa, mostramos-te como se prepara a carne certa para grelhar.
 
 Encomenda para o fim de semana
 
-#Reels #Churrasco #TalhoTradicional #Azeitao #OsPlacidos #BrejosDeAzeitao #Espetadas
+#Reels #Churrasco #TalhoTradicional #Azeitao #OsPlacidos #BrejosDeAzeitao #Picanha
 ```
 
 ### 24/06 (Quarta) · É São João
@@ -162,94 +161,88 @@ Aberto até às 13h
 
 ## Instagram · Stories (guião)
 
-
 ### 06/06 (Sábado) · Sábado, dia de carne fresca
 `01-story-IG.webp` · tipo: bts
 
 > Aberto até às 13h. Vem cá antes que acabe.
 
-
-### 09/06 (Terça) · Abrimos no feriado?
+### 09/06 (Terça) · Amanhã, feriado, estamos abertos
 `02-story-IG.webp` · tipo: bts
 
-> Amanhã, dia 10, abrimos? Fica atento aqui.
+> Amanhã, dia 10, é feriado. E nós estamos cá, como sempre: 07h-13h.
 
+### 10/06 (Quarta) · Dia de Portugal, talho aberto
+`03-story-IG.webp` · tipo: sazonal
+
+> Feriado, mas a grelha não espera. Aberto até às 13h com carne nacional para a brasa.
 
 ### 11/06 (Quinta) · Contagem para Santo António
-`03-story-IG.webp` · tipo: promocional
+`04-story-IG.webp` · tipo: promocional
 
 > Faltam 2 dias. Já reservaste a tua carne para a festa?
 
-
 ### 12/06 (Sexta) · Última chamada Santo António
-`04-story-IG.webp` · tipo: promocional
+`05-story-IG.webp` · tipo: promocional
 
 > Última hora, reserva ainda dá, até amanhã de manhã.
 
-
 ### 13/06 (Sábado) · É hoje, Santo António
-`05-story-IG.webp` · tipo: promocional
+`06-story-IG.webp` · tipo: promocional
 
 > Aberto até às 13h. As bifanas estão à tua espera.
 
-
 ### 16/06 (Terça) · Fresco do dia
-`06-story-IG.webp` · tipo: bts
+`07-story-IG.webp` · tipo: bts
 
-> Hoje no balcão: picanha fresca, espetadas com bacon e alheira de Mirandela.
-
+> Hoje no balcão: picanha, costoletas de novilho, pernas de frango e espetadas com bacon.
 
 ### 17/06 (Quarta) · Enquete do dia
-`07-story-IG.webp` · tipo: educativo
+`08-story-IG.webp` · tipo: educativo
 
 > Para o jantar: bife ou frango?
 
-
 ### 19/06 (Sexta) · Verão à porta
-`08-story-IG.webp` · tipo: sazonal
+`09-story-IG.webp` · tipo: sazonal
 
 > Amanhã é sábado. Sol, família e grelha acesa.
 
-
 ### 23/06 (Terça) · Última oportunidade São João
-`09-story-IG.webp` · tipo: promocional
+`10-story-IG.webp` · tipo: promocional
 
 > Reserva hoje. Amanhã é só levantar.
 
-
 ### 24/06 (Quarta) · Aberto no São João
-`10-story-IG.webp` · tipo: promocional
+`11-story-IG.webp` · tipo: promocional
 
 > Aberto até às 13h. Vem buscar as tuas bifanas.
 
-
 ### 26/06 (Sexta) · Dica rápida
-`11-story-IG.webp` · tipo: educativo
+`12-story-IG.webp` · tipo: educativo
 
 > Tira a carne do frio 30 minutos antes de grelhar.
 
-
 ### 27/06 (Sábado) · Obrigado, mês dos Santos
-`12-story-IG.webp` · tipo: bts
+`13-story-IG.webp` · tipo: bts
 
 > Que mês! Obrigado por estes Santos Populares.
 
-
 ### 30/06 (Terça) · Olá, Julho
-`13-story-IG.webp` · tipo: bts
+`14-story-IG.webp` · tipo: bts
 
 > Acabaram os Santos, mas a grelha não pára. Espetadas continuam.
-
 
 ---
 
 ## Facebook · Posts
 
+Cross-post adaptado: copy mais longa, 1-3 hashtags. Publicar manualmente.
 
 ### 06/06 (Sábado) · Arranca o churrasco de Verão
 `09-post-FB.webp` · tipo: promocional
 
 ```
+Junho chegou ao Mercado de Brejos e com ele a época da grelha. Já estamos a preparar tudo para os Santos Populares: picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas com bacon. As pré-encomendas para Santo António (13) e São João (24) já estão abertas, basta enviar mensagem para 939 372 440 (WhatsApp). Aberto de Terça a Sábado, 07h-13h, e também no feriado de dia 10.
+
 Mensagem 939 372 440
 ```
 
@@ -257,6 +250,8 @@ Mensagem 939 372 440
 `10-post-FB.webp` · tipo: promocional
 
 ```
+Amanhã é Santo António. Temos picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas com bacon prontas para a brasa, em quantidade preparada à medida das encomendas. Reserva pelo WhatsApp (939 372 440) ou passa cá no sábado antes das 13h. O Mercado de Brejos é já ao lado de quem mora em Azeitão, Vila Nogueira ou Quinta do Conde.
+
 Mensagem agora
 ```
 
@@ -264,6 +259,8 @@ Mensagem agora
 `11-post-FB.webp` · tipo: bts
 
 ```
+É o Vitor que está atrás do balcão, todos os dias, no Mercado de Brejos. Tradição é isto: mãos que sabem o que fazem. As espetadas com bacon, o lombo recheado e os hambúrgueres são preparados aqui. Passa cá e conhece quem prepara a carne que levas para casa. E para o fim de semana de Verão? Picanha, costoletas de novilho, entrecosto piano e pernas de frango prontos para a brasa.
+
 Visita-nos · Ter-Sáb 07h-13h
 ```
 
@@ -271,5 +268,7 @@ Visita-nos · Ter-Sáb 07h-13h
 `12-post-FB.webp` · tipo: promocional
 
 ```
+Amanhã é São João: picanha, costoletas de novilho, entrecosto piano, pernas de frango, espetadas com bacon e as bifanas. Pré-encomendas hoje pelo WhatsApp (939 372 440) ou quarta cedinho. Estamos abertos até às 13h. E para o resto do Verão, a grelha não pára, passa pelo Mercado de Brejos.
+
 939 372 440
 ```
