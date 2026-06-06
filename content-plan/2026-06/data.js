@@ -61,7 +61,7 @@ window.CONTENT = [
   {
     "relpath": "stories/01-story-IG.webp",
     "png": "stories/01-story-IG.png",
-    "size": 22812,
+    "size": 20272,
     "rede": "instagram",
     "data": "2026-06-06",
     "dia": "Sáb",
@@ -100,7 +100,7 @@ window.CONTENT = [
   {
     "relpath": "stories/02-story-IG.webp",
     "png": "stories/02-story-IG.png",
-    "size": 28588,
+    "size": 26174,
     "rede": "instagram",
     "data": "2026-06-09",
     "dia": "Ter",
@@ -115,7 +115,7 @@ window.CONTENT = [
   {
     "relpath": "stories/03-story-IG.webp",
     "png": "stories/03-story-IG.png",
-    "size": 41784,
+    "size": 39880,
     "rede": "instagram",
     "data": "2026-06-10",
     "dia": "Qua",
@@ -208,7 +208,7 @@ window.CONTENT = [
   {
     "relpath": "stories/06-story-IG.webp",
     "png": "stories/06-story-IG.png",
-    "size": 32632,
+    "size": 30402,
     "rede": "instagram",
     "data": "2026-06-13",
     "dia": "Sáb",
@@ -223,7 +223,7 @@ window.CONTENT = [
   {
     "relpath": "stories/07-story-IG.webp",
     "png": "stories/07-story-IG.png",
-    "size": 34398,
+    "size": 32044,
     "rede": "instagram",
     "data": "2026-06-16",
     "dia": "Ter",
@@ -277,7 +277,7 @@ window.CONTENT = [
   {
     "relpath": "stories/09-story-IG.webp",
     "png": "stories/09-story-IG.png",
-    "size": 28432,
+    "size": 26292,
     "rede": "instagram",
     "data": "2026-06-19",
     "dia": "Sex",
@@ -400,7 +400,7 @@ window.CONTENT = [
   {
     "relpath": "stories/11-story-IG.webp",
     "png": "stories/11-story-IG.png",
-    "size": 31038,
+    "size": 28818,
     "rede": "instagram",
     "data": "2026-06-24",
     "dia": "Qua",
@@ -439,7 +439,7 @@ window.CONTENT = [
   {
     "relpath": "stories/12-story-IG.webp",
     "png": "stories/12-story-IG.png",
-    "size": 25648,
+    "size": 23338,
     "rede": "instagram",
     "data": "2026-06-26",
     "dia": "Sex",
@@ -477,7 +477,7 @@ window.CONTENT = [
   {
     "relpath": "stories/13-story-IG.webp",
     "png": "stories/13-story-IG.png",
-    "size": 24660,
+    "size": 22190,
     "rede": "instagram",
     "data": "2026-06-27",
     "dia": "Sáb",
@@ -492,7 +492,7 @@ window.CONTENT = [
   {
     "relpath": "stories/14-story-IG.webp",
     "png": "stories/14-story-IG.png",
-    "size": 29536,
+    "size": 26974,
     "rede": "instagram",
     "data": "2026-06-30",
     "dia": "Ter",
