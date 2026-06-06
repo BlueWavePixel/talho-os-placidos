@@ -95,6 +95,10 @@
   .meta .tags{font-size:12px; color:var(--gold-soft); margin-bottom:8px; word-spacing:2px}
   .meta .cta{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--ink); background:var(--gold); padding:6px 12px; border-radius:999px}
   .meta .cta::before{content:"➜"}
+  .actions{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+  .btn-act{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; cursor:pointer; border-radius:8px; padding:7px 12px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--cloud); text-decoration:none; transition:.15s; font-family:inherit}
+  .btn-act:hover{border-color:#666; background:rgba(255,255,255,.1)}
+  .btn-act.copied{background:var(--gold); color:var(--ink); border-color:var(--gold)}
 
   .tipo.promocional{background:var(--red); color:#fff}
   .tipo.sazonal{background:var(--gold); color:#1a1a1a}
@@ -161,7 +165,7 @@
   <button class="filter" data-f="reel">Reels</button>
   <button class="filter" data-f="instagram">Instagram</button>
   <button class="filter" data-f="facebook">Facebook</button>
-  <span class="hint">Toca numa imagem para ampliar</span>
+  <span class="hint">Amplia na imagem · copia a legenda · descarrega o PNG</span>
 </div>
 
 <main class="gallery" id="gallery"></main>
@@ -223,6 +227,10 @@
           <span class="tipo ${it.tipo}">${TIPO_LABEL[it.tipo]||it.tipo}</span>
           <h3>${esc(it.tema)}</h3>
           ${hook}${copy}${tagsHtml}${cta}
+          <div class="actions">
+            <button class="btn-act" onclick="copyCap('${it.relpath}', this)">📋 Copiar legenda</button>
+            <a class="btn-act" href="images-png/${it.relpath.replace('.webp','.png')}" download>⬇ PNG</a>
+          </div>
         </div>
       </article>`;
     }).join('');
@@ -244,6 +252,24 @@
   document.querySelectorAll('.filter').forEach(b=>{
     const n = counts[b.dataset.f]; if(n!==undefined) b.innerHTML += ` <span class="n">${n}</span>`;
   });
+
+  // ---- Copiar legenda ----
+  const CAP = {};
+  C.forEach(it=>{
+    const p=[];
+    if(it.hook) p.push(it.hook);
+    if(it.copy) p.push(it.copy);
+    if(it.cta) p.push(it.cta);
+    if(it.hashtags && it.hashtags.length) p.push(it.hashtags.join(' '));
+    CAP[it.relpath] = p.join('\n\n');
+  });
+  window.copyCap = (rel, btn) => {
+    const txt = CAP[rel] || '';
+    const done = () => { const o=btn.textContent; btn.textContent='✓ Copiado'; btn.classList.add('copied'); setTimeout(()=>{btn.textContent=o; btn.classList.remove('copied');},1500); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done)); }
+    else fallback(txt, done);
+  };
+  function fallback(txt, done){ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){} document.body.removeChild(ta); }
 
   // ---- Lightbox ----
   const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');

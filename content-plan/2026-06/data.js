@@ -1,4 +1,4 @@
-// Gerado automaticamente a partir de manifest.json
+// Gerado a partir de manifest.json
 window.STRATEGY = {
   "cliente": "Os Plácidos · Talho e Charcutaria",
   "mes_label": "Junho 2026",
@@ -291,14 +291,14 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/05-post-IG.webp",
-    "size": 41164,
+    "size": 35618,
     "rede": "instagram",
     "data": "2026-06-20",
     "dia": "Sáb",
     "formato": "post",
-    "tema": "Quem está atrás do balcão",
-    "hook": "Há quem corte carne há 30 anos. E ainda gosta.",
-    "copy": "Tradição não é só uma palavra bonita: é ver mãos que sabem o que fazem. As espetadas com bacon, o lombo recheado, os hambúrgueres e os popietes são preparados aqui, todos os dias. Vem conhecer quem trata da carne que levas para casa, no Mercado de Brejos.",
+    "tema": "O Vitor, atrás do balcão",
+    "hook": "Atrás de cada peça de carne, está o Vitor.",
+    "copy": "É o Vitor que prepara, todos os dias, as espetadas com bacon, o lombo recheado, os hambúrgueres e os popietes. Tradição é isto: mãos que sabem o que fazem. Vem conhecer o Vitor no Mercado de Brejos.",
     "hashtags": [
       "#Bastidores",
       "#TalhoTradicional",
