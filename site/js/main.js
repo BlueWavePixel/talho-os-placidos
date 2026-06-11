@@ -139,6 +139,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 img.src = 'assets/images/' + p.img;
                 img.alt = p.nome;
                 img.loading = 'lazy';
+                img.width = 600;
+                img.height = 450;
                 card.appendChild(img);
 
                 var span = document.createElement('span');

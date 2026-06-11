@@ -4,6 +4,25 @@
    Subsets: latin-ext, latin
    ========================================================= */
 
+/* ----- Fallbacks com métricas ajustadas (reduzem o layout shift no swap) -----
+   Valores calculados a partir das métricas reais das fontes (capsize, subset pt) */
+@font-face {
+    font-family: 'Inter Fallback';
+    src: local('Arial');
+    size-adjust: 107.12%;
+    ascent-override: 90.44%;
+    descent-override: 22.52%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: 'Playfair Display Fallback';
+    src: local('Georgia');
+    size-adjust: 101.39%;
+    ascent-override: 106.72%;
+    descent-override: 24.76%;
+    line-gap-override: 0%;
+}
+
 /* ----- Inter 400 ----- */
 @font-face {
     font-family: 'Inter';

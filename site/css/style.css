@@ -21,8 +21,8 @@
     --gray-light: #F5F3F0;
     --gray: #E8E4E0;
     --gray-text: #666666;
-    --font-display: 'Playfair Display', Georgia, serif;
-    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Playfair Display', 'Playfair Display Fallback', Georgia, serif;
+    --font-body: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
     --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.15);
     --radius: 8px;
@@ -419,6 +419,7 @@ a {
 }
 
 .product-filter {
+    position: relative;
     padding: 10px 22px;
     background: rgba(255, 255, 255, 0.08);
     border: 2px solid rgba(255, 255, 255, 0.15);
@@ -956,8 +957,11 @@ a {
 
 /* Mobile */
 @media (max-width: 768px) {
+    /* Área de toque 44x44 sem alterar o aspeto: padding extra compensado com margem negativa */
     .nav-toggle {
         display: flex;
+        padding: 14px 10px;
+        margin: -6px -2px;
     }
 
     .nav-menu {
@@ -1050,6 +1054,16 @@ a {
         font-size: 0.8rem;
     }
 
+    /* Estende a área de toque dos filtros para >=44px sem alterar o aspeto */
+    .product-filter::before {
+        content: '';
+        position: absolute;
+        top: -6px;
+        bottom: -6px;
+        left: 0;
+        right: 0;
+    }
+
     .contacts-grid {
         grid-template-columns: 1fr 1fr;
         gap: 12px;
@@ -1078,6 +1092,27 @@ a {
     .whatsapp-float svg {
         width: 24px;
         height: 24px;
+    }
+
+    /* Área de toque >=44px nos links do footer, sem alterar o aspeto */
+    .footer-credit a,
+    .footer-legal a,
+    .footer-disputes a {
+        display: inline-block;
+        padding: 14px 6px;
+        margin: -14px -6px;
+    }
+
+    /* Ícones sociais: estende a área de toque de 40px para 48px */
+    .footer-social a {
+        position: relative;
+    }
+
+    .footer-social a::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
     }
 }
 
