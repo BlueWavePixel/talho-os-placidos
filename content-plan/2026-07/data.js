@@ -31,7 +31,7 @@ window.STRATEGY = {
 window.CONTENT = [
   {
     "relpath": "posts/01-post-IG.webp",
-    "png": "posts/01-post-IG.png",
+    "jpg": "posts/01-post-IG.jpg",
     "size": 86978,
     "rede": "instagram",
     "data": "2026-07-04",
@@ -54,7 +54,7 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/01-story-IG.webp",
-    "png": "stories/01-story-IG.png",
+    "jpg": "stories/01-story-IG.jpg",
     "size": 77160,
     "rede": "instagram",
     "data": "2026-07-04",
@@ -69,7 +69,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/02-post-IG.webp",
-    "png": "posts/02-post-IG.png",
+    "jpg": "posts/02-post-IG.jpg",
     "size": 89592,
     "rede": "instagram",
     "data": "2026-07-08",
@@ -93,7 +93,7 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/02-story-IG.webp",
-    "png": "stories/02-story-IG.png",
+    "jpg": "stories/02-story-IG.jpg",
     "size": 67660,
     "rede": "instagram",
     "data": "2026-07-08",
@@ -108,7 +108,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/03-post-IG.webp",
-    "png": "posts/03-post-IG.png",
+    "jpg": "posts/03-post-IG.jpg",
     "size": 81708,
     "rede": "instagram",
     "data": "2026-07-11",
@@ -132,7 +132,7 @@ window.CONTENT = [
   },
   {
     "relpath": "reels/01-reel-IG.webp",
-    "png": "reels/01-reel-IG.png",
+    "jpg": "reels/01-reel-IG.jpg",
     "size": 95050,
     "rede": "instagram",
     "data": "2026-07-11",
@@ -155,7 +155,7 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/03-story-IG.webp",
-    "png": "stories/03-story-IG.png",
+    "jpg": "stories/03-story-IG.jpg",
     "size": 88264,
     "rede": "instagram",
     "data": "2026-07-11",
@@ -170,7 +170,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/04-post-IG.webp",
-    "png": "posts/04-post-IG.png",
+    "jpg": "posts/04-post-IG.jpg",
     "size": 83642,
     "rede": "instagram",
     "data": "2026-07-15",
@@ -194,7 +194,7 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/04-story-IG.webp",
-    "png": "stories/04-story-IG.png",
+    "jpg": "stories/04-story-IG.jpg",
     "size": 81596,
     "rede": "instagram",
     "data": "2026-07-15",
@@ -209,7 +209,7 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/05-story-IG.webp",
-    "png": "stories/05-story-IG.png",
+    "jpg": "stories/05-story-IG.jpg",
     "size": 77786,
     "rede": "instagram",
     "data": "2026-07-17",
@@ -224,7 +224,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/05-post-IG.webp",
-    "png": "posts/05-post-IG.png",
+    "jpg": "posts/05-post-IG.jpg",
     "size": 80028,
     "rede": "instagram",
     "data": "2026-07-18",
@@ -247,7 +247,7 @@ window.CONTENT = [
   },
   {
     "relpath": "reels/02-reel-IG.webp",
-    "png": "reels/02-reel-IG.png",
+    "jpg": "reels/02-reel-IG.jpg",
     "size": 94232,
     "rede": "instagram",
     "data": "2026-07-18",
@@ -269,7 +269,7 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/06-story-IG.webp",
-    "png": "stories/06-story-IG.png",
+    "jpg": "stories/06-story-IG.jpg",
     "size": 83682,
     "rede": "instagram",
     "data": "2026-07-21",
@@ -284,7 +284,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/06-post-IG.webp",
-    "png": "posts/06-post-IG.png",
+    "jpg": "posts/06-post-IG.jpg",
     "size": 88774,
     "rede": "instagram",
     "data": "2026-07-22",
@@ -308,7 +308,7 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/07-story-IG.webp",
-    "png": "stories/07-story-IG.png",
+    "jpg": "stories/07-story-IG.jpg",
     "size": 56090,
     "rede": "instagram",
     "data": "2026-07-22",
@@ -323,7 +323,7 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/08-story-IG.webp",
-    "png": "stories/08-story-IG.png",
+    "jpg": "stories/08-story-IG.jpg",
     "size": 98712,
     "rede": "instagram",
     "data": "2026-07-24",
@@ -338,7 +338,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/07-post-IG.webp",
-    "png": "posts/07-post-IG.png",
+    "jpg": "posts/07-post-IG.jpg",
     "size": 87648,
     "rede": "instagram",
     "data": "2026-07-25",
@@ -361,7 +361,7 @@ window.CONTENT = [
   },
   {
     "relpath": "reels/03-reel-IG.webp",
-    "png": "reels/03-reel-IG.png",
+    "jpg": "reels/03-reel-IG.jpg",
     "size": 93316,
     "rede": "instagram",
     "data": "2026-07-25",
@@ -383,7 +383,7 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/09-story-IG.webp",
-    "png": "stories/09-story-IG.png",
+    "jpg": "stories/09-story-IG.jpg",
     "size": 87762,
     "rede": "instagram",
     "data": "2026-07-25",
@@ -398,7 +398,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/08-post-IG.webp",
-    "png": "posts/08-post-IG.png",
+    "jpg": "posts/08-post-IG.jpg",
     "size": 79478,
     "rede": "instagram",
     "data": "2026-07-29",
@@ -421,7 +421,7 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/10-story-IG.webp",
-    "png": "stories/10-story-IG.png",
+    "jpg": "stories/10-story-IG.jpg",
     "size": 72042,
     "rede": "instagram",
     "data": "2026-07-29",
@@ -436,7 +436,7 @@ window.CONTENT = [
   },
   {
     "relpath": "stories/11-story-IG.webp",
-    "png": "stories/11-story-IG.png",
+    "jpg": "stories/11-story-IG.jpg",
     "size": 51228,
     "rede": "instagram",
     "data": "2026-07-31",
@@ -451,7 +451,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/09-post-FB.webp",
-    "png": "posts/09-post-FB.png",
+    "jpg": "posts/09-post-FB.jpg",
     "size": 59426,
     "rede": "facebook",
     "data": "2026-07-04",
@@ -466,7 +466,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/10-post-FB.webp",
-    "png": "posts/10-post-FB.png",
+    "jpg": "posts/10-post-FB.jpg",
     "size": 54872,
     "rede": "facebook",
     "data": "2026-07-11",
@@ -481,7 +481,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/11-post-FB.webp",
-    "png": "posts/11-post-FB.png",
+    "jpg": "posts/11-post-FB.jpg",
     "size": 30394,
     "rede": "facebook",
     "data": "2026-07-18",
@@ -496,7 +496,7 @@ window.CONTENT = [
   },
   {
     "relpath": "posts/12-post-FB.webp",
-    "png": "posts/12-post-FB.png",
+    "jpg": "posts/12-post-FB.jpg",
     "size": 56756,
     "rede": "facebook",
     "data": "2026-07-25",

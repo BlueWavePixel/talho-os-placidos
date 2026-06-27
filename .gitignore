@@ -27,3 +27,4 @@ site/data/*.SERVER-BACKUP
 
 # Dependências
 node_modules/
+content-plan/**/images-jpg/

@@ -165,7 +165,7 @@
   <button class="filter" data-f="reel">Reels</button>
   <button class="filter" data-f="instagram">Instagram</button>
   <button class="filter" data-f="facebook">Facebook</button>
-  <span class="hint">Amplia na imagem · copia a legenda · descarrega o PNG</span>
+  <span class="hint">Amplia na imagem · copia a legenda · descarrega o JPG</span>
 </div>
 
 <main class="gallery" id="gallery"></main>
@@ -229,7 +229,7 @@
           ${hook}${copy}${tagsHtml}${cta}
           <div class="actions">
             <button class="btn-act" onclick="copyCap('${it.relpath}', this)">📋 Copiar legenda</button>
-            <a class="btn-act" href="images-png/${it.relpath.replace('.webp','.png')}" download>⬇ PNG</a>
+            <a class="btn-act" href="images-jpg/${it.relpath.replace('.webp','.png')}" download>⬇ JPG</a>
           </div>
         </div>
       </article>`;
