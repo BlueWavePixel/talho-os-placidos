@@ -4,7 +4,7 @@
   "short_tagline": "Tradição & Futuro",
   "primary": "#A30000",
   "secondary": "#1A1A1A",
-  "accent": "#B8860B",
+  "accent": "#E0A93B",
   "text_dark": "#1A1A1A",
   "text_light": "#FFFFFF",
   "neutral_warm": "#4A3520",
@@ -21,10 +21,30 @@
   "facebook": "facebook.com/talhoosplacidos",
   "website": "talhoosplacidos.pt",
   "voice": "Tradição artesanal portuguesa com toque moderno. Confiança, qualidade premium, ligação local. Tom próximo, sem ser informal demais.",
+  "background_style": "dark",
+  "bg_overlay": 0.64,
   "background_post": null,
   "background_story": null,
-  "bg_overlay": 0.62,
-  "background_style": "dark",
+  "background_map": [
+    { "match": ["entremeada"], "photo": "multimedia/produtos_talho/novilho/entremeada-de-novilho.jpeg" },
+    { "match": ["picanha", "costoleta", "costoletas", "novilho", "vazia", "vaca"], "photo": "multimedia/produtos_talho/novilho/bife-de-novilho.jpeg" },
+    { "match": ["bifana", "bifanas", "lombo", "entrecosto", "porco", "hambúrguer", "hamburguer", "hambúrgueres", "almôndega", "almondega", "picada"], "photo": "multimedia/produtos_talho/porco/guisar-de-porco.jpeg" },
+    { "match": ["farinheira"], "photo": "multimedia/produtos_talho/enchidos/farinheira.jpeg" },
+    { "match": ["chouriço", "chourico", "enchido", "enchidos", "charcutaria", "alheira", "tábua", "tabua"], "photo": "multimedia/produtos_talho/enchidos/chourico-corrente.jpeg" }
+  ],
+  "background_pool": [
+    "multimedia/produtos_talho/novilho/bife-de-novilho.jpeg",
+    "multimedia/produtos_talho/enchidos/chourico-corrente.jpeg",
+    "multimedia/produtos_talho/porco/guisar-de-porco.jpeg",
+    "multimedia/produtos_talho/novilho/vazia-de-novilho.jpeg",
+    "multimedia/produtos_talho/enchidos/farinheira.jpeg",
+    "multimedia/produtos_talho/novilho/guisar-de-novilho.jpeg",
+    "multimedia/produtos_talho/enchidos/morcela-de-assar.jpeg",
+    "multimedia/produtos_talho/novilho/entremeada-de-novilho.jpeg",
+    "multimedia/produtos_talho/enchidos/chourico-alentejano-especial.jpeg",
+    "multimedia/produtos_talho/novilho/carne-de-cozer-novilho.jpeg",
+    "multimedia/produtos_talho/porco/bife-de-porco.jpeg"
+  ],
   "color_strategy": {
     "post_bg_gradient": ["#1A1A1A", "#3A0808"],
     "story_bg_gradient": ["#A30000", "#1A1A1A"],
@@ -34,11 +54,11 @@
     "sazonal_bg": "varies (Natal #1B5E20, Páscoa #B8860B, Verão #FF8F00)"
   },
   "design_notes": [
+    "ESTILO FOTO ativo: fundo = fotografia de produto (background_map por keyword + background_pool rotativo), overlay escuro bg_overlay, texto branco por cima.",
+    "Fotos do pool são curadas: full-frame de carne, sem etiquetas/preços/fundo branco (ver multimedia/produtos_talho).",
     "Hooks sempre em #FFFFFF sobre fundos escuros",
-    "Accent dourado #B8860B reservado para CTA, hashtags, ou data",
+    "Accent dourado reservado para CTA, hashtags, ou data",
     "Logo branco usado em 95% dos casos (fundos sempre escuros)",
-    "Manter estética 'talho artesanal' — não fugir para genérico minimal",
-    "Imagens de carne podem aparecer como overlay sutil (opacity 0.3) em posts educativos",
-    "CTA típico: 'Reserva a tua peça' ou 'Encomenda já' em dourado"
+    "Gradiente de cor (color_strategy) fica como fallback se uma foto faltar."
   ]
 }

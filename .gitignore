@@ -1,5 +1,8 @@
 # Ficheiros grandes (>50MB) - não suportados pelo GitHub
 *.zip
+# PNG de download das galerias de conteudo: derivados pesados das WebP (regeneraveis
+# via build-galleries / gen.mjs). Ficam locais + no deploy Pages, fora do git.
+content-plan/**/images-png/
 multimedia/**/*.pdf
 multimedia/**/Logo_e_frase_*.png
 multimedia/**/Imagem com Logo.png

@@ -27,7 +27,7 @@ window.CONTENT = [
   {
     "relpath": "posts/01-post-IG.webp",
     "png": "posts/01-post-IG.png",
-    "size": 56048,
+    "size": 84840,
     "rede": "instagram",
     "data": "2026-08-01",
     "dia": "Sáb",
@@ -50,7 +50,7 @@ window.CONTENT = [
   {
     "relpath": "stories/01-story-IG.webp",
     "png": "stories/01-story-IG.png",
-    "size": 23236,
+    "size": 77696,
     "rede": "instagram",
     "data": "2026-08-01",
     "dia": "Sáb",
@@ -65,7 +65,7 @@ window.CONTENT = [
   {
     "relpath": "posts/02-post-IG.webp",
     "png": "posts/02-post-IG.png",
-    "size": 48322,
+    "size": 84114,
     "rede": "instagram",
     "data": "2026-08-05",
     "dia": "Qua",
@@ -88,7 +88,7 @@ window.CONTENT = [
   {
     "relpath": "stories/02-story-IG.webp",
     "png": "stories/02-story-IG.png",
-    "size": 24718,
+    "size": 76200,
     "rede": "instagram",
     "data": "2026-08-05",
     "dia": "Qua",
@@ -103,7 +103,7 @@ window.CONTENT = [
   {
     "relpath": "posts/03-post-IG.webp",
     "png": "posts/03-post-IG.png",
-    "size": 44136,
+    "size": 80254,
     "rede": "instagram",
     "data": "2026-08-08",
     "dia": "Sáb",
@@ -126,7 +126,7 @@ window.CONTENT = [
   {
     "relpath": "reels/01-reel-IG.webp",
     "png": "reels/01-reel-IG.png",
-    "size": 49070,
+    "size": 98244,
     "rede": "instagram",
     "data": "2026-08-08",
     "dia": "Sáb",
@@ -149,7 +149,7 @@ window.CONTENT = [
   {
     "relpath": "stories/03-story-IG.webp",
     "png": "stories/03-story-IG.png",
-    "size": 26926,
+    "size": 82820,
     "rede": "instagram",
     "data": "2026-08-08",
     "dia": "Sáb",
@@ -164,7 +164,7 @@ window.CONTENT = [
   {
     "relpath": "posts/04-post-IG.webp",
     "png": "posts/04-post-IG.png",
-    "size": 60826,
+    "size": 88730,
     "rede": "instagram",
     "data": "2026-08-12",
     "dia": "Qua",
@@ -187,7 +187,7 @@ window.CONTENT = [
   {
     "relpath": "stories/04-story-IG.webp",
     "png": "stories/04-story-IG.png",
-    "size": 30816,
+    "size": 80486,
     "rede": "instagram",
     "data": "2026-08-12",
     "dia": "Qua",
@@ -202,7 +202,7 @@ window.CONTENT = [
   {
     "relpath": "stories/05-story-IG.webp",
     "png": "stories/05-story-IG.png",
-    "size": 31076,
+    "size": 75624,
     "rede": "instagram",
     "data": "2026-08-14",
     "dia": "Sex",
@@ -217,7 +217,7 @@ window.CONTENT = [
   {
     "relpath": "posts/05-post-IG.webp",
     "png": "posts/05-post-IG.png",
-    "size": 49140,
+    "size": 83946,
     "rede": "instagram",
     "data": "2026-08-15",
     "dia": "Sáb",
@@ -240,7 +240,7 @@ window.CONTENT = [
   {
     "relpath": "reels/02-reel-IG.webp",
     "png": "reels/02-reel-IG.png",
-    "size": 47866,
+    "size": 95794,
     "rede": "instagram",
     "data": "2026-08-15",
     "dia": "Sáb",
@@ -263,7 +263,7 @@ window.CONTENT = [
   {
     "relpath": "stories/06-story-IG.webp",
     "png": "stories/06-story-IG.png",
-    "size": 32476,
+    "size": 69898,
     "rede": "instagram",
     "data": "2026-08-15",
     "dia": "Sáb",
@@ -278,7 +278,7 @@ window.CONTENT = [
   {
     "relpath": "posts/06-post-IG.webp",
     "png": "posts/06-post-IG.png",
-    "size": 42450,
+    "size": 80308,
     "rede": "instagram",
     "data": "2026-08-19",
     "dia": "Qua",
@@ -301,7 +301,7 @@ window.CONTENT = [
   {
     "relpath": "stories/07-story-IG.webp",
     "png": "stories/07-story-IG.png",
-    "size": 26034,
+    "size": 60792,
     "rede": "instagram",
     "data": "2026-08-19",
     "dia": "Qua",
@@ -316,7 +316,7 @@ window.CONTENT = [
   {
     "relpath": "stories/08-story-IG.webp",
     "png": "stories/08-story-IG.png",
-    "size": 29306,
+    "size": 92478,
     "rede": "instagram",
     "data": "2026-08-21",
     "dia": "Sex",
@@ -331,7 +331,7 @@ window.CONTENT = [
   {
     "relpath": "posts/07-post-IG.webp",
     "png": "posts/07-post-IG.png",
-    "size": 48868,
+    "size": 85200,
     "rede": "instagram",
     "data": "2026-08-22",
     "dia": "Sáb",
@@ -354,7 +354,7 @@ window.CONTENT = [
   {
     "relpath": "reels/03-reel-IG.webp",
     "png": "reels/03-reel-IG.png",
-    "size": 47380,
+    "size": 91922,
     "rede": "instagram",
     "data": "2026-08-22",
     "dia": "Sáb",
@@ -376,7 +376,7 @@ window.CONTENT = [
   {
     "relpath": "stories/09-story-IG.webp",
     "png": "stories/09-story-IG.png",
-    "size": 33570,
+    "size": 91194,
     "rede": "instagram",
     "data": "2026-08-22",
     "dia": "Sáb",
@@ -391,7 +391,7 @@ window.CONTENT = [
   {
     "relpath": "posts/08-post-IG.webp",
     "png": "posts/08-post-IG.png",
-    "size": 46538,
+    "size": 80912,
     "rede": "instagram",
     "data": "2026-08-26",
     "dia": "Qua",
@@ -414,7 +414,7 @@ window.CONTENT = [
   {
     "relpath": "stories/10-story-IG.webp",
     "png": "stories/10-story-IG.png",
-    "size": 25100,
+    "size": 73100,
     "rede": "instagram",
     "data": "2026-08-26",
     "dia": "Qua",
@@ -429,7 +429,7 @@ window.CONTENT = [
   {
     "relpath": "posts/09-post-IG.webp",
     "png": "posts/09-post-IG.png",
-    "size": 50652,
+    "size": 86854,
     "rede": "instagram",
     "data": "2026-08-29",
     "dia": "Sáb",
@@ -452,7 +452,7 @@ window.CONTENT = [
   {
     "relpath": "stories/11-story-IG.webp",
     "png": "stories/11-story-IG.png",
-    "size": 28370,
+    "size": 51390,
     "rede": "instagram",
     "data": "2026-08-29",
     "dia": "Sáb",
@@ -467,7 +467,7 @@ window.CONTENT = [
   {
     "relpath": "posts/10-post-FB.webp",
     "png": "posts/10-post-FB.png",
-    "size": 19410,
+    "size": 43468,
     "rede": "facebook",
     "data": "2026-08-01",
     "dia": "Sáb",
@@ -482,7 +482,7 @@ window.CONTENT = [
   {
     "relpath": "posts/11-post-FB.webp",
     "png": "posts/11-post-FB.png",
-    "size": 19240,
+    "size": 32762,
     "rede": "facebook",
     "data": "2026-08-12",
     "dia": "Qua",
@@ -497,7 +497,7 @@ window.CONTENT = [
   {
     "relpath": "posts/12-post-FB.webp",
     "png": "posts/12-post-FB.png",
-    "size": 13362,
+    "size": 54796,
     "rede": "facebook",
     "data": "2026-08-19",
     "dia": "Qua",
@@ -512,7 +512,7 @@ window.CONTENT = [
   {
     "relpath": "posts/13-post-FB.webp",
     "png": "posts/13-post-FB.png",
-    "size": 14736,
+    "size": 54310,
     "rede": "facebook",
     "data": "2026-08-29",
     "dia": "Sáb",

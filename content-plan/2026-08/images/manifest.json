@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-06-27T18:38:17.808Z",
+  "generated_at": "2026-06-27T22:25:50.924Z",
   "cliente": "Os Plácidos Talho",
   "mes": "2026-08",
   "files": [
     {
       "relpath": "posts/01-post-IG.webp",
-      "size": 56048,
+      "size": 84840,
       "rede": "instagram",
       "data": "2026-08-01",
       "dia": "Sáb",
@@ -27,7 +27,7 @@
     },
     {
       "relpath": "stories/01-story-IG.webp",
-      "size": 23236,
+      "size": 77696,
       "rede": "instagram",
       "data": "2026-08-01",
       "dia": "Sáb",
@@ -41,7 +41,7 @@
     },
     {
       "relpath": "posts/02-post-IG.webp",
-      "size": 48322,
+      "size": 84114,
       "rede": "instagram",
       "data": "2026-08-05",
       "dia": "Qua",
@@ -63,7 +63,7 @@
     },
     {
       "relpath": "stories/02-story-IG.webp",
-      "size": 24718,
+      "size": 76200,
       "rede": "instagram",
       "data": "2026-08-05",
       "dia": "Qua",
@@ -77,7 +77,7 @@
     },
     {
       "relpath": "posts/03-post-IG.webp",
-      "size": 44136,
+      "size": 80254,
       "rede": "instagram",
       "data": "2026-08-08",
       "dia": "Sáb",
@@ -99,7 +99,7 @@
     },
     {
       "relpath": "reels/01-reel-IG.webp",
-      "size": 49070,
+      "size": 98244,
       "rede": "instagram",
       "data": "2026-08-08",
       "dia": "Sáb",
@@ -121,7 +121,7 @@
     },
     {
       "relpath": "stories/03-story-IG.webp",
-      "size": 26926,
+      "size": 82820,
       "rede": "instagram",
       "data": "2026-08-08",
       "dia": "Sáb",
@@ -135,7 +135,7 @@
     },
     {
       "relpath": "posts/04-post-IG.webp",
-      "size": 60826,
+      "size": 88730,
       "rede": "instagram",
       "data": "2026-08-12",
       "dia": "Qua",
@@ -157,7 +157,7 @@
     },
     {
       "relpath": "stories/04-story-IG.webp",
-      "size": 30816,
+      "size": 80486,
       "rede": "instagram",
       "data": "2026-08-12",
       "dia": "Qua",
@@ -171,7 +171,7 @@
     },
     {
       "relpath": "stories/05-story-IG.webp",
-      "size": 31076,
+      "size": 75624,
       "rede": "instagram",
       "data": "2026-08-14",
       "dia": "Sex",
@@ -185,7 +185,7 @@
     },
     {
       "relpath": "posts/05-post-IG.webp",
-      "size": 49140,
+      "size": 83946,
       "rede": "instagram",
       "data": "2026-08-15",
       "dia": "Sáb",
@@ -207,7 +207,7 @@
     },
     {
       "relpath": "reels/02-reel-IG.webp",
-      "size": 47866,
+      "size": 95794,
       "rede": "instagram",
       "data": "2026-08-15",
       "dia": "Sáb",
@@ -229,7 +229,7 @@
     },
     {
       "relpath": "stories/06-story-IG.webp",
-      "size": 32476,
+      "size": 69898,
       "rede": "instagram",
       "data": "2026-08-15",
       "dia": "Sáb",
@@ -243,7 +243,7 @@
     },
     {
       "relpath": "posts/06-post-IG.webp",
-      "size": 42450,
+      "size": 80308,
       "rede": "instagram",
       "data": "2026-08-19",
       "dia": "Qua",
@@ -265,7 +265,7 @@
     },
     {
       "relpath": "stories/07-story-IG.webp",
-      "size": 26034,
+      "size": 60792,
       "rede": "instagram",
       "data": "2026-08-19",
       "dia": "Qua",
@@ -279,7 +279,7 @@
     },
     {
       "relpath": "stories/08-story-IG.webp",
-      "size": 29306,
+      "size": 92478,
       "rede": "instagram",
       "data": "2026-08-21",
       "dia": "Sex",
@@ -293,7 +293,7 @@
     },
     {
       "relpath": "posts/07-post-IG.webp",
-      "size": 48868,
+      "size": 85200,
       "rede": "instagram",
       "data": "2026-08-22",
       "dia": "Sáb",
@@ -315,7 +315,7 @@
     },
     {
       "relpath": "reels/03-reel-IG.webp",
-      "size": 47380,
+      "size": 91922,
       "rede": "instagram",
       "data": "2026-08-22",
       "dia": "Sáb",
@@ -336,7 +336,7 @@
     },
     {
       "relpath": "stories/09-story-IG.webp",
-      "size": 33570,
+      "size": 91194,
       "rede": "instagram",
       "data": "2026-08-22",
       "dia": "Sáb",
@@ -350,7 +350,7 @@
     },
     {
       "relpath": "posts/08-post-IG.webp",
-      "size": 46538,
+      "size": 80912,
       "rede": "instagram",
       "data": "2026-08-26",
       "dia": "Qua",
@@ -372,7 +372,7 @@
     },
     {
       "relpath": "stories/10-story-IG.webp",
-      "size": 25100,
+      "size": 73100,
       "rede": "instagram",
       "data": "2026-08-26",
       "dia": "Qua",
@@ -386,7 +386,7 @@
     },
     {
       "relpath": "posts/09-post-IG.webp",
-      "size": 50652,
+      "size": 86854,
       "rede": "instagram",
       "data": "2026-08-29",
       "dia": "Sáb",
@@ -408,7 +408,7 @@
     },
     {
       "relpath": "stories/11-story-IG.webp",
-      "size": 28370,
+      "size": 51390,
       "rede": "instagram",
       "data": "2026-08-29",
       "dia": "Sáb",
@@ -422,7 +422,7 @@
     },
     {
       "relpath": "posts/10-post-FB.webp",
-      "size": 19410,
+      "size": 43468,
       "rede": "facebook",
       "data": "2026-08-01",
       "dia": "Sáb",
@@ -436,7 +436,7 @@
     },
     {
       "relpath": "posts/11-post-FB.webp",
-      "size": 19240,
+      "size": 32762,
       "rede": "facebook",
       "data": "2026-08-12",
       "dia": "Qua",
@@ -450,7 +450,7 @@
     },
     {
       "relpath": "posts/12-post-FB.webp",
-      "size": 13362,
+      "size": 54796,
       "rede": "facebook",
       "data": "2026-08-19",
       "dia": "Qua",
@@ -464,7 +464,7 @@
     },
     {
       "relpath": "posts/13-post-FB.webp",
-      "size": 14736,
+      "size": 54310,
       "rede": "facebook",
       "data": "2026-08-29",
       "dia": "Sáb",
