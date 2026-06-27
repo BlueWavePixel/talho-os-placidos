@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Plano de Conteúdo · Julho 2026 — Os Plácidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#A30000; --red-dark:#6B0000; --ink:#1A1A1A; --ink-2:#141414;
+    --gold:#B8860B; --gold-soft:#d9a93a; --cloud:#F5F7FA; --muted:#9a9a9a;
+    --card:#202020; --line:#333; --shadow:0 8px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif; background:var(--ink-2); color:var(--cloud);
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.bebas{font-family:'Bebas Neue',Impact,sans-serif; font-weight:400; letter-spacing:.5px}
+
+  /* ---- Header ---- */
+  header{
+    position:sticky; top:0; z-index:40; background:rgba(20,20,20,.92);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+    display:flex; align-items:center; gap:16px; padding:12px 22px;
+  }
+  header img.logo{height:44px}
+  header .htxt{display:flex; flex-direction:column; line-height:1.1}
+  header .htxt b{font-size:13px; letter-spacing:1px; color:var(--gold-soft); text-transform:uppercase}
+  header .htxt span{font-size:13px; color:var(--muted)}
+  header .spacer{flex:1}
+  header .badge-bwp{font-size:11px; color:var(--muted); text-align:right}
+  header .badge-bwp b{color:var(--cloud); font-weight:600}
+
+  /* ---- Hero / estratégia ---- */
+  .hero{
+    background:
+      radial-gradient(900px 380px at 80% -10%, rgba(163,0,0,.45), transparent 60%),
+      linear-gradient(160deg,#231012 0%, var(--ink) 55%, #100a0a 100%);
+    padding:54px 22px 40px; border-bottom:1px solid var(--line);
+  }
+  .hero-wrap{max-width:1180px; margin:0 auto}
+  .hero .kicker{color:var(--gold-soft); letter-spacing:3px; font-size:13px; font-weight:600; text-transform:uppercase}
+  .hero h1{font-size:clamp(40px,7vw,82px); line-height:.95; margin:6px 0 4px}
+  .hero .sub{color:var(--muted); font-size:15px; margin-bottom:26px}
+  .hero .sub b{color:var(--cloud)}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-bottom:22px}
+  .card-s{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+  .card-s .lbl{font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold-soft); margin-bottom:6px; font-weight:600}
+  .card-s .val{font-size:15px; color:var(--cloud)}
+  .card-s.kpi{background:linear-gradient(135deg,var(--red),var(--red-dark)); border-color:transparent}
+  .card-s.kpi .lbl{color:#ffd9a0}
+
+  .vol{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+  .vol .v{flex:1; min-width:90px; text-align:center; background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:14px 8px}
+  .vol .v b{font-family:'Bebas Neue',sans-serif; font-size:40px; display:block; line-height:1; color:var(--cloud)}
+  .vol .v span{font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--muted)}
+
+  .marcos{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+  .marco{display:flex; align-items:center; gap:10px; background:rgba(184,134,11,.12); border:1px solid rgba(184,134,11,.4); border-radius:999px; padding:8px 16px}
+  .marco .d{font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--gold-soft); line-height:1}
+  .marco .t{font-size:13px}
+  .marco .t b{display:block}
+  .marco .t span{color:var(--muted); font-size:11px}
+
+  /* ---- Filtros ---- */
+  .toolbar{position:sticky; top:69px; z-index:30; background:rgba(20,20,20,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:12px 22px; display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  .filter{background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:7px 16px; font-size:13px; font-weight:600; cursor:pointer; transition:.18s; font-family:inherit}
+  .filter:hover{color:var(--cloud); border-color:#555}
+  .filter.active{background:var(--red); color:#fff; border-color:var(--red)}
+  .filter .n{opacity:.7; font-weight:400; margin-left:4px}
+  .toolbar .hint{margin-left:auto; color:var(--muted); font-size:12px}
+
+  /* ---- Grelha ---- */
+  .gallery{max-width:1180px; margin:0 auto; padding:30px 22px 10px; display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; align-items:start}
+  .item{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); transition:transform .18s, border-color .18s}
+  .item:hover{transform:translateY(-4px); border-color:#4a4a4a}
+  .thumb{position:relative; cursor:zoom-in; background:#000; overflow:hidden}
+  .thumb img{width:100%; display:block}
+  .thumb .pills{position:absolute; top:10px; left:10px; display:flex; gap:6px; flex-wrap:wrap}
+  .pill{font-size:10px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; padding:4px 9px; border-radius:999px; backdrop-filter:blur(4px)}
+  .pill.fmt{background:rgba(0,0,0,.6); color:#fff; border:1px solid rgba(255,255,255,.25)}
+  .pill.rede{background:rgba(0,0,0,.6); color:#fff; border:1px solid rgba(255,255,255,.25)}
+  .thumb .date{position:absolute; bottom:10px; right:10px; font-size:11px; background:rgba(0,0,0,.7); color:var(--gold-soft); padding:4px 9px; border-radius:8px; font-weight:600}
+  .meta{padding:14px 16px 16px}
+  .meta .tipo{display:inline-block; font-size:10px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; padding:3px 8px; border-radius:6px; margin-bottom:8px}
+  .meta h3{font-size:21px; line-height:1; margin-bottom:6px; color:var(--cloud)}
+  .meta .hook{font-size:14px; color:#e7c8a0; font-style:italic; margin-bottom:8px}
+  .meta .copy{font-size:13px; color:#cfcfcf; margin-bottom:10px; white-space:pre-line}
+  .meta .tags{font-size:12px; color:var(--gold-soft); margin-bottom:8px; word-spacing:2px}
+  .meta .cta{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--ink); background:var(--gold); padding:6px 12px; border-radius:999px}
+  .meta .cta::before{content:"➜"}
+  .actions{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+  .btn-act{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; cursor:pointer; border-radius:8px; padding:7px 12px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--cloud); text-decoration:none; transition:.15s; font-family:inherit}
+  .btn-act:hover{border-color:#666; background:rgba(255,255,255,.1)}
+  .btn-act.copied{background:var(--gold); color:var(--ink); border-color:var(--gold)}
+
+  .tipo.promocional{background:var(--red); color:#fff}
+  .tipo.sazonal{background:var(--gold); color:#1a1a1a}
+  .tipo.educativo{background:#3d5a80; color:#fff}
+  .tipo.bts{background:#4A3520; color:#f0d9b5}
+  .tipo.produtos{background:#7a1f1f; color:#fff}
+
+  /* ---- Lightbox ---- */
+  .lb{position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.93); display:none; align-items:center; justify-content:center; padding:24px; cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:min(92vw,520px); max-height:90vh; border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .lb .close{position:absolute; top:18px; right:24px; font-size:34px; color:#fff; cursor:pointer; line-height:1; opacity:.8}
+  .lb .close:hover{opacity:1}
+
+  /* ---- Footer ---- */
+  footer{text-align:center; padding:40px 22px 50px; border-top:1px solid var(--line); margin-top:30px; color:var(--muted); font-size:13px}
+  footer .slogan{font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--cloud); letter-spacing:1px; margin-bottom:6px}
+  footer a{color:var(--gold-soft); text-decoration:none}
+  .empty{grid-column:1/-1; text-align:center; color:var(--muted); padding:50px}
+
+  @media(max-width:600px){
+    header .badge-bwp{display:none}
+    .gallery{grid-template-columns:1fr 1fr; gap:12px; padding:20px 12px}
+    .meta h3{font-size:18px}
+    .meta .copy{display:none}
+    .toolbar{top:69px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.png" class="logo" alt="Os Plácidos Talho">
+  <div class="htxt">
+    <b>Plano de Conteúdo</b>
+    <span>Julho 2026</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="badge-bwp">por <b>BlueWavePixel</b><br>Marketing Digital · Webdesign</div>
+</header>
+
+<section class="hero">
+  <div class="hero-wrap">
+    <div class="kicker" id="k-cliente"></div>
+    <h1 id="k-tema"></h1>
+    <p class="sub" id="k-periodo"></p>
+
+    <div class="cards">
+      <div class="card-s"><div class="lbl">Objetivo do mês</div><div class="val" id="k-objetivo"></div></div>
+      <div class="card-s kpi"><div class="lbl">KPI principal</div><div class="val" id="k-kpi"></div></div>
+      <div class="card-s"><div class="lbl">Tom de comunicação</div><div class="val" id="k-tom"></div></div>
+      <div class="card-s"><div class="lbl">Redes · Horário</div><div class="val" id="k-redes"></div></div>
+    </div>
+
+    <div class="vol" id="k-vol"></div>
+    <div class="marcos" id="k-marcos"></div>
+  </div>
+</section>
+
+<div class="toolbar" id="toolbar">
+  <button class="filter active" data-f="all">Tudo</button>
+  <button class="filter" data-f="post">Posts feed</button>
+  <button class="filter" data-f="story">Stories</button>
+  <button class="filter" data-f="reel">Reels</button>
+  <button class="filter" data-f="instagram">Instagram</button>
+  <button class="filter" data-f="facebook">Facebook</button>
+  <span class="hint">Amplia na imagem · copia a legenda · descarrega o PNG</span>
+</div>
+
+<main class="gallery" id="gallery"></main>
+
+<div class="lb" id="lb"><span class="close">&times;</span><img id="lb-img" src="" alt=""></div>
+
+<footer>
+  <div class="slogan">Cada Pixel. Cada Possibilidade.</div>
+  <div>Plano produzido pela <b style="color:#fff">BlueWavePixel</b> para Os Plácidos · Talho e Charcutaria</div>
+  <div style="margin-top:6px">Próximo passo: aprovar o plano, confirmar os pré-requisitos e agendar as publicações.</div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  const S = window.STRATEGY, C = window.CONTENT;
+  const TIPO_LABEL = {promocional:'Promocional', sazonal:'Sazonal', educativo:'Educativo', bts:'Bastidores', produtos:'Produtos'};
+  const FMT_LABEL = {post:'Post', story:'Story', reel:'Reel'};
+  const REDE_LABEL = {instagram:'Instagram', facebook:'Facebook'};
+
+  // ---- Hero ----
+  document.getElementById('k-cliente').textContent = S.cliente;
+  document.getElementById('k-tema').textContent = S.tema;
+  document.getElementById('k-periodo').innerHTML = '<b>'+S.periodo+'</b>';
+  document.getElementById('k-objetivo').textContent = S.objetivo;
+  document.getElementById('k-kpi').textContent = S.kpi;
+  document.getElementById('k-tom').textContent = S.tom;
+  document.getElementById('k-redes').textContent = S.redes + ' · ' + S.horario;
+
+  document.getElementById('k-vol').innerHTML =
+    [['posts','Posts feed'],['stories','Stories'],['reels','Reels']]
+    .map(([k,l])=>`<div class="v"><b>${S.volume[k]}</b><span>${l}</span></div>`).join('');
+
+  document.getElementById('k-marcos').innerHTML = S.marcos.map(m=>
+    `<div class="marco"><div class="d">${m.data}</div><div class="t"><b>${m.label}</b><span>${m.nota}</span></div></div>`).join('');
+
+  // ---- Galeria ----
+  const gallery = document.getElementById('gallery');
+  function render(filter){
+    const items = C.filter(it => filter==='all' || it.formato===filter || it.rede===filter);
+    if(!items.length){ gallery.innerHTML = '<div class="empty">Sem itens para este filtro.</div>'; return; }
+    gallery.innerHTML = items.map(it=>{
+      const [y,mo,d] = it.data.split('-');
+      const dateTxt = `${d}/${mo} · ${it.dia}`;
+      const tags = (it.hashtags||[]).slice(0,4).join(' ');
+      const copy = it.copy ? `<div class="copy">${esc(it.copy)}</div>` : '';
+      const hook = it.hook ? `<div class="hook">“${esc(it.hook)}”</div>` : '';
+      const cta  = it.cta ? `<div class="cta">${esc(it.cta)}</div>` : '';
+      const tagsHtml = tags ? `<div class="tags">${esc(tags)}</div>` : '';
+      return `<article class="item">
+        <div class="thumb" onclick="zoom('images/${it.relpath}')">
+          <div class="pills">
+            <span class="pill fmt">${FMT_LABEL[it.formato]||it.formato}</span>
+            <span class="pill rede">${REDE_LABEL[it.rede]||it.rede}</span>
+          </div>
+          <img loading="lazy" src="images/${it.relpath}" alt="${esc(it.tema)}">
+          <span class="date">${dateTxt}</span>
+        </div>
+        <div class="meta">
+          <span class="tipo ${it.tipo}">${TIPO_LABEL[it.tipo]||it.tipo}</span>
+          <h3>${esc(it.tema)}</h3>
+          ${hook}${copy}${tagsHtml}${cta}
+          <div class="actions">
+            <button class="btn-act" onclick="copyCap('${it.relpath}', this)">📋 Copiar legenda</button>
+            <a class="btn-act" href="images-png/${it.relpath.replace('.webp','.png')}" download>⬇ PNG</a>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  }
+  function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  document.querySelectorAll('.filter').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      render(b.dataset.f);
+      window.scrollTo({top:document.getElementById('toolbar').offsetTop-70, behavior:'smooth'});
+    });
+  });
+
+  // contagens nos filtros
+  const counts = {all:C.length, post:0, story:0, reel:0, instagram:0, facebook:0};
+  C.forEach(it=>{counts[it.formato]++; counts[it.rede]++;});
+  document.querySelectorAll('.filter').forEach(b=>{
+    const n = counts[b.dataset.f]; if(n!==undefined) b.innerHTML += ` <span class="n">${n}</span>`;
+  });
+
+  // ---- Copiar legenda ----
+  const CAP = {};
+  C.forEach(it=>{
+    const p=[];
+    if(it.hook) p.push(it.hook);
+    if(it.copy) p.push(it.copy);
+    if(it.cta) p.push(it.cta);
+    if(it.hashtags && it.hashtags.length) p.push(it.hashtags.join(' '));
+    CAP[it.relpath] = p.join('\n\n');
+  });
+  window.copyCap = (rel, btn) => {
+    const txt = CAP[rel] || '';
+    const done = () => { const o=btn.textContent; btn.textContent='✓ Copiado'; btn.classList.add('copied'); setTimeout(()=>{btn.textContent=o; btn.classList.remove('copied');},1500); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done)); }
+    else fallback(txt, done);
+  };
+  function fallback(txt, done){ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){} document.body.removeChild(ta); }
+
+  // ---- Lightbox ----
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+  window.zoom = src => { lbImg.src = src; lb.classList.add('open'); };
+  lb.addEventListener('click', ()=>lb.classList.remove('open'));
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') lb.classList.remove('open'); });
+
+  render('all');
+</script>
+</body>
+</html>
