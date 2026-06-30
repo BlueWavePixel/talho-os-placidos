@@ -25,13 +25,7 @@
   "bg_overlay": 0.64,
   "background_post": null,
   "background_story": null,
-  "background_map": [
-    { "match": ["entremeada"], "photo": "multimedia/produtos_talho/novilho/entremeada-de-novilho.jpeg" },
-    { "match": ["picanha", "costoleta", "costoletas", "novilho", "vazia", "vaca"], "photo": "multimedia/produtos_talho/novilho/bife-de-novilho.jpeg" },
-    { "match": ["bifana", "bifanas", "lombo", "entrecosto", "porco", "hambúrguer", "hamburguer", "hambúrgueres", "almôndega", "almondega", "picada"], "photo": "multimedia/produtos_talho/porco/guisar-de-porco.jpeg" },
-    { "match": ["farinheira"], "photo": "multimedia/produtos_talho/enchidos/farinheira.jpeg" },
-    { "match": ["chouriço", "chourico", "enchido", "enchidos", "charcutaria", "alheira", "tábua", "tabua"], "photo": "multimedia/produtos_talho/enchidos/chourico-corrente.jpeg" }
-  ],
+  "background_map": [],
   "background_pool": [
     "multimedia/iStock-1303324758.jpg",
     "multimedia/produtos_talho/novilho/bife-de-novilho.jpeg",

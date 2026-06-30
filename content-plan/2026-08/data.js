@@ -27,7 +27,7 @@ window.CONTENT = [
   {
     "relpath": "posts/01-post-IG.webp",
     "jpg": "posts/01-post-IG.jpg",
-    "size": 84840,
+    "size": 129602,
     "rede": "instagram",
     "data": "2026-08-01",
     "dia": "Sáb",
@@ -103,7 +103,7 @@ window.CONTENT = [
   {
     "relpath": "posts/03-post-IG.webp",
     "jpg": "posts/03-post-IG.jpg",
-    "size": 80254,
+    "size": 81164,
     "rede": "instagram",
     "data": "2026-08-08",
     "dia": "Sáb",
@@ -126,7 +126,7 @@ window.CONTENT = [
   {
     "relpath": "reels/01-reel-IG.webp",
     "jpg": "reels/01-reel-IG.jpg",
-    "size": 98244,
+    "size": 160536,
     "rede": "instagram",
     "data": "2026-08-08",
     "dia": "Sáb",
@@ -149,7 +149,7 @@ window.CONTENT = [
   {
     "relpath": "stories/03-story-IG.webp",
     "jpg": "stories/03-story-IG.jpg",
-    "size": 82820,
+    "size": 79188,
     "rede": "instagram",
     "data": "2026-08-08",
     "dia": "Sáb",
@@ -164,7 +164,7 @@ window.CONTENT = [
   {
     "relpath": "posts/04-post-IG.webp",
     "jpg": "posts/04-post-IG.jpg",
-    "size": 88730,
+    "size": 119872,
     "rede": "instagram",
     "data": "2026-08-12",
     "dia": "Qua",
@@ -217,7 +217,7 @@ window.CONTENT = [
   {
     "relpath": "posts/05-post-IG.webp",
     "jpg": "posts/05-post-IG.jpg",
-    "size": 83946,
+    "size": 80672,
     "rede": "instagram",
     "data": "2026-08-15",
     "dia": "Sáb",
@@ -278,7 +278,7 @@ window.CONTENT = [
   {
     "relpath": "posts/06-post-IG.webp",
     "jpg": "posts/06-post-IG.jpg",
-    "size": 80308,
+    "size": 85252,
     "rede": "instagram",
     "data": "2026-08-19",
     "dia": "Qua",
@@ -331,7 +331,7 @@ window.CONTENT = [
   {
     "relpath": "posts/07-post-IG.webp",
     "jpg": "posts/07-post-IG.jpg",
-    "size": 85200,
+    "size": 82822,
     "rede": "instagram",
     "data": "2026-08-22",
     "dia": "Sáb",
@@ -354,7 +354,7 @@ window.CONTENT = [
   {
     "relpath": "reels/03-reel-IG.webp",
     "jpg": "reels/03-reel-IG.jpg",
-    "size": 91922,
+    "size": 90526,
     "rede": "instagram",
     "data": "2026-08-22",
     "dia": "Sáb",
@@ -376,7 +376,7 @@ window.CONTENT = [
   {
     "relpath": "stories/09-story-IG.webp",
     "jpg": "stories/09-story-IG.jpg",
-    "size": 91194,
+    "size": 71704,
     "rede": "instagram",
     "data": "2026-08-22",
     "dia": "Sáb",
@@ -391,7 +391,7 @@ window.CONTENT = [
   {
     "relpath": "posts/08-post-IG.webp",
     "jpg": "posts/08-post-IG.jpg",
-    "size": 80912,
+    "size": 76504,
     "rede": "instagram",
     "data": "2026-08-26",
     "dia": "Qua",
@@ -414,7 +414,7 @@ window.CONTENT = [
   {
     "relpath": "stories/10-story-IG.webp",
     "jpg": "stories/10-story-IG.jpg",
-    "size": 73100,
+    "size": 92342,
     "rede": "instagram",
     "data": "2026-08-26",
     "dia": "Qua",
@@ -429,7 +429,7 @@ window.CONTENT = [
   {
     "relpath": "posts/09-post-IG.webp",
     "jpg": "posts/09-post-IG.jpg",
-    "size": 86854,
+    "size": 75090,
     "rede": "instagram",
     "data": "2026-08-29",
     "dia": "Sáb",
