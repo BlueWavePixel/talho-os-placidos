@@ -33,8 +33,10 @@
     { "match": ["chouriço", "chourico", "enchido", "enchidos", "charcutaria", "alheira", "tábua", "tabua"], "photo": "multimedia/produtos_talho/enchidos/chourico-corrente.jpeg" }
   ],
   "background_pool": [
+    "multimedia/iStock-1303324758.jpg",
     "multimedia/produtos_talho/novilho/bife-de-novilho.jpeg",
     "multimedia/produtos_talho/enchidos/chourico-corrente.jpeg",
+    "multimedia/iStock-2203736755.jpg",
     "multimedia/produtos_talho/porco/guisar-de-porco.jpeg",
     "multimedia/produtos_talho/novilho/vazia-de-novilho.jpeg",
     "multimedia/produtos_talho/enchidos/farinheira.jpeg",

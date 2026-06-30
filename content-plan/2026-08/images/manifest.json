@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-27T22:25:50.924Z",
+  "generated_at": "2026-06-30T21:11:20.682Z",
   "cliente": "Os Plácidos Talho",
   "mes": "2026-08",
   "files": [
@@ -27,7 +27,7 @@
     },
     {
       "relpath": "stories/01-story-IG.webp",
-      "size": 77696,
+      "size": 141756,
       "rede": "instagram",
       "data": "2026-08-01",
       "dia": "Sáb",
@@ -157,7 +157,7 @@
     },
     {
       "relpath": "stories/04-story-IG.webp",
-      "size": 80486,
+      "size": 115792,
       "rede": "instagram",
       "data": "2026-08-12",
       "dia": "Qua",
@@ -171,7 +171,7 @@
     },
     {
       "relpath": "stories/05-story-IG.webp",
-      "size": 75624,
+      "size": 65322,
       "rede": "instagram",
       "data": "2026-08-14",
       "dia": "Sex",
@@ -229,7 +229,7 @@
     },
     {
       "relpath": "stories/06-story-IG.webp",
-      "size": 69898,
+      "size": 84116,
       "rede": "instagram",
       "data": "2026-08-15",
       "dia": "Sáb",
@@ -265,7 +265,7 @@
     },
     {
       "relpath": "stories/07-story-IG.webp",
-      "size": 60792,
+      "size": 75644,
       "rede": "instagram",
       "data": "2026-08-19",
       "dia": "Qua",
@@ -279,7 +279,7 @@
     },
     {
       "relpath": "stories/08-story-IG.webp",
-      "size": 92478,
+      "size": 64768,
       "rede": "instagram",
       "data": "2026-08-21",
       "dia": "Sex",
@@ -408,7 +408,7 @@
     },
     {
       "relpath": "stories/11-story-IG.webp",
-      "size": 51390,
+      "size": 93518,
       "rede": "instagram",
       "data": "2026-08-29",
       "dia": "Sáb",
@@ -422,7 +422,7 @@
     },
     {
       "relpath": "posts/10-post-FB.webp",
-      "size": 43468,
+      "size": 73868,
       "rede": "facebook",
       "data": "2026-08-01",
       "dia": "Sáb",
@@ -436,7 +436,7 @@
     },
     {
       "relpath": "posts/11-post-FB.webp",
-      "size": 32762,
+      "size": 59640,
       "rede": "facebook",
       "data": "2026-08-12",
       "dia": "Qua",
@@ -450,7 +450,7 @@
     },
     {
       "relpath": "posts/12-post-FB.webp",
-      "size": 54796,
+      "size": 42448,
       "rede": "facebook",
       "data": "2026-08-19",
       "dia": "Qua",
@@ -464,7 +464,7 @@
     },
     {
       "relpath": "posts/13-post-FB.webp",
-      "size": 54310,
+      "size": 31916,
       "rede": "facebook",
       "data": "2026-08-29",
       "dia": "Sáb",

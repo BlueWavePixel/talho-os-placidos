@@ -70,7 +70,7 @@ window.CONTENT = [
   {
     "relpath": "posts/02-post-IG.webp",
     "jpg": "posts/02-post-IG.jpg",
-    "size": 89592,
+    "size": 89170,
     "rede": "instagram",
     "data": "2026-07-08",
     "dia": "Qua",
@@ -195,7 +195,7 @@ window.CONTENT = [
   {
     "relpath": "stories/04-story-IG.webp",
     "jpg": "stories/04-story-IG.jpg",
-    "size": 81596,
+    "size": 115644,
     "rede": "instagram",
     "data": "2026-07-15",
     "dia": "Qua",
@@ -210,7 +210,7 @@ window.CONTENT = [
   {
     "relpath": "stories/05-story-IG.webp",
     "jpg": "stories/05-story-IG.jpg",
-    "size": 77786,
+    "size": 67256,
     "rede": "instagram",
     "data": "2026-07-17",
     "dia": "Sex",
@@ -248,7 +248,7 @@ window.CONTENT = [
   {
     "relpath": "reels/02-reel-IG.webp",
     "jpg": "reels/02-reel-IG.jpg",
-    "size": 94232,
+    "size": 95468,
     "rede": "instagram",
     "data": "2026-07-18",
     "dia": "Sáb",
@@ -309,7 +309,7 @@ window.CONTENT = [
   {
     "relpath": "stories/07-story-IG.webp",
     "jpg": "stories/07-story-IG.jpg",
-    "size": 56090,
+    "size": 70888,
     "rede": "instagram",
     "data": "2026-07-22",
     "dia": "Qua",
@@ -324,7 +324,7 @@ window.CONTENT = [
   {
     "relpath": "stories/08-story-IG.webp",
     "jpg": "stories/08-story-IG.jpg",
-    "size": 98712,
+    "size": 70270,
     "rede": "instagram",
     "data": "2026-07-24",
     "dia": "Sex",
@@ -384,7 +384,7 @@ window.CONTENT = [
   {
     "relpath": "stories/09-story-IG.webp",
     "jpg": "stories/09-story-IG.jpg",
-    "size": 87762,
+    "size": 60272,
     "rede": "instagram",
     "data": "2026-07-25",
     "dia": "Sáb",
@@ -437,7 +437,7 @@ window.CONTENT = [
   {
     "relpath": "stories/11-story-IG.webp",
     "jpg": "stories/11-story-IG.jpg",
-    "size": 51228,
+    "size": 93312,
     "rede": "instagram",
     "data": "2026-07-31",
     "dia": "Sex",
@@ -452,7 +452,7 @@ window.CONTENT = [
   {
     "relpath": "posts/09-post-FB.webp",
     "jpg": "posts/09-post-FB.jpg",
-    "size": 59426,
+    "size": 44120,
     "rede": "facebook",
     "data": "2026-07-04",
     "dia": "Sáb",
@@ -482,7 +482,7 @@ window.CONTENT = [
   {
     "relpath": "posts/11-post-FB.webp",
     "jpg": "posts/11-post-FB.jpg",
-    "size": 30394,
+    "size": 57302,
     "rede": "facebook",
     "data": "2026-07-18",
     "dia": "Sáb",
@@ -497,7 +497,7 @@ window.CONTENT = [
   {
     "relpath": "posts/12-post-FB.webp",
     "jpg": "posts/12-post-FB.jpg",
-    "size": 56756,
+    "size": 44298,
     "rede": "facebook",
     "data": "2026-07-25",
     "dia": "Sáb",
