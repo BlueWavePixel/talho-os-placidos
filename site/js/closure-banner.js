@@ -1,10 +1,11 @@
 /**
- * Banner de Encerramento Abril/Maio 2026 - Talho Os Plácidos
+ * Banner de Férias de Verão 2026 - Talho Os Plácidos
  * Mostra barra no topo em todas as páginas + caixa destacada na homepage.
- * Troca automática após 25/04 e remove-se após 02/05 (Europe/Lisbon).
+ * Aviso antecipado a partir de 01/08, troca para "fechado" a partir de 09/08,
+ * remove-se a partir da reabertura em 25/08 (Europe/Lisbon).
  */
 (function () {
-  var DISMISS_KEY = "placidos_closure_2026_dismissed";
+  var DISMISS_KEY = "placidos_vacation_2026_dismissed";
 
   function getState() {
     function lisbonNow() {
@@ -16,27 +17,23 @@
       }
     }
     var now = lisbonNow();
-    var v2Start = new Date(2026, 3, 26, 0, 0, 0);
-    var endAll = new Date(2026, 4, 3, 0, 0, 0);
-    if (now >= endAll) return null;
-    if (now >= v2Start) return "v2";
-    return "v1";
+    var preStart = new Date(2026, 7, 1, 0, 0, 0);
+    var closedStart = new Date(2026, 7, 9, 0, 0, 0);
+    var reopenDate = new Date(2026, 7, 25, 0, 0, 0);
+    if (now < preStart || now >= reopenDate) return null;
+    if (now >= closedStart) return "closed";
+    return "pre";
   }
 
   var state = getState();
   if (!state) return;
   if (sessionStorage.getItem(DISMISS_KEY) === state) return;
 
-  var DATES_V1 = [
-    { d: "Sábado, 25 de abril", t: "Encerramento do Mercado Municipal (Dia da Liberdade)" },
-    { d: "Sexta, 1 de maio", t: "Encerramento do Mercado Municipal (Dia do Trabalhador)" },
-    { d: "Sábado, 2 de maio", t: "Encerramento do Talho Os Plácidos (Dia de descanso)" }
+  var DATES = [
+    { d: "Sábado, 8 de agosto", t: "Último dia de trabalho antes das férias" },
+    { d: "9 a 24 de agosto", t: "Encerrado para férias" },
+    { d: "Terça, 25 de agosto", t: "Reabertura, com tudo!" }
   ];
-  var DATES_V2 = [
-    { d: "Sexta, 1 de maio", t: "Encerramento do Mercado Municipal (Dia do Trabalhador)" },
-    { d: "Sábado, 2 de maio", t: "Encerramento do Talho Os Plácidos (Dia de descanso)" }
-  ];
-  var dates = state === "v1" ? DATES_V1 : DATES_V2;
 
   var style = document.createElement("style");
   style.textContent =
@@ -69,7 +66,7 @@
   var banner = document.createElement("div");
   banner.id = "closure-banner";
   banner.setAttribute("role", "banner");
-  banner.setAttribute("aria-label", "Aviso de encerramento");
+  banner.setAttribute("aria-label", "Aviso de férias");
 
   var inner = document.createElement("div");
   inner.className = "cls-inner";
@@ -77,18 +74,19 @@
   var icon = document.createElement("span");
   icon.className = "cls-icon";
   icon.setAttribute("aria-hidden", "true");
-  icon.textContent = "\u26A0\uFE0F";
+  icon.textContent = state === "pre" ? "\u{1F334}" : "\u{1F3D6}️";
 
   var msg = document.createElement("p");
   msg.className = "cls-msg";
-  var topText = state === "v1"
-    ? "Encerrado a 25 de abril, 1 e 2 de maio"
-    : "Encerrado a 1 e 2 de maio";
   msg.appendChild(document.createTextNode("O "));
   var strong = document.createElement("strong");
   strong.textContent = "Talho Os Plácidos";
   msg.appendChild(strong);
-  msg.appendChild(document.createTextNode(" estará " + topText + "."));
+  if (state === "pre") {
+    msg.appendChild(document.createTextNode(" fecha para férias de 9 a 24 de agosto. Última encomenda: sábado, 8."));
+  } else {
+    msg.appendChild(document.createTextNode(" está de férias. Reabrimos terça-feira, 25 de agosto."));
+  }
 
   var closeBtn = document.createElement("button");
   closeBtn.className = "cls-close";
@@ -127,14 +125,14 @@
     var box = document.createElement("aside");
     box.className = "cls-box";
     box.setAttribute("role", "note");
-    box.setAttribute("aria-label", "Informação de encerramento");
+    box.setAttribute("aria-label", "Informação de férias");
 
     var header = document.createElement("div");
     header.className = "cls-box-header";
     var bIcon = document.createElement("div");
     bIcon.className = "cls-box-icon";
     bIcon.setAttribute("aria-hidden", "true");
-    bIcon.textContent = "\u26A0\uFE0F";
+    bIcon.textContent = state === "pre" ? "\u{1F334}" : "\u{1F3D6}️";
     var titleWrap = document.createElement("div");
     var title = document.createElement("h2");
     title.className = "cls-box-title";
@@ -153,15 +151,19 @@
     var introName = document.createElement("strong");
     introName.textContent = "Talho Os Plácidos";
     intro.appendChild(introName);
-    intro.appendChild(document.createTextNode(" estará "));
-    var introClosed = document.createElement("strong");
-    introClosed.textContent = "encerrado";
-    intro.appendChild(introClosed);
-    intro.appendChild(document.createTextNode(" nos seguintes dias:"));
+    if (state === "pre") {
+      intro.appendChild(document.createTextNode(" vai fazer uma pausa de Verão. Ficamos assim:"));
+    } else {
+      intro.appendChild(document.createTextNode(" está de "));
+      var introClosed = document.createElement("strong");
+      introClosed.textContent = "férias";
+      intro.appendChild(introClosed);
+      intro.appendChild(document.createTextNode(". Ficamos assim:"));
+    }
 
     var list = document.createElement("ul");
     list.className = "cls-box-list";
-    dates.forEach(function (item) {
+    DATES.forEach(function (item) {
       var li = document.createElement("li");
       var s = document.createElement("strong");
       s.textContent = item.d;
@@ -172,7 +174,9 @@
 
     var outro = document.createElement("p");
     outro.className = "cls-box-outro";
-    outro.textContent = "Obrigado pela compreensão. Contamos consigo no regresso!";
+    outro.textContent = state === "pre"
+      ? "Aproveita para fazer a tua encomenda antes da pausa. Até já!"
+      : "Voltamos com tudo a 25 de agosto. Obrigado pela compreensão!";
 
     box.appendChild(header);
     box.appendChild(intro);
