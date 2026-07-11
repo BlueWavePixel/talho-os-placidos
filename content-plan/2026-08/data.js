@@ -3,22 +3,27 @@ window.STRATEGY = {
   "cliente": "Os Plácidos · Talho e Charcutaria",
   "mes_label": "Agosto 2026",
   "periodo": "1 a 31 de Agosto de 2026",
-  "tema": "Auge do Verão e mês de família",
-  "objetivo": "Manter o ritmo do churrasco de fim de semana e capitalizar o feriado da Assunção (15/08, sábado, loja aberta) com pré-encomendas. Fechar o Verão a preparar Setembro.",
-  "kpi": "Pré-encomendas (feriado 15/08) + avaliações Google · 939 372 440",
+  "tema": "Início de Agosto em força, depois pausa de férias (9-24/08)",
+  "objetivo": "Garantir encomendas antes do fecho (1-8/08), avisar bem do período de férias e reativar a comunidade no regresso (25/08).",
+  "kpi": "Encomendas antes do fecho + avaliações Google · 939 372 440",
   "tom": "Próximo, popular, orgulhoso da tradição",
   "redes": "Instagram @talhoosplacidos · Facebook",
-  "horario": "Ter a Sáb · 07h-13h (aberto no feriado de 15/08)",
+  "horario": "Ter a Sáb · 07h-13h (fechado 9-24/08 para férias)",
   "volume": {
-    "posts": 13,
-    "stories": 15,
-    "reels": 4
+    "posts": 9,
+    "stories": 7,
+    "reels": 1
   },
   "marcos": [
     {
-      "data": "15/08",
-      "label": "Assunção",
-      "nota": "Sábado · feriado, loja aberta"
+      "data": "08/08",
+      "label": "Último dia antes das férias",
+      "nota": "Sábado · encerra a seguir"
+    },
+    {
+      "data": "25/08",
+      "label": "Reabertura",
+      "nota": "Terça · de volta com tudo"
     }
   ]
 };
@@ -26,7 +31,6 @@ window.STRATEGY = {
 window.CONTENT = [
   {
     "relpath": "posts/01-post-IG.webp",
-    "jpg": "posts/01-post-IG.jpg",
     "size": 129602,
     "rede": "instagram",
     "data": "2026-08-01",
@@ -45,11 +49,11 @@ window.CONTENT = [
       "#TalhoTradicional"
     ],
     "cta": "Encomenda já: 939 372 440 (WhatsApp)",
-    "tipo": "promocional"
+    "tipo": "promocional",
+    "jpg": "posts/01-post-IG.jpg"
   },
   {
     "relpath": "stories/01-story-IG.webp",
-    "jpg": "stories/01-story-IG.jpg",
     "size": 141756,
     "rede": "instagram",
     "data": "2026-08-01",
@@ -60,11 +64,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "",
-    "tipo": "bts"
+    "tipo": "bts",
+    "jpg": "stories/01-story-IG.jpg"
   },
   {
     "relpath": "posts/02-post-IG.webp",
-    "jpg": "posts/02-post-IG.jpg",
     "size": 84114,
     "rede": "instagram",
     "data": "2026-08-05",
@@ -83,11 +87,11 @@ window.CONTENT = [
       "#CarneDeQualidade"
     ],
     "cta": "Diz-nos quantos são: 939 372 440",
-    "tipo": "educativo"
+    "tipo": "educativo",
+    "jpg": "posts/02-post-IG.jpg"
   },
   {
     "relpath": "stories/02-story-IG.webp",
-    "jpg": "stories/02-story-IG.jpg",
     "size": 76200,
     "rede": "instagram",
     "data": "2026-08-05",
@@ -98,11 +102,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "enquete 2 opções",
-    "tipo": "educativo"
+    "tipo": "educativo",
+    "jpg": "stories/02-story-IG.jpg"
   },
   {
     "relpath": "posts/03-post-IG.webp",
-    "jpg": "posts/03-post-IG.jpg",
     "size": 81164,
     "rede": "instagram",
     "data": "2026-08-08",
@@ -121,11 +125,11 @@ window.CONTENT = [
       "#CarneFresca"
     ],
     "cta": "Reserva: 939 372 440",
-    "tipo": "produtos"
+    "tipo": "produtos",
+    "jpg": "posts/03-post-IG.jpg"
   },
   {
     "relpath": "reels/01-reel-IG.webp",
-    "jpg": "reels/01-reel-IG.jpg",
     "size": 160536,
     "rede": "instagram",
     "data": "2026-08-08",
@@ -144,11 +148,11 @@ window.CONTENT = [
       "#BrejosDeAzeitao"
     ],
     "cta": "Encomenda para o fim de semana",
-    "tipo": "produtos"
+    "tipo": "produtos",
+    "jpg": "reels/01-reel-IG.jpg"
   },
   {
     "relpath": "stories/03-story-IG.webp",
-    "jpg": "stories/03-story-IG.jpg",
     "size": 79188,
     "rede": "instagram",
     "data": "2026-08-08",
@@ -159,239 +163,65 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "",
-    "tipo": "bts"
+    "tipo": "bts",
+    "jpg": "stories/03-story-IG.jpg"
   },
   {
     "relpath": "posts/04-post-IG.webp",
-    "jpg": "posts/04-post-IG.jpg",
-    "size": 119872,
+    "size": 115434,
     "rede": "instagram",
-    "data": "2026-08-12",
-    "dia": "Qua",
+    "data": "2026-08-06",
+    "dia": "Qui",
     "formato": "post",
-    "tema": "A caminho do feriado: encomenda já",
-    "hook": "Sábado é feriado e dia de festa. Garante a carne antes que esgote.",
-    "copy": "No próximo Sábado (15) celebra-se a Assunção e há festa e romaria por toda a região. E nós estamos abertos, 07h-13h, como sempre. Faz a tua pré-encomenda esta semana: picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas de peru, preparados à medida.",
+    "tema": "Vamos de férias",
+    "hook": "Vamos parar para descansar, mas voltamos com tudo.",
+    "copy": "O Talho Os Plácidos vai fazer uma pausa de Verão. O nosso último dia de trabalho é sábado, 8 de agosto, e reabrimos terça-feira, 25 de agosto. Precisas de carne para esses dias? Faz a tua encomenda antes da pausa. Boas férias para todos, vemo-nos no regresso!",
     "hashtags": [
       "#OsPlacidos",
-      "#Feriado",
-      "#Assuncao",
-      "#ChurrascoDeVerao",
+      "#TalhoOsPlacidos",
+      "#Ferias",
       "#Azeitao",
       "#BrejosDeAzeitao",
-      "#TalhoTradicional"
+      "#TalhoTradicional",
+      "#MercadoDeBrejos"
     ],
-    "cta": "Pré-encomenda: 939 372 440",
-    "tipo": "promocional"
+    "cta": "Encomenda antes da pausa: 939 372 440",
+    "tipo": "sazonal",
+    "jpg": "posts/04-post-IG.jpg"
   },
   {
     "relpath": "stories/04-story-IG.webp",
-    "jpg": "stories/04-story-IG.jpg",
-    "size": 115792,
+    "size": 128978,
     "rede": "instagram",
-    "data": "2026-08-12",
-    "dia": "Qua",
+    "data": "2026-08-08",
+    "dia": "Sáb",
     "formato": "story",
-    "tema": "Contagem para o feriado",
-    "hook": "Faltam 3 dias para o feriado. Já reservaste a carne?",
+    "tema": "Véspera das férias",
+    "hook": "Hoje é o nosso último dia antes das férias. Obrigado por este Verão! Vemo-nos dia 25 de agosto.",
     "copy": "",
     "hashtags": [],
-    "cta": "countdown + sticker WhatsApp",
-    "tipo": "promocional"
+    "cta": "",
+    "tipo": "sazonal",
+    "jpg": "stories/04-story-IG.jpg"
   },
   {
     "relpath": "stories/05-story-IG.webp",
-    "jpg": "stories/05-story-IG.jpg",
-    "size": 65322,
+    "size": 78192,
     "rede": "instagram",
-    "data": "2026-08-14",
-    "dia": "Sex",
+    "data": "2026-08-25",
+    "dia": "Ter",
     "formato": "story",
-    "tema": "Última chamada feriado",
-    "hook": "Última hora: reserva ainda dá, até amanhã de manhã.",
+    "tema": "Estamos de volta",
+    "hook": "Estamos de volta! Balcão cheio e a grelha à espera. Bem-vindos de volta ao Mercado de Brejos!",
     "copy": "",
     "hashtags": [],
-    "cta": "countdown + sticker WhatsApp",
-    "tipo": "promocional"
+    "cta": "",
+    "tipo": "sazonal",
+    "jpg": "stories/05-story-IG.jpg"
   },
   {
     "relpath": "posts/05-post-IG.webp",
-    "jpg": "posts/05-post-IG.jpg",
-    "size": 80672,
-    "rede": "instagram",
-    "data": "2026-08-15",
-    "dia": "Sáb",
-    "formato": "post",
-    "tema": "Feriado da Assunção, e nós estamos cá",
-    "hook": "Feriado, festa e romaria. E a grelha não espera por ninguém.",
-    "copy": "Hoje é dia da Assunção e estamos abertos, 07h-13h, como em qualquer dia de festa. Para a mesa de hoje: picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas de peru, prontos para a brasa. Passa pelo Mercado de Brejos antes das 13h.",
-    "hashtags": [
-      "#Assuncao",
-      "#Feriado",
-      "#OsPlacidos",
-      "#ChurrascoDeVerao",
-      "#Azeitao",
-      "#BrejosDeAzeitao",
-      "#TalhoTradicional"
-    ],
-    "cta": "Aberto até às 13h · 939 372 440",
-    "tipo": "sazonal"
-  },
-  {
-    "relpath": "reels/02-reel-IG.webp",
-    "jpg": "reels/02-reel-IG.jpg",
-    "size": 95794,
-    "rede": "instagram",
-    "data": "2026-08-15",
-    "dia": "Sáb",
-    "formato": "reel",
-    "tema": "Feriado de mesa cheia",
-    "hook": "Há feriados de praia. Este é de família à volta da brasa.",
-    "copy": "A carne de festa a sair do balcão num dia de feriado: picanha, espetadas e entrecosto piano para a mesa cheia.",
-    "hashtags": [
-      "#Reels",
-      "#Assuncao",
-      "#ChurrascoDeVerao",
-      "#Picanha",
-      "#Azeitao",
-      "#OsPlacidos",
-      "#BrejosDeAzeitao"
-    ],
-    "cta": "É hoje, vem buscar até às 13h",
-    "tipo": "sazonal"
-  },
-  {
-    "relpath": "stories/06-story-IG.webp",
-    "jpg": "stories/06-story-IG.jpg",
-    "size": 84116,
-    "rede": "instagram",
-    "data": "2026-08-15",
-    "dia": "Sáb",
-    "formato": "story",
-    "tema": "Aberto no feriado",
-    "hook": "Feriado da Assunção. Aberto até às 13h, vem buscar a tua carne.",
-    "copy": "",
-    "hashtags": [],
-    "cta": "",
-    "tipo": "sazonal"
-  },
-  {
-    "relpath": "posts/06-post-IG.webp",
-    "jpg": "posts/06-post-IG.jpg",
-    "size": 85252,
-    "rede": "instagram",
-    "data": "2026-08-19",
-    "dia": "Qua",
-    "formato": "post",
-    "tema": "O Vitor e o ofício de todos os dias",
-    "hook": "Em pleno Agosto, há quem não tire férias da tradição.",
-    "copy": "Enquanto meia região está na praia, o Vitor continua atrás do balcão, todos os dias, a preparar as espetadas de peru, o lombo recheado, os hambúrgueres e a cortar a carne à frente de quem a leva. Tradição é estar cá. Vem ter connosco ao Mercado de Brejos.",
-    "hashtags": [
-      "#Bastidores",
-      "#TalhoTradicional",
-      "#OsPlacidos",
-      "#Azeitao",
-      "#Charcutaria",
-      "#BrejosDeAzeitao",
-      "#FeitoEmPortugal"
-    ],
-    "cta": "Conhece-nos · Ter-Sáb 07h-13h",
-    "tipo": "bts"
-  },
-  {
-    "relpath": "stories/07-story-IG.webp",
-    "jpg": "stories/07-story-IG.jpg",
-    "size": 75644,
-    "rede": "instagram",
-    "data": "2026-08-19",
-    "dia": "Qua",
-    "formato": "story",
-    "tema": "Caixa de perguntas",
-    "hook": "Que corte queres ver no balcão este fim de semana?",
-    "copy": "",
-    "hashtags": [],
-    "cta": "caixa de perguntas",
-    "tipo": "educativo"
-  },
-  {
-    "relpath": "stories/08-story-IG.webp",
-    "jpg": "stories/08-story-IG.jpg",
-    "size": 64768,
-    "rede": "instagram",
-    "data": "2026-08-21",
-    "dia": "Sex",
-    "formato": "story",
-    "tema": "Sexta, dia de encomendar",
-    "hook": "Amanhã é sábado. A brasa pede a tua reserva.",
-    "copy": "",
-    "hashtags": [],
-    "cta": "",
-    "tipo": "promocional"
-  },
-  {
-    "relpath": "posts/07-post-IG.webp",
-    "jpg": "posts/07-post-IG.jpg",
-    "size": 82822,
-    "rede": "instagram",
-    "data": "2026-08-22",
-    "dia": "Sáb",
-    "formato": "post",
-    "tema": "Hambúrgueres e espetadas para o fim de Verão",
-    "hook": "Os miúdos ainda estão de férias. O almoço fácil continua connosco.",
-    "copy": "Hambúrgueres feitos no balcão, salsichas frescas e espetadas de peru: a solução rápida que ainda salva muitos almoços de Agosto. Leva também o que falta para a brasa do fim de semana, picanha e entrecosto piano à tua espera.",
-    "hashtags": [
-      "#Hamburgueres",
-      "#FeitoEmCasa",
-      "#OsPlacidos",
-      "#Azeitao",
-      "#TalhoTradicional",
-      "#BrejosDeAzeitao",
-      "#Ferias"
-    ],
-    "cta": "Encomenda: 939 372 440",
-    "tipo": "produtos"
-  },
-  {
-    "relpath": "reels/03-reel-IG.webp",
-    "jpg": "reels/03-reel-IG.jpg",
-    "size": 90526,
-    "rede": "instagram",
-    "data": "2026-08-22",
-    "dia": "Sáb",
-    "formato": "reel",
-    "tema": "Brasa de fim de Verão",
-    "hook": "O Verão ainda não acabou. A grelha agradece.",
-    "copy": "Espetadas, hambúrgueres e picanha a sair do balcão para o último mês de brasa em força.",
-    "hashtags": [
-      "#Reels",
-      "#ChurrascoDeVerao",
-      "#Hamburgueres",
-      "#Azeitao",
-      "#OsPlacidos",
-      "#BrejosDeAzeitao"
-    ],
-    "cta": "Encomenda para o fim de semana",
-    "tipo": "promocional"
-  },
-  {
-    "relpath": "stories/09-story-IG.webp",
-    "jpg": "stories/09-story-IG.jpg",
-    "size": 71704,
-    "rede": "instagram",
-    "data": "2026-08-22",
-    "dia": "Sáb",
-    "formato": "story",
-    "tema": "Fresco do dia",
-    "hook": "Hoje no balcão: picanha, costoletas de novilho, pernas de frango e hambúrgueres caseiros.",
-    "copy": "",
-    "hashtags": [],
-    "cta": "",
-    "tipo": "bts"
-  },
-  {
-    "relpath": "posts/08-post-IG.webp",
-    "jpg": "posts/08-post-IG.jpg",
-    "size": 76504,
+    "size": 79652,
     "rede": "instagram",
     "data": "2026-08-26",
     "dia": "Qua",
@@ -409,12 +239,12 @@ window.CONTENT = [
       "#BrejosDeAzeitao"
     ],
     "cta": "Monta a tua tábua · Ter-Sáb 07h-13h",
-    "tipo": "produtos"
+    "tipo": "produtos",
+    "jpg": "posts/05-post-IG.jpg"
   },
   {
-    "relpath": "stories/10-story-IG.webp",
-    "jpg": "stories/10-story-IG.jpg",
-    "size": 92342,
+    "relpath": "stories/06-story-IG.webp",
+    "size": 80694,
     "rede": "instagram",
     "data": "2026-08-26",
     "dia": "Qua",
@@ -424,12 +254,12 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "enquete 2 opções",
-    "tipo": "educativo"
+    "tipo": "educativo",
+    "jpg": "stories/06-story-IG.jpg"
   },
   {
-    "relpath": "posts/09-post-IG.webp",
-    "jpg": "posts/09-post-IG.jpg",
-    "size": 75090,
+    "relpath": "posts/06-post-IG.webp",
+    "size": 88830,
     "rede": "instagram",
     "data": "2026-08-29",
     "dia": "Sáb",
@@ -447,12 +277,12 @@ window.CONTENT = [
       "#TalhoDoFuturo"
     ],
     "cta": "Passa cá antes das 13h · 939 372 440",
-    "tipo": "produtos"
+    "tipo": "produtos",
+    "jpg": "posts/06-post-IG.jpg"
   },
   {
-    "relpath": "stories/11-story-IG.webp",
-    "jpg": "stories/11-story-IG.jpg",
-    "size": 93518,
+    "relpath": "stories/07-story-IG.webp",
+    "size": 82440,
     "rede": "instagram",
     "data": "2026-08-29",
     "dia": "Sáb",
@@ -462,12 +292,12 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "",
-    "tipo": "bts"
+    "tipo": "bts",
+    "jpg": "stories/07-story-IG.jpg"
   },
   {
-    "relpath": "posts/10-post-FB.webp",
-    "jpg": "posts/10-post-FB.jpg",
-    "size": 73868,
+    "relpath": "posts/07-post-FB.webp",
+    "size": 53776,
     "rede": "facebook",
     "data": "2026-08-01",
     "dia": "Sáb",
@@ -477,42 +307,27 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "Mensagem 939 372 440",
-    "tipo": "promocional"
+    "tipo": "promocional",
+    "jpg": "posts/07-post-FB.jpg"
   },
   {
-    "relpath": "posts/11-post-FB.webp",
-    "jpg": "posts/11-post-FB.jpg",
-    "size": 59640,
+    "relpath": "posts/08-post-FB.webp",
+    "size": 44110,
     "rede": "facebook",
-    "data": "2026-08-12",
-    "dia": "Qua",
+    "data": "2026-08-06",
+    "dia": "Qui",
     "formato": "post",
-    "tema": "Feriado da Assunção: encomenda já",
+    "tema": "Vamos de férias",
     "hook": "",
     "copy": "",
     "hashtags": [],
-    "cta": "Pré-encomenda 939 372 440",
-    "tipo": "promocional"
+    "cta": "Encomenda antes da pausa · 939 372 440",
+    "tipo": "sazonal",
+    "jpg": "posts/08-post-FB.jpg"
   },
   {
-    "relpath": "posts/12-post-FB.webp",
-    "jpg": "posts/12-post-FB.jpg",
-    "size": 42448,
-    "rede": "facebook",
-    "data": "2026-08-19",
-    "dia": "Qua",
-    "formato": "post",
-    "tema": "Quem não tira férias da tradição",
-    "hook": "",
-    "copy": "",
-    "hashtags": [],
-    "cta": "Visita-nos · Ter-Sáb 07h-13h",
-    "tipo": "bts"
-  },
-  {
-    "relpath": "posts/13-post-FB.webp",
-    "jpg": "posts/13-post-FB.jpg",
-    "size": 31916,
+    "relpath": "posts/09-post-FB.webp",
+    "size": 43074,
     "rede": "facebook",
     "data": "2026-08-29",
     "dia": "Sáb",
@@ -522,6 +337,7 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "Mensagem 939 372 440",
-    "tipo": "produtos"
+    "tipo": "produtos",
+    "jpg": "posts/09-post-FB.jpg"
   }
 ];
