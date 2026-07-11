@@ -1,7 +1,7 @@
 /**
  * Banner de Férias de Verão 2026 - Talho Os Plácidos
  * Mostra barra no topo em todas as páginas + caixa destacada na homepage.
- * Aviso antecipado a partir de 01/08, troca para "fechado" a partir de 09/08,
+ * Aviso antecipado já desde já (Julho), troca para "fechado" a partir de 09/08,
  * remove-se a partir da reabertura em 25/08 (Europe/Lisbon).
  */
 (function () {
@@ -17,7 +17,7 @@
       }
     }
     var now = lisbonNow();
-    var preStart = new Date(2026, 7, 1, 0, 0, 0);
+    var preStart = new Date(2026, 6, 1, 0, 0, 0);
     var closedStart = new Date(2026, 7, 9, 0, 0, 0);
     var reopenDate = new Date(2026, 7, 25, 0, 0, 0);
     if (now < preStart || now >= reopenDate) return null;
