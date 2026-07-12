@@ -18,10 +18,16 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
-const FTP_HOST = "94.126.169.39";
-const FTP_USER = "admin@talhoosplacidos.pt";
-const FTP_PASS = "***CREDENCIAL-REMOVIDA-19-08-2026***";
-const FTP_PORT = 21;
+const FTP_HOST = process.env.TALHO_FTP_HOST;
+const FTP_USER = process.env.TALHO_FTP_USER;
+const FTP_PASS = process.env.TALHO_FTP_PASS;
+const FTP_PORT = Number(process.env.TALHO_FTP_PORT || 21);
+
+if (!FTP_HOST || !FTP_USER || !FTP_PASS) {
+  console.error("ERRO: TALHO_FTP_HOST/TALHO_FTP_USER/TALHO_FTP_PASS não definidos.");
+  console.error("Definidos em ~/.config/bwp/secrets.env (carregado via ~/.bashrc).");
+  process.exit(1);
+}
 
 const LOCAL_SITE = path.join(__dirname, "site");
 const REMOTE_ROOT = "/public_html";
