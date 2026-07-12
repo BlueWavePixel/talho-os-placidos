@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-30T21:19:47.820Z",
+  "generated_at": "2026-07-12T14:10:17.729Z",
   "cliente": "Os Plácidos Talho",
   "mes": "2026-07",
   "files": [
@@ -282,13 +282,13 @@
     },
     {
       "relpath": "stories/08-story-IG.webp",
-      "size": 70270,
+      "size": 84794,
       "rede": "instagram",
       "data": "2026-07-24",
       "dia": "Sex",
       "formato": "story",
       "tema": "É tempo de feira e de brasa",
-      "hook": "Setúbal em festa, e a tua grelha à espera. Encomenda para amanhã.",
+      "hook": "Amanhã arranca a Feira de Sant'Iago no Parque Sant'Iago. Setúbal em festa, e a tua grelha à espera. Encomenda para amanhã.",
       "copy": "",
       "hashtags": [],
       "cta": "",
@@ -296,16 +296,18 @@
     },
     {
       "relpath": "posts/07-post-IG.webp",
-      "size": 85336,
+      "size": 98112,
       "rede": "instagram",
       "data": "2026-07-25",
       "dia": "Sáb",
       "formato": "post",
       "tema": "Dia de Sant'Iago, o santo de Setúbal",
       "hook": "É dia de Sant'Iago e a região está em festa. A tua brasa também merece.",
-      "copy": "Setúbal celebra Sant'Iago e arranca a feira grande do Verão. Por cá, o balcão está pronto para o fim de semana: picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas de peru. Passa pelo Mercado de Brejos antes das 13h.",
+      "copy": "Setúbal celebra Sant'Iago e arranca a Feira de Sant'Iago no Parque Sant'Iago (Manteigadas), tema \"Setúbal, Capital Natural\" até 2 de agosto. Por cá, o balcão está pronto para o fim de semana: picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas de peru, sempre com carne de origem, à imagem da natureza que a feira celebra. Passa pelo Mercado de Brejos antes das 13h.",
       "hashtags": [
         "#SantIago",
+        "#FeiraSantIago",
+        "#CapitalNatural",
         "#Setubal",
         "#ChurrascoDeVerao",
         "#OsPlacidos",
@@ -352,18 +354,33 @@
       "tipo": "promocional"
     },
     {
+      "relpath": "stories/10-story-IG.webp",
+      "size": 112924,
+      "rede": "instagram",
+      "data": "2026-07-28",
+      "dia": "Ter",
+      "formato": "story",
+      "tema": "A feira continua",
+      "hook": "A Feira de Sant'Iago continua até 2 de agosto no Parque Sant'Iago. Se passares por Setúbal, a nossa brasa também está acesa em Brejos de Azeitão.",
+      "copy": "",
+      "hashtags": [],
+      "cta": "",
+      "tipo": "sazonal"
+    },
+    {
       "relpath": "posts/08-post-IG.webp",
-      "size": 75338,
+      "size": 84852,
       "rede": "instagram",
       "data": "2026-07-29",
       "dia": "Qua",
       "formato": "post",
       "tema": "Enchidos e charcutaria para a tábua de Verão",
       "hook": "Nem tudo é grelha. Uma boa tábua salva qualquer fim de tarde.",
-      "copy": "Alheira de Mirandela, chouriço alentejano, farinheira e os nossos enchidos da casa: a tábua que acompanha o vinho da Arrábida na esplanada de casa. Junta queijo de Azeitão dos vizinhos do mercado e está o petisco montado.",
+      "copy": "Alheira de Mirandela, chouriço alentejano, farinheira e os nossos enchidos da casa: a tábua que acompanha o vinho da Arrábida na esplanada de casa. Se a Feira de Sant'Iago (até 2 de agosto) te levar a Setúbal, passa por cá antes e leva a tábua feita. Junta queijo de Azeitão dos vizinhos do mercado e está o petisco montado.",
       "hashtags": [
         "#Charcutaria",
         "#Enchidos",
+        "#FeiraSantIago",
         "#OsPlacidos",
         "#Azeitao",
         "#QueijoDeAzeitao",
@@ -374,8 +391,8 @@
       "tipo": "produtos"
     },
     {
-      "relpath": "stories/10-story-IG.webp",
-      "size": 91188,
+      "relpath": "stories/11-story-IG.webp",
+      "size": 83974,
       "rede": "instagram",
       "data": "2026-07-29",
       "dia": "Qua",
@@ -388,8 +405,8 @@
       "tipo": "educativo"
     },
     {
-      "relpath": "stories/11-story-IG.webp",
-      "size": 93312,
+      "relpath": "stories/12-story-IG.webp",
+      "size": 67266,
       "rede": "instagram",
       "data": "2026-07-31",
       "dia": "Sex",

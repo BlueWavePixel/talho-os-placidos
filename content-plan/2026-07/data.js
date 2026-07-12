@@ -3,27 +3,27 @@ window.STRATEGY = {
   "cliente": "Os Plácidos · Talho e Charcutaria",
   "mes_label": "Julho 2026",
   "periodo": "1 a 31 de Julho de 2026",
-  "tema": "Pleno Verão: a grelha é fim de semana",
-  "objetivo": "Acabaram os Santos, mas a brasa não. Fixar o reflexo «fim de semana = carne nos Plácidos» com cadência semanal: pré-encomenda à sexta, levantamento ao sábado. Arrancar avaliações Google.",
+  "tema": "Pleno Verão, a grelha é fim de semana. Feira de Sant'Iago (23/07-02/08) como pano de fundo regional.",
+  "objetivo": "Fixar o reflexo fim de semana = carne para a brasa. Amarrar à Feira de Sant'Iago (tema Setúbal, Capital Natural) ao longo de toda a sua janela, não só no dia de abertura.",
   "kpi": "Pré-encomendas WhatsApp + avaliações Google · 939 372 440",
   "tom": "Próximo, popular, orgulhoso da tradição",
   "redes": "Instagram @talhoosplacidos · Facebook",
-  "horario": "Ter a Sáb · 07h-13h (fecha Dom e Seg)",
+  "horario": "Ter a Sáb · 07h-13h",
   "volume": {
     "posts": 12,
-    "stories": 15,
-    "reels": 4
+    "stories": 12,
+    "reels": 3
   },
   "marcos": [
     {
       "data": "25/07",
       "label": "Dia de Sant'Iago",
-      "nota": "Sábado · santo de Setúbal"
+      "nota": "Sábado · abertura da Feira de Sant'Iago"
     },
     {
-      "data": "fim Jul",
+      "data": "23/07-02/08",
       "label": "Feira de Sant'Iago",
-      "nota": "datas a confirmar"
+      "nota": "Parque Sant'Iago · tema Setúbal, Capital Natural"
     }
   ]
 };
@@ -31,7 +31,6 @@ window.STRATEGY = {
 window.CONTENT = [
   {
     "relpath": "posts/01-post-IG.webp",
-    "jpg": "posts/01-post-IG.jpg",
     "size": 131958,
     "rede": "instagram",
     "data": "2026-07-04",
@@ -50,11 +49,11 @@ window.CONTENT = [
       "#Setubal"
     ],
     "cta": "Encomenda já: 939 372 440 (WhatsApp)",
-    "tipo": "promocional"
+    "tipo": "promocional",
+    "jpg": "posts/01-post-IG.jpg"
   },
   {
     "relpath": "stories/01-story-IG.webp",
-    "jpg": "stories/01-story-IG.jpg",
     "size": 140860,
     "rede": "instagram",
     "data": "2026-07-04",
@@ -65,11 +64,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "",
-    "tipo": "bts"
+    "tipo": "bts",
+    "jpg": "stories/01-story-IG.jpg"
   },
   {
     "relpath": "posts/02-post-IG.webp",
-    "jpg": "posts/02-post-IG.jpg",
     "size": 89170,
     "rede": "instagram",
     "data": "2026-07-08",
@@ -89,11 +88,11 @@ window.CONTENT = [
       "#BrejosDeAzeitao"
     ],
     "cta": "Guarda e partilha com quem leva a carne",
-    "tipo": "educativo"
+    "tipo": "educativo",
+    "jpg": "posts/02-post-IG.jpg"
   },
   {
     "relpath": "stories/02-story-IG.webp",
-    "jpg": "stories/02-story-IG.jpg",
     "size": 79836,
     "rede": "instagram",
     "data": "2026-07-08",
@@ -104,11 +103,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "enquete 2 opções",
-    "tipo": "educativo"
+    "tipo": "educativo",
+    "jpg": "stories/02-story-IG.jpg"
   },
   {
     "relpath": "posts/03-post-IG.webp",
-    "jpg": "posts/03-post-IG.jpg",
     "size": 85014,
     "rede": "instagram",
     "data": "2026-07-11",
@@ -128,11 +127,11 @@ window.CONTENT = [
       "#CarneDeQualidade"
     ],
     "cta": "Encomenda para a semana: 939 372 440",
-    "tipo": "produtos"
+    "tipo": "produtos",
+    "jpg": "posts/03-post-IG.jpg"
   },
   {
     "relpath": "reels/01-reel-IG.webp",
-    "jpg": "reels/01-reel-IG.jpg",
     "size": 158100,
     "rede": "instagram",
     "data": "2026-07-11",
@@ -151,11 +150,11 @@ window.CONTENT = [
       "#BrejosDeAzeitao"
     ],
     "cta": "Encomenda para o fim de semana",
-    "tipo": "educativo"
+    "tipo": "educativo",
+    "jpg": "reels/01-reel-IG.jpg"
   },
   {
     "relpath": "stories/03-story-IG.webp",
-    "jpg": "stories/03-story-IG.jpg",
     "size": 84230,
     "rede": "instagram",
     "data": "2026-07-11",
@@ -166,11 +165,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "",
-    "tipo": "bts"
+    "tipo": "bts",
+    "jpg": "stories/03-story-IG.jpg"
   },
   {
     "relpath": "posts/04-post-IG.webp",
-    "jpg": "posts/04-post-IG.jpg",
     "size": 115516,
     "rede": "instagram",
     "data": "2026-07-15",
@@ -190,11 +189,11 @@ window.CONTENT = [
       "#BrejosDeAzeitao"
     ],
     "cta": "Guarda este post para o próximo churrasco",
-    "tipo": "educativo"
+    "tipo": "educativo",
+    "jpg": "posts/04-post-IG.jpg"
   },
   {
     "relpath": "stories/04-story-IG.webp",
-    "jpg": "stories/04-story-IG.jpg",
     "size": 115644,
     "rede": "instagram",
     "data": "2026-07-15",
@@ -205,11 +204,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "",
-    "tipo": "educativo"
+    "tipo": "educativo",
+    "jpg": "stories/04-story-IG.jpg"
   },
   {
     "relpath": "stories/05-story-IG.webp",
-    "jpg": "stories/05-story-IG.jpg",
     "size": 67256,
     "rede": "instagram",
     "data": "2026-07-17",
@@ -220,11 +219,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "",
-    "tipo": "promocional"
+    "tipo": "promocional",
+    "jpg": "stories/05-story-IG.jpg"
   },
   {
     "relpath": "posts/05-post-IG.webp",
-    "jpg": "posts/05-post-IG.jpg",
     "size": 80028,
     "rede": "instagram",
     "data": "2026-07-18",
@@ -243,11 +242,11 @@ window.CONTENT = [
       "#FeitoEmPortugal"
     ],
     "cta": "Conhece-nos · Ter-Sáb 07h-13h",
-    "tipo": "bts"
+    "tipo": "bts",
+    "jpg": "posts/05-post-IG.jpg"
   },
   {
     "relpath": "reels/02-reel-IG.webp",
-    "jpg": "reels/02-reel-IG.jpg",
     "size": 95468,
     "rede": "instagram",
     "data": "2026-07-18",
@@ -265,11 +264,11 @@ window.CONTENT = [
       "#BrejosDeAzeitao"
     ],
     "cta": "Vem cá ainda hoje, até às 13h",
-    "tipo": "bts"
+    "tipo": "bts",
+    "jpg": "reels/02-reel-IG.jpg"
   },
   {
     "relpath": "stories/06-story-IG.webp",
-    "jpg": "stories/06-story-IG.jpg",
     "size": 86754,
     "rede": "instagram",
     "data": "2026-07-21",
@@ -280,11 +279,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "",
-    "tipo": "bts"
+    "tipo": "bts",
+    "jpg": "stories/06-story-IG.jpg"
   },
   {
     "relpath": "posts/06-post-IG.webp",
-    "jpg": "posts/06-post-IG.jpg",
     "size": 90316,
     "rede": "instagram",
     "data": "2026-07-22",
@@ -304,11 +303,11 @@ window.CONTENT = [
       "#BrejosDeAzeitao"
     ],
     "cta": "Pergunta-nos no balcão ou no WhatsApp",
-    "tipo": "educativo"
+    "tipo": "educativo",
+    "jpg": "posts/06-post-IG.jpg"
   },
   {
     "relpath": "stories/07-story-IG.webp",
-    "jpg": "stories/07-story-IG.jpg",
     "size": 70888,
     "rede": "instagram",
     "data": "2026-07-22",
@@ -319,36 +318,38 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "caixa de perguntas",
-    "tipo": "educativo"
+    "tipo": "educativo",
+    "jpg": "stories/07-story-IG.jpg"
   },
   {
     "relpath": "stories/08-story-IG.webp",
-    "jpg": "stories/08-story-IG.jpg",
-    "size": 70270,
+    "size": 84794,
     "rede": "instagram",
     "data": "2026-07-24",
     "dia": "Sex",
     "formato": "story",
     "tema": "É tempo de feira e de brasa",
-    "hook": "Setúbal em festa, e a tua grelha à espera. Encomenda para amanhã.",
+    "hook": "Amanhã arranca a Feira de Sant'Iago no Parque Sant'Iago. Setúbal em festa, e a tua grelha à espera. Encomenda para amanhã.",
     "copy": "",
     "hashtags": [],
     "cta": "",
-    "tipo": "sazonal"
+    "tipo": "sazonal",
+    "jpg": "stories/08-story-IG.jpg"
   },
   {
     "relpath": "posts/07-post-IG.webp",
-    "jpg": "posts/07-post-IG.jpg",
-    "size": 85336,
+    "size": 98112,
     "rede": "instagram",
     "data": "2026-07-25",
     "dia": "Sáb",
     "formato": "post",
     "tema": "Dia de Sant'Iago, o santo de Setúbal",
     "hook": "É dia de Sant'Iago e a região está em festa. A tua brasa também merece.",
-    "copy": "Setúbal celebra Sant'Iago e arranca a feira grande do Verão. Por cá, o balcão está pronto para o fim de semana: picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas de peru. Passa pelo Mercado de Brejos antes das 13h.",
+    "copy": "Setúbal celebra Sant'Iago e arranca a Feira de Sant'Iago no Parque Sant'Iago (Manteigadas), tema \"Setúbal, Capital Natural\" até 2 de agosto. Por cá, o balcão está pronto para o fim de semana: picanha, costoletas de novilho, entrecosto piano, pernas de frango e espetadas de peru, sempre com carne de origem, à imagem da natureza que a feira celebra. Passa pelo Mercado de Brejos antes das 13h.",
     "hashtags": [
       "#SantIago",
+      "#FeiraSantIago",
+      "#CapitalNatural",
       "#Setubal",
       "#ChurrascoDeVerao",
       "#OsPlacidos",
@@ -357,11 +358,11 @@ window.CONTENT = [
       "#TalhoTradicional"
     ],
     "cta": "Passa cá antes das 13h · 939 372 440",
-    "tipo": "sazonal"
+    "tipo": "sazonal",
+    "jpg": "posts/07-post-IG.jpg"
   },
   {
     "relpath": "reels/03-reel-IG.webp",
-    "jpg": "reels/03-reel-IG.jpg",
     "size": 91344,
     "rede": "instagram",
     "data": "2026-07-25",
@@ -379,11 +380,11 @@ window.CONTENT = [
       "#BrejosDeAzeitao"
     ],
     "cta": "Encomenda já para o fim de semana",
-    "tipo": "promocional"
+    "tipo": "promocional",
+    "jpg": "reels/03-reel-IG.jpg"
   },
   {
     "relpath": "stories/09-story-IG.webp",
-    "jpg": "stories/09-story-IG.jpg",
     "size": 60272,
     "rede": "instagram",
     "data": "2026-07-25",
@@ -394,22 +395,38 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "",
-    "tipo": "promocional"
+    "tipo": "promocional",
+    "jpg": "stories/09-story-IG.jpg"
+  },
+  {
+    "relpath": "stories/10-story-IG.webp",
+    "size": 112924,
+    "rede": "instagram",
+    "data": "2026-07-28",
+    "dia": "Ter",
+    "formato": "story",
+    "tema": "A feira continua",
+    "hook": "A Feira de Sant'Iago continua até 2 de agosto no Parque Sant'Iago. Se passares por Setúbal, a nossa brasa também está acesa em Brejos de Azeitão.",
+    "copy": "",
+    "hashtags": [],
+    "cta": "",
+    "tipo": "sazonal",
+    "jpg": "stories/10-story-IG.jpg"
   },
   {
     "relpath": "posts/08-post-IG.webp",
-    "jpg": "posts/08-post-IG.jpg",
-    "size": 75338,
+    "size": 84852,
     "rede": "instagram",
     "data": "2026-07-29",
     "dia": "Qua",
     "formato": "post",
     "tema": "Enchidos e charcutaria para a tábua de Verão",
     "hook": "Nem tudo é grelha. Uma boa tábua salva qualquer fim de tarde.",
-    "copy": "Alheira de Mirandela, chouriço alentejano, farinheira e os nossos enchidos da casa: a tábua que acompanha o vinho da Arrábida na esplanada de casa. Junta queijo de Azeitão dos vizinhos do mercado e está o petisco montado.",
+    "copy": "Alheira de Mirandela, chouriço alentejano, farinheira e os nossos enchidos da casa: a tábua que acompanha o vinho da Arrábida na esplanada de casa. Se a Feira de Sant'Iago (até 2 de agosto) te levar a Setúbal, passa por cá antes e leva a tábua feita. Junta queijo de Azeitão dos vizinhos do mercado e está o petisco montado.",
     "hashtags": [
       "#Charcutaria",
       "#Enchidos",
+      "#FeiraSantIago",
       "#OsPlacidos",
       "#Azeitao",
       "#QueijoDeAzeitao",
@@ -417,12 +434,12 @@ window.CONTENT = [
       "#BrejosDeAzeitao"
     ],
     "cta": "Monta a tua tábua · Ter-Sáb 07h-13h",
-    "tipo": "produtos"
+    "tipo": "produtos",
+    "jpg": "posts/08-post-IG.jpg"
   },
   {
-    "relpath": "stories/10-story-IG.webp",
-    "jpg": "stories/10-story-IG.jpg",
-    "size": 91188,
+    "relpath": "stories/11-story-IG.webp",
+    "size": 83974,
     "rede": "instagram",
     "data": "2026-07-29",
     "dia": "Qua",
@@ -432,12 +449,12 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "enquete 2 opções",
-    "tipo": "educativo"
+    "tipo": "educativo",
+    "jpg": "stories/11-story-IG.jpg"
   },
   {
-    "relpath": "stories/11-story-IG.webp",
-    "jpg": "stories/11-story-IG.jpg",
-    "size": 93312,
+    "relpath": "stories/12-story-IG.webp",
+    "size": 67266,
     "rede": "instagram",
     "data": "2026-07-31",
     "dia": "Sex",
@@ -447,11 +464,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "",
-    "tipo": "bts"
+    "tipo": "bts",
+    "jpg": "stories/12-story-IG.jpg"
   },
   {
     "relpath": "posts/09-post-FB.webp",
-    "jpg": "posts/09-post-FB.jpg",
     "size": 44120,
     "rede": "facebook",
     "data": "2026-07-04",
@@ -462,11 +479,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "Mensagem 939 372 440",
-    "tipo": "promocional"
+    "tipo": "promocional",
+    "jpg": "posts/09-post-FB.jpg"
   },
   {
     "relpath": "posts/10-post-FB.webp",
-    "jpg": "posts/10-post-FB.jpg",
     "size": 75430,
     "rede": "facebook",
     "data": "2026-07-11",
@@ -477,11 +494,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "Mensagem 939 372 440",
-    "tipo": "produtos"
+    "tipo": "produtos",
+    "jpg": "posts/10-post-FB.jpg"
   },
   {
     "relpath": "posts/11-post-FB.webp",
-    "jpg": "posts/11-post-FB.jpg",
     "size": 57302,
     "rede": "facebook",
     "data": "2026-07-18",
@@ -492,11 +509,11 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "Visita-nos · Ter-Sáb 07h-13h",
-    "tipo": "bts"
+    "tipo": "bts",
+    "jpg": "posts/11-post-FB.jpg"
   },
   {
     "relpath": "posts/12-post-FB.webp",
-    "jpg": "posts/12-post-FB.jpg",
     "size": 44298,
     "rede": "facebook",
     "data": "2026-07-25",
@@ -507,6 +524,7 @@ window.CONTENT = [
     "copy": "",
     "hashtags": [],
     "cta": "Mensagem 939 372 440",
-    "tipo": "sazonal"
+    "tipo": "sazonal",
+    "jpg": "posts/12-post-FB.jpg"
   }
 ];
