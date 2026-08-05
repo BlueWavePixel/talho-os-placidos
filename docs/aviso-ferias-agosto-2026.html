@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<title>Aviso de Férias · Agosto 2026 — Talho Os Plácidos</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+  @page { size: A4; margin: 0; }
+
+  :root{
+    --red:#A30000;
+    --red-dark:#6B0000;
+    --ink:#1A1A1A;
+    --gold:#B8860B;
+    --gold-soft:#E0A93B;
+    --green:#2E7D32;
+    --muted:#5c5c5c;
+    --line:#e2e2e2;
+    --cream:#FBF9F6;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{
+    width:210mm;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:#fff;
+    line-height:1.5;
+  }
+
+  .page{
+    width:210mm;
+    height:296.6mm;     /* < 297mm: evita 2ª página por arredondamento */
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ---- Topo ---- */
+  .topbar{ height:6mm; background:linear-gradient(90deg,var(--red) 0%,var(--red-dark) 100%); }
+  .topbar-thin{ height:2mm; background:var(--gold-soft); }
+
+  .head{ padding:6mm 20mm 0; text-align:center; }
+  .head img{ height:17mm; }
+
+  .kicker{
+    margin-top:4mm;
+    font-size:9.5pt;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--gold);
+  }
+
+  h1{
+    font-family:'Bebas Neue',Impact,sans-serif;
+    font-weight:400;
+    font-size:31pt;
+    line-height:1;
+    letter-spacing:1px;
+    margin:1.5mm 0 .8mm;
+    color:var(--ink);
+  }
+
+  .h1-sub{
+    font-size:12pt;
+    font-weight:600;
+    color:var(--red);
+    letter-spacing:.5px;
+  }
+
+  .rule{
+    width:34mm;
+    height:1.1mm;
+    background:var(--red);
+    margin:4mm auto 0;
+    border-radius:2px;
+  }
+
+  /* ---- Corpo ---- */
+  .body{ padding:6mm 20mm 0; flex:1; }
+
+  .intro{
+    font-size:11pt;
+    color:#333;
+    text-align:center;
+    max-width:150mm;
+    margin:0 auto 5.5mm;
+  }
+  .intro strong{ color:var(--ink); font-weight:700; }
+
+  .dates{ display:flex; flex-direction:column; gap:3mm; }
+
+  .date-row{
+    display:flex;
+    align-items:stretch;
+    border:1px solid var(--line);
+    border-left:2.5mm solid var(--gold-soft);
+    border-radius:2mm;
+    background:var(--cream);
+    overflow:hidden;
+  }
+  .date-row.closed{ border-left-color:var(--red); background:#fdf5f5; }
+  .date-row.open{ border-left-color:var(--green); background:#f5faf5; }
+
+  .date-when{
+    flex:0 0 60mm;
+    padding:3.2mm 6mm;
+    border-right:1px solid var(--line);
+  }
+  .date-when .day{
+    font-family:'Bebas Neue',Impact,sans-serif;
+    font-size:17pt;
+    line-height:1.05;
+    color:var(--ink);
+    letter-spacing:.5px;
+  }
+  .date-when .weekday{
+    font-size:8.5pt;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1.3px;
+    font-weight:600;
+    margin-top:.8mm;
+  }
+
+  .date-what{ padding:3.2mm 6mm; display:flex; flex-direction:column; justify-content:center; }
+  .date-what .label{
+    font-size:11.5pt;
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:.6mm;
+  }
+  .date-row.closed .date-what .label{ color:var(--red); }
+  .date-row.open .date-what .label{ color:var(--green); }
+  .date-what .note{ font-size:9.5pt; color:var(--muted); line-height:1.45; }
+
+  /* ---- Caixa de encomendas ---- */
+  .cta{
+    margin-top:6mm;
+    background:linear-gradient(135deg,var(--ink) 0%,#2c1414 100%);
+    color:#fff;
+    border-radius:2.5mm;
+    padding:5mm 8mm;
+    text-align:center;
+  }
+  .cta .cta-title{
+    font-family:'Bebas Neue',Impact,sans-serif;
+    font-size:16.5pt;
+    letter-spacing:.6px;
+    color:var(--gold-soft);
+    margin-bottom:1.5mm;
+  }
+  .cta p{ font-size:10.5pt; color:#ececec; max-width:145mm; margin:0 auto; }
+  .cta p strong{ color:#fff; font-weight:700; }
+  .cta .phone{
+    margin-top:3mm;
+    font-family:'Bebas Neue',Impact,sans-serif;
+    font-size:22pt;
+    letter-spacing:1.5px;
+    color:#fff;
+    line-height:1.05;
+  }
+  .cta .phone-note{ font-size:8pt; color:#b9b9b9; margin-top:.8mm; }
+
+  .outro{
+    margin-top:6mm;
+    text-align:center;
+    font-size:10.5pt;
+    color:#333;
+  }
+  .sign{
+    margin-top:4.5mm;
+    text-align:center;
+  }
+  .sign .name{
+    font-family:'Bebas Neue',Impact,sans-serif;
+    font-size:15pt;
+    letter-spacing:.8px;
+    color:var(--ink);
+  }
+  .sign .role{ font-size:9pt; color:var(--muted); }
+  .sign .tagline{
+    margin-top:2.5mm;
+    font-size:9.5pt;
+    font-style:italic;
+    color:var(--red);
+  }
+
+  /* ---- Rodapé ---- */
+  footer{ margin-top:auto; }
+  .foot-grid{
+    display:flex;
+    gap:8mm;
+    padding:5mm 20mm;
+    border-top:1px solid var(--line);
+    font-size:8.5pt;
+    color:var(--muted);
+    line-height:1.45;
+  }
+  .foot-grid .col{ flex:1; }
+  .foot-grid .col .t{
+    font-size:7.5pt;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--gold);
+    margin-bottom:1.2mm;
+  }
+  .foot-grid .col strong{ color:var(--ink); font-weight:600; }
+
+  .credit{
+    background:var(--ink);
+    color:#8f8f8f;
+    font-size:7.5pt;
+    padding:2.2mm 20mm;
+    display:flex;
+    justify-content:space-between;
+    letter-spacing:.3px;
+  }
+  .credit span b{ color:#d6d6d6; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"></div>
+  <div class="topbar-thin"></div>
+
+  <div class="head">
+    <img src="logo.png" alt="Talho Os Plácidos">
+    <div class="kicker">Comunicado aos nossos clientes</div>
+    <h1>Férias de Verão</h1>
+    <div class="h1-sub">Agosto de 2026</div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="body">
+    <p class="intro">
+      O <strong>Talho Os Plácidos</strong> vai fazer uma pausa de Verão. Para que ninguém fique
+      sem a sua carne, ficam aqui as datas a ter em conta:
+    </p>
+
+    <div class="dates">
+      <div class="date-row">
+        <div class="date-when">
+          <div class="day">8 de agosto</div>
+          <div class="weekday">Sábado</div>
+        </div>
+        <div class="date-what">
+          <div class="label">Último dia de trabalho</div>
+          <div class="note">Aberto no horário normal, das 07:00 às 13:00. Último dia para levantar encomendas.</div>
+        </div>
+      </div>
+
+      <div class="date-row closed">
+        <div class="date-when">
+          <div class="day">9 a 24 de agosto</div>
+          <div class="weekday">Domingo a segunda</div>
+        </div>
+        <div class="date-what">
+          <div class="label">Encerrado para férias</div>
+          <div class="note">Loja fechada durante todo o período, incluindo o feriado de 15 de agosto.</div>
+        </div>
+      </div>
+
+      <div class="date-row open">
+        <div class="date-when">
+          <div class="day">25 de agosto</div>
+          <div class="weekday">Terça-feira</div>
+        </div>
+        <div class="date-what">
+          <div class="label">Reabertura</div>
+          <div class="note">De volta ao balcão no horário normal, das 07:00 às 13:00, com tudo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div class="cta-title">Vais precisar de carne nesses dias?</div>
+      <p>
+        Faz a tua encomenda até <strong>sábado, 8 de agosto</strong>, e levantas tudo antes da pausa.
+      </p>
+      <div class="phone">939 372 440</div>
+      <div class="phone-note">Telefone e WhatsApp · chamada para rede móvel nacional</div>
+    </div>
+
+    <p class="outro">
+      Obrigado pela tua compreensão e pela preferência de sempre.<br>
+      Boas férias para todos, vemo-nos no regresso!
+    </p>
+
+    <div class="sign">
+      <div class="name">Vítor Plácido</div>
+      <div class="role">Os Plácidos · Talho e Charcutaria, Lda.</div>
+      <div class="tagline">Um Talho do futuro… Com a tradição do passado!</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-grid">
+      <div class="col">
+        <div class="t">Onde estamos</div>
+        Mercado de Brejos de Azeitão<br>
+        R. Mário Viegas 1, Brejos de Azeitão<br>
+        2925-656 São Lourenço
+      </div>
+      <div class="col">
+        <div class="t">Horário normal</div>
+        <strong>Terça a sábado:</strong> 07:00 às 13:00<br>
+        <strong>Domingo e segunda:</strong> encerrado
+      </div>
+      <div class="col">
+        <div class="t">Encontra-nos online</div>
+        <strong>talhoosplacidos.pt</strong><br>
+        Instagram e Facebook: @talhoosplacidos
+      </div>
+    </div>
+    <div class="credit">
+      <span>Documento informativo · datas confirmadas a 11 de julho de 2026</span>
+      <span>Website e comunicação por <b>BlueWavePixel</b></span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
