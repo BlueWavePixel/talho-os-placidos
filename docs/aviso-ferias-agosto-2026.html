@@ -3,10 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <title>Aviso de Férias · Agosto 2026 — Talho Os Plácidos</title>
+<!--
+  Gerar PDF (o --virtual-time-budget é obrigatório: sem ele o Chrome imprime
+  antes de as webfonts chegarem e o Bebas Neue cai para Arial sem dar erro):
+
+    ~/.cache/puppeteer/chrome/linux-147.0.7727.57/chrome-linux64/chrome \
+      --headless=new --disable-gpu --no-sandbox --no-pdf-header-footer \
+      --hide-scrollbars --virtual-time-budget=6000 \
+      --print-to-pdf="aviso-ferias-agosto-2026.pdf" \
+      "file://$PWD/aviso-ferias-agosto-2026.html"
+
+  A folha tem margem de 9mm em @page de propósito: impressoras domésticas
+  não imprimem até ao bordo e o rodapé saía cortado. Não voltar a pôr
+  margin:0 nem desenho full-bleed.
+-->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
 
-  @page { size: A4; margin: 0; }
+  /* Zona segura de impressão: 9mm nos lados e no topo, 12mm em baixo porque
+     é aí que as impressoras domésticas cortam mais (algumas jacto de tinta
+     antigas não imprimem os últimos 12,7mm da folha). */
+  @page { size: A4; margin: 9mm 9mm 12mm; }
 
   :root{
     --red:#A30000;
@@ -23,7 +40,7 @@
   *{ box-sizing:border-box; margin:0; padding:0; }
 
   html,body{
-    width:210mm;
+    width:192mm;                 /* 210 - 2x9 de margem */
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
   }
@@ -36,21 +53,22 @@
   }
 
   .page{
-    width:210mm;
-    height:296.6mm;     /* < 297mm: evita 2ª página por arredondamento */
+    width:192mm;
+    height:275.5mm;              /* 297 - 9 topo - 12 fundo, menos folga anti-arredondamento */
     display:flex;
     flex-direction:column;
+    border:1px solid var(--line); /* dá limite visível à folha, já que não há bleed */
   }
 
   /* ---- Topo ---- */
-  .topbar{ height:6mm; background:linear-gradient(90deg,var(--red) 0%,var(--red-dark) 100%); }
-  .topbar-thin{ height:2mm; background:var(--gold-soft); }
+  .topbar{ height:4mm; background:linear-gradient(90deg,var(--red) 0%,var(--red-dark) 100%); }
+  .topbar-thin{ height:1.5mm; background:var(--gold-soft); }
 
-  .head{ padding:6mm 20mm 0; text-align:center; }
-  .head img{ height:17mm; }
+  .head{ padding:4mm 11mm 0; text-align:center; }
+  .head img{ height:13mm; }
 
   .kicker{
-    margin-top:4mm;
+    margin-top:3mm;
     font-size:9.5pt;
     letter-spacing:3px;
     text-transform:uppercase;
@@ -61,7 +79,7 @@
   h1{
     font-family:'Bebas Neue',Impact,sans-serif;
     font-weight:400;
-    font-size:31pt;
+    font-size:27pt;
     line-height:1;
     letter-spacing:1px;
     margin:1.5mm 0 .8mm;
@@ -79,23 +97,23 @@
     width:34mm;
     height:1.1mm;
     background:var(--red);
-    margin:4mm auto 0;
+    margin:3mm auto 0;
     border-radius:2px;
   }
 
   /* ---- Corpo ---- */
-  .body{ padding:6mm 20mm 0; flex:1; }
+  .body{ padding:4mm 11mm 0; flex:1; }
 
   .intro{
     font-size:11pt;
     color:#333;
     text-align:center;
     max-width:150mm;
-    margin:0 auto 5.5mm;
+    margin:0 auto 4mm;
   }
   .intro strong{ color:var(--ink); font-weight:700; }
 
-  .dates{ display:flex; flex-direction:column; gap:3mm; }
+  .dates{ display:flex; flex-direction:column; gap:2.5mm; }
 
   .date-row{
     display:flex;
@@ -110,8 +128,8 @@
   .date-row.open{ border-left-color:var(--green); background:#f5faf5; }
 
   .date-when{
-    flex:0 0 60mm;
-    padding:3.2mm 6mm;
+    flex:0 0 56mm;
+    padding:2.5mm 5mm;
     border-right:1px solid var(--line);
   }
   .date-when .day{
@@ -130,7 +148,7 @@
     margin-top:.8mm;
   }
 
-  .date-what{ padding:3.2mm 6mm; display:flex; flex-direction:column; justify-content:center; }
+  .date-what{ padding:2.5mm 5mm; display:flex; flex-direction:column; justify-content:center; }
   .date-what .label{
     font-size:11.5pt;
     font-weight:700;
@@ -143,11 +161,11 @@
 
   /* ---- Caixa de encomendas ---- */
   .cta{
-    margin-top:6mm;
+    margin-top:5mm;
     background:linear-gradient(135deg,var(--ink) 0%,#2c1414 100%);
     color:#fff;
     border-radius:2.5mm;
-    padding:5mm 8mm;
+    padding:4mm 8mm;
     text-align:center;
   }
   .cta .cta-title{
@@ -160,9 +178,9 @@
   .cta p{ font-size:10.5pt; color:#ececec; max-width:145mm; margin:0 auto; }
   .cta p strong{ color:#fff; font-weight:700; }
   .cta .phone{
-    margin-top:3mm;
+    margin-top:2.5mm;
     font-family:'Bebas Neue',Impact,sans-serif;
-    font-size:22pt;
+    font-size:20pt;
     letter-spacing:1.5px;
     color:#fff;
     line-height:1.05;
@@ -170,13 +188,13 @@
   .cta .phone-note{ font-size:8pt; color:#b9b9b9; margin-top:.8mm; }
 
   .outro{
-    margin-top:6mm;
+    margin-top:4.5mm;
     text-align:center;
     font-size:10.5pt;
     color:#333;
   }
   .sign{
-    margin-top:4.5mm;
+    margin-top:3.5mm;
     text-align:center;
   }
   .sign .name{
@@ -197,8 +215,9 @@
   footer{ margin-top:auto; }
   .foot-grid{
     display:flex;
-    gap:8mm;
-    padding:5mm 20mm;
+    align-items:flex-start;
+    gap:6mm;
+    padding:4.5mm 11mm;
     border-top:1px solid var(--line);
     font-size:8.5pt;
     color:var(--muted);
@@ -215,11 +234,31 @@
   }
   .foot-grid .col strong{ color:var(--ink); font-weight:600; }
 
+  /* Coluna do QR: largura fixa, alinhada pelo topo com as outras colunas */
+  .foot-grid .col-qr{
+    flex:0 0 22mm;
+    text-align:center;
+  }
+  .col-qr .qr{
+    width:19mm;
+    height:19mm;
+    display:block;
+    margin:0 auto;
+  }
+  .col-qr .qr-cap{
+    font-size:6.5pt;
+    line-height:1.3;
+    color:var(--muted);
+    margin-top:1mm;
+    letter-spacing:.2px;
+  }
+  .col-qr .qr-cap b{ color:var(--ink); font-weight:600; }
+
   .credit{
     background:var(--ink);
     color:#8f8f8f;
     font-size:7.5pt;
-    padding:2.2mm 20mm;
+    padding:2.2mm 11mm;
     display:flex;
     justify-content:space-between;
     letter-spacing:.3px;
@@ -307,23 +346,32 @@
       <div class="col">
         <div class="t">Onde estamos</div>
         Mercado de Brejos de Azeitão<br>
-        R. Mário Viegas 1, Brejos de Azeitão<br>
+        R. Mário Viegas 1<br>
+        Brejos de Azeitão<br>
         2925-656 São Lourenço
       </div>
       <div class="col">
         <div class="t">Horário normal</div>
-        <strong>Terça a sábado:</strong> 07:00 às 13:00<br>
-        <strong>Domingo e segunda:</strong> encerrado
+        <strong>Terça a sábado</strong><br>
+        07:00 às 13:00<br>
+        <strong>Domingo e segunda</strong><br>
+        Encerrado
       </div>
       <div class="col">
         <div class="t">Encontra-nos online</div>
         <strong>talhoosplacidos.pt</strong><br>
-        Instagram e Facebook: @talhoosplacidos
+        Instagram e Facebook:<br>@talhoosplacidos
+      </div>
+      <div class="col col-qr">
+        <!-- QR de https://bluewavepixel.pt · versão 2, ECC M, quiet zone de 2 módulos.
+             Vector inline de propósito: não depende de rede nem perde nitidez a imprimir. -->
+        <svg class="qr" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="Código QR para bluewavepixel.pt"><path fill="#FFFFFF" d="M0 0h29v29H0z"/><path stroke="#1A1A1A" d="M2 2.5h7m2 0h3m1 0h1m2 0h1m1 0h7M2 3.5h1m5 0h1m3 0h2m3 0h1m2 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h3m3 0h2m2 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h2m2 0h5m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m2 0h3m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m6 0h2m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m2 0h2m2 0h2M2 10.5h1m1 0h5m2 0h7m2 0h5M2 11.5h3m1 0h2m1 0h3m2 0h1m3 0h1m2 0h1m3 0h1M2 12.5h2m1 0h2m1 0h1m1 0h5m1 0h2m1 0h1m2 0h2m1 0h2M4 13.5h2m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1M2 14.5h1m3 0h3m2 0h1m1 0h1m1 0h6m1 0h1m1 0h3M2 15.5h2m3 0h1m1 0h1m1 0h1m2 0h2m2 0h2m1 0h1m1 0h1m1 0h1M2 16.5h1m3 0h1m1 0h4m4 0h8m1 0h2M2 17.5h1m2 0h2m3 0h1m1 0h1m1 0h1m2 0h1m1 0h4m3 0h1M2 18.5h1m1 0h1m1 0h4m1 0h2m1 0h2m1 0h6m1 0h1M10 19.5h1m1 0h1m2 0h1m1 0h2m3 0h2M2 20.5h7m3 0h5m1 0h1m1 0h1m1 0h1m1 0h3M2 21.5h1m5 0h1m1 0h2m1 0h1m4 0h1m3 0h2m2 0h1M2 22.5h1m1 0h3m1 0h1m1 0h13m1 0h1M2 23.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m8 0h2m1 0h1M2 25.5h1m5 0h1m2 0h2m5 0h6m2 0h1M2 26.5h7m1 0h2m3 0h2m2 0h8"/></svg>
+        <div class="qr-cap">Website por<br><b>BlueWavePixel</b></div>
       </div>
     </div>
     <div class="credit">
       <span>Documento informativo · datas confirmadas a 11 de julho de 2026</span>
-      <span>Website e comunicação por <b>BlueWavePixel</b></span>
+      <span><b>bluewavepixel.pt</b></span>
     </div>
   </footer>
 </div>
