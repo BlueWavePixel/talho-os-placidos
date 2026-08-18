@@ -8,7 +8,7 @@
 (function () {
   "use strict";
 
-  var GA4_ID = "";
+  var GA4_ID = "G-GWQ7GLFQCH";
   var KEY = "tp_cookie_consent";
 
   if (!GA4_ID) return;
