@@ -15,7 +15,7 @@ header('Content-Type: application/json; charset=utf-8');
 /* ---- Config ---- */
 $ADMIN_USERS = [
     'vitorplacido' => [
-        'hash' => '$2y$12$oGtNcLmi3E8A1Q91jzfOZeDpTNhdvCoinLviigHHgDnTu.Xa95Nhm',
+        'hash' => '$2y$12$3S4UaO6sGzuIEQLEIvOWJuSHzZzIifW19zELvuuQsPcsOQlVX5N/i',
         'role' => 'admin',
     ],
     'pestanislau' => [
