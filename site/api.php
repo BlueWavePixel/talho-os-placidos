@@ -19,7 +19,7 @@ $ADMIN_USERS = [
         'role' => 'admin',
     ],
     'pestanislau' => [
-        'hash' => '$2b$12$Zs.n2Q5yejVsa3HELK3tr.7PhRmHJVIVMFmtTCclDjfyZxTKZlDym',
+        'hash' => '$2y$12$vO3agghR7AHX7f9Fj/dD2.O.EDvhxkNi9D.H4I1DhzxqdCMPYpSRu',
         'role' => 'bwp',
     ],
 ];
