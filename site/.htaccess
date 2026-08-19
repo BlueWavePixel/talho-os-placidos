@@ -8,6 +8,16 @@
     Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://maps.googleapis.com https://maps.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://maps.googleapis.com https://*.tile.openstreetmap.org https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; form-action 'self'"
 </IfModule>
 
+# Painel e API: noindex ao nível do servidor. Substitui os Disallow que estavam
+# no robots.txt e que só serviam para anunciar a localização do painel. O Disallow
+# era ainda contraproducente: impedia o crawler de chegar a ler este header.
+# O admin.html responde 200 (é o ecrã de login), por isso precisa mesmo do noindex.
+<IfModule mod_headers.c>
+    <FilesMatch "^(admin\.html|api\.php)$">
+        Header set X-Robots-Tag "noindex, nofollow, noarchive"
+    </FilesMatch>
+</IfModule>
+
 # Bloquear acesso a ficheiros internos que nunca devem ser servidos
 <FilesMatch "^(plano\.html|migrate\.php|catalogo\.json|catalogo\.legacy\.json|deploy\.js|\.env.*|.*\.md|.*\.sh|package(-lock)?\.json)$">
     Require all denied

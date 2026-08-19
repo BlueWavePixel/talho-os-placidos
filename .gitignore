@@ -28,3 +28,8 @@ site/data/*.SERVER-BACKUP
 # Dependências
 node_modules/
 content-plan/**/images-jpg/
+
+# Segurança: segredos e credenciais (auditoria 2026-08-19)
+.dev.vars
+*.p12
+credentials*

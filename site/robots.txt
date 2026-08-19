@@ -1,9 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /api.php
-Disallow: /data/
-Disallow: /plano.html
-Disallow: /migrate.php
+# Sem Disallow de propósito. O /plano.html, /migrate.php e /data/ já devolvem 403
+# no servidor, e o /admin.html e /api.php levam X-Robots-Tag: noindex pelo .htaccess.
+# Listá-los aqui só anunciava a superfície de administração a quem lê o robots.txt.
 
 Sitemap: https://talhoosplacidos.pt/sitemap.xml
