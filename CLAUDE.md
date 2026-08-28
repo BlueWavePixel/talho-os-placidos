@@ -29,3 +29,37 @@ Website e materiais do cliente Talho Os Plácidos. Projeto cliente BlueWavePixel
 - `proposta/` - Proposta comercial
 - `assets/` - Assets de design
 - `multimedia/` - Conteúdo multimédia
+
+## Segurança · auditoria de 19/08/2026
+
+Score 13/20, o segundo pior do portefólio à data. Remediado a 19-20/08. Detalhe completo
+em https://relatorios.bluewavepixel.pt/bwp-seguranca/2026-08-832a9dc4351dbd02/
+
+### PENDENTE · PHP 7.1.33 → 8.2
+Plano em `docs/migracao-php8.md`, com a compatibilidade **já verificada** (`php -l` passa em
+8.3, zero padrões removidos, extensões gd/json/mbstring/password todas standard). É só um
+dropdown no **MultiPHP Manager do cPanel**, não precisa de ticket ao suporte. Só o Pedro
+pode fazer. O 7.1 está em fim de vida desde 2019, sem patches de segurança.
+
+### PENDENTE · email do cliente
+O email de contacto do Vítor no admin é um Hotmail que reencaminha para Gmail, e o
+reencaminhamento devolve `550-5.7.26` no destino. **Não é falha de SPF nossa**: o próprio
+bounce mostra `spf=pass, dkim=pass, dmarc=pass` para a BWP. Actualizar para o Gmail directo.
+Ver [[reference_email_bounces_reencaminhamento]] na memória.
+
+### NÃO REGREDIR
+- **As 3 credenciais são distintas desde 20/08** e têm de continuar a ser: FTP,
+  admin `vitorplacido` e admin `pestanislau`. Antes de 20/08 a password do FTP era
+  byte a byte a mesma do login admin **e** estava em 57 blobs no histórico do git.
+  Todas em `~/.config/bwp/secrets.env`, actualizadas só via `~/scripts/bwp-secret-set.sh`.
+- **Histórico limpo com `git filter-repo`** (force push feito pelo Pedro a 19/08). Backup
+  do estado anterior em `~/backups-git/talho-os-placidos-pre-filterrepo.git`. Não fazer
+  revert nem repor esse backup no remote.
+- **`admin.html` e `api.php` levam `X-Robots-Tag: noindex` pelo `.htaccess`** (bloco
+  `<FilesMatch>`). O `robots.txt` **não pode** voltar a ter `Disallow` para esses caminhos:
+  o Disallow impede o crawler de chegar a ler o noindex, e o efeito é o contrário do
+  pretendido. Regra igual à do site da BWP.
+- Fora do upload por FTP: `plano.html`, `migrate.php`, `catalogo*.json`, `.md`, `.sh`
+  (lista acima). Verificado em produção: `/data/` e `/plano.html` dão 403.
+- `deploy.js` precisa de `basic-ftp` no `package.json`. Um `npm install X --save` isolado
+  já apagou essa dependência uma vez e partiu o deploy em silêncio.
