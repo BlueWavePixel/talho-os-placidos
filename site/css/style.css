@@ -553,6 +553,12 @@ a {
     color: var(--red-dark);
 }
 
+/* O botão WhatsApp está dentro do cartão e herdava o vermelho dos links (texto vermelho sobre verde) */
+.info-card a.btn-whatsapp,
+.info-card a.btn-whatsapp:hover {
+    color: var(--white);
+}
+
 .schedule-table {
     border-collapse: collapse;
     font-size: 0.9rem;
