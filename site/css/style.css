@@ -27,6 +27,8 @@
     --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.15);
     --radius: 8px;
     --transition: 0.3s ease;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 html {
@@ -114,15 +116,17 @@ a {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 0;
+    width: 100%;
     height: 2px;
     background: var(--red);
-    transition: width var(--transition);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease-out);
 }
 
 .nav-link:hover::after,
 .nav-link.active::after {
-    width: 100%;
+    transform: scaleX(1);
 }
 
 /* Mobile toggle */
@@ -140,7 +144,7 @@ a {
     width: 24px;
     height: 2px;
     background: var(--black);
-    transition: var(--transition);
+    transition: transform 200ms var(--ease-in-out), opacity 150ms ease;
 }
 
 .nav-toggle.active span:nth-child(1) {
@@ -228,7 +232,7 @@ a {
     font-weight: 600;
     border-radius: var(--radius);
     cursor: pointer;
-    transition: all var(--transition);
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 160ms var(--ease-out);
     border: 2px solid transparent;
 }
 
@@ -239,15 +243,14 @@ a {
 }
 
 .btn-primary {
-    background: #25D366;
+    background: #15803D;
     color: var(--white);
-    border-color: #25D366;
+    border-color: #15803D;
 }
 
 .btn-primary:hover {
-    background: #1EBE5A;
-    border-color: #1EBE5A;
-    transform: translateY(-2px);
+    background: #166534;
+    border-color: #166534;
     box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
 }
 
@@ -268,19 +271,19 @@ a {
     align-items: center;
     gap: 8px;
     padding: 10px 20px;
-    background: #25D366;
+    background: #15803D;
     color: var(--white);
     border-radius: var(--radius);
     font-weight: 600;
     font-size: 0.9rem;
     margin-top: 8px;
-    transition: all var(--transition);
+    transition: background-color 200ms ease, transform 160ms var(--ease-out);
 }
 
 .btn-whatsapp:hover {
-    background: #1EBE5A;
-    transform: translateY(-2px);
+    background: #166534;
 }
+.btn:active, .btn-whatsapp:active, .product-filter:active { transform: scale(0.97); }
 
 .btn-whatsapp .btn-icon {
     width: 18px;
@@ -402,12 +405,10 @@ a {
     width: 100%;
     height: 250px;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 250ms var(--ease-out);
 }
 
-.about-image:hover img {
-    transform: scale(1.03);
-}
+@media (hover: hover) and (pointer: fine) { .about-image:hover img { transform: scale(1.03); } }
 
 /* ---------- PRODUCTS FILTERS + GRID ---------- */
 .product-filters {
@@ -455,24 +456,19 @@ a {
     overflow: hidden;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: transform var(--transition), box-shadow var(--transition), opacity 0.3s ease;
+    transition: transform 200ms var(--ease-out), box-shadow 200ms ease, opacity 200ms ease;
 }
 
-.product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-}
+@media (hover: hover) and (pointer: fine) { .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); } }
 
 .product-card img {
     width: 100%;
     height: 180px;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 250ms var(--ease-out);
 }
 
-.product-card:hover img {
-    transform: scale(1.08);
-}
+@media (hover: hover) and (pointer: fine) { .product-card:hover img { transform: scale(1.04); } }
 
 .product-card span {
     display: block;
@@ -609,13 +605,13 @@ a {
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: var(--radius);
     color: var(--white);
-    transition: all var(--transition);
+    transition: background-color 200ms ease, transform 200ms var(--ease-out);
 }
 
 .contact-card:hover {
     background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-4px);
 }
+@media (hover: hover) and (pointer: fine) { .contact-card:hover { transform: translateY(-3px); } }
 
 .contact-card svg {
     width: 36px;
@@ -701,17 +697,17 @@ a {
     text-align: center;
     padding: 20px 0;
     font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.6);
 }
 
 .footer-credit {
     margin-top: 6px;
     font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.6);
 }
 
 .footer-credit a {
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.72);
     text-decoration: none;
     transition: color var(--transition);
 }
@@ -726,29 +722,29 @@ a {
 }
 
 .footer-legal a {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.62);
     text-decoration: none;
     transition: color var(--transition);
 }
 
 .footer-legal a:hover {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.9);
 }
 
 .footer-disputes {
     margin-top: 6px;
-    font-size: 0.7rem;
-    color: rgba(255, 255, 255, 0.25);
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.58);
 }
 
 .footer-disputes a {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.62);
     text-decoration: none;
     transition: color var(--transition);
 }
 
 .footer-disputes a:hover {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.9);
 }
 
 .footer-disputes .legal-sep {
@@ -757,7 +753,7 @@ a {
 
 .legal-sep {
     margin: 0 8px;
-    color: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.3);
 }
 
 /* ---------- LEGAL MODALS ---------- */
@@ -893,12 +889,13 @@ a {
     justify-content: center;
     box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
     z-index: 999;
-    transition: all var(--transition);
-    animation: pulse-whatsapp 2s infinite;
+    transition: transform 160ms var(--ease-out), box-shadow 200ms ease;
+    animation: pulse-whatsapp 2s ease-in-out 3s 3;
 }
 
+@media (hover: hover) and (pointer: fine) { .whatsapp-float:hover { transform: scale(1.06); } }
+.whatsapp-float:active { transform: scale(0.97); }
 .whatsapp-float:hover {
-    transform: scale(1.1);
     box-shadow: 0 6px 24px rgba(37, 211, 102, 0.5);
 }
 
@@ -918,8 +915,8 @@ a {
 /* ---------- SCROLL ANIMATIONS ---------- */
 .fade-in {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform: translateY(16px);
+    transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
 }
 
 .fade-in.visible {
@@ -979,16 +976,22 @@ a {
         flex-direction: column;
         align-items: center;
         gap: 0;
-        padding: 0;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.4s ease, padding 0.4s ease;
+        padding: 16px 0;
+        transform-origin: top center;
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s linear 200ms;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     }
 
     .nav-menu.active {
-        max-height: 400px;
-        padding: 16px 0;
+        opacity: 1;
+        transform: none;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s;
     }
 
     .nav-menu li {
@@ -1132,3 +1135,27 @@ a {
         max-width: 260px;
     }
 }
+
+/* Hero: o logótipo faz parte da própria fotografia; o título e os botões estavam por cima dele.
+   Em ecrã largo o texto desce para baixo do logótipo; em mobile o logótipo fica cortado e o véu escurece para ele não competir */
+@media (min-width: 769px) {
+    .hero { align-items: flex-end; background-position: center 70%; }
+    .hero-content { padding: 100px 20px 6vh; }
+}
+@media (max-width: 768px) {
+    .hero-overlay { background: linear-gradient(to bottom, rgba(26,26,26,0.72) 0%, rgba(26,26,26,0.8) 45%, rgba(26,26,26,0.8) 100%); }
+}
+h1, h2, h3 { text-wrap: balance; }
+
+/* Movimento reduzido: menos e mais suave, não zero (ficam as opacidades). O site não tinha nenhuma regra para isto */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .whatsapp-float { animation: none; }
+    .fade-in { transform: none; transition: opacity 300ms ease; }
+    .btn:active, .btn-whatsapp:active, .product-filter:active, .whatsapp-float:active, .whatsapp-float:hover,
+    .product-card:hover, .product-card:hover img, .about-image:hover img, .contact-card:hover { transform: none; }
+    .nav-menu, .nav-menu.active { transform: none; }
+}
+
+/* Subtítulo cinzento na secção escura dos produtos (3,0:1) */
+#produtos .section-subtitle { color: rgba(255,255,255,0.68); }
