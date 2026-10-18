@@ -1,3 +1,8 @@
+# Texto em UTF-8 (sem isto o Apache serve robots.txt e llms.txt sem charset e os acentos chegam partidos)
+<IfModule mod_mime.c>
+    AddCharset utf-8 .txt
+</IfModule>
+
 # Security headers
 <IfModule mod_headers.c>
     Header set X-Frame-Options "SAMEORIGIN"
@@ -12,8 +17,9 @@
 # no robots.txt e que só serviam para anunciar a localização do painel. O Disallow
 # era ainda contraproducente: impedia o crawler de chegar a ler este header.
 # O admin.html responde 200 (é o ecrã de login), por isso precisa mesmo do noindex.
+# O minhas-encomendas.html é a consulta do histórico do cliente (por telefone + PIN): não tem conteúdo para pesquisa.
 <IfModule mod_headers.c>
-    <FilesMatch "^(admin\.html|api\.php)$">
+    <FilesMatch "^(admin\.html|api\.php|minhas-encomendas\.html)$">
         Header set X-Robots-Tag "noindex, nofollow, noarchive"
     </FilesMatch>
 </IfModule>
