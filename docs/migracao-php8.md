@@ -8,6 +8,11 @@ Aberto a 19/08/2026 pela auditoria de segurança. **Por executar. URGENTE desde 
 > Escolher **8.4 ou 8.5** no passo 3 e confirmar pela origem que a versão instalada é igual
 > ou superior à corrigida (ver smoke test). O Cloudflare à frente não protege: a origem
 > `94.126.169.39` responde directamente.
+>
+> **Actualização 22/10:** a dominios.pt desactivou o MultiPHP Manager no cPanel ("No versions
+> of PHP are installed") e anunciou na área de cliente que actualiza ela própria todos os
+> serviços geridos para 8.2.35, 8.3.36, 8.4.27 ou 8.5.12. Os passos 1 a 4 abaixo deixam de se
+> aplicar: é esperar pela mudança e correr o smoke test. Ticket só se demorar.
 
 ## Porquê
 

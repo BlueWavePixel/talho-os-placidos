@@ -37,6 +37,7 @@ em https://relatorios.bluewavepixel.pt/bwp-seguranca/2026-08-832a9dc4351dbd02/
 
 ### PENDENTE URGENTE · PHP 7.1.33 → 8.4/8.5 (PHP2Shell, 22/10/2026)
 Vulnerável à PHP2Shell (CVE-2026-109618/109619, RCE sem auth). Ver o aviso no topo do plano.
+Desde 22/10 a versão já não se muda no cPanel: é a dominios.pt que a actualiza (aviso na área de cliente).
 Plano em `docs/migracao-php8.md`, com a compatibilidade **já verificada** (`php -l` passa em
 8.3, zero padrões removidos, extensões gd/json/mbstring/password todas standard). É só um
 dropdown no **MultiPHP Manager do cPanel**, não precisa de ticket ao suporte. Só o Pedro
