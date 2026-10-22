@@ -1,6 +1,13 @@
 # Migração de PHP 7.1 para 8.x · Talho Os Plácidos
 
-Aberto a 19/08/2026 pela auditoria de segurança. **Por executar.**
+Aberto a 19/08/2026 pela auditoria de segurança. **Por executar. URGENTE desde 22/10/2026.**
+
+> **PHP2Shell (CVE-2026-109618/109619), divulgada a 21/10/2026:** RCE sem autenticação,
+> CVSS 9.2, explorada desde 17/10. Afecta PHP 5.4 até 8.5.11. O 7.1.33 deste alojamento
+> está exposto e não vai ter correcção. Versões corrigidas: **8.5.12, 8.4.27, 8.3.36, 8.2.35**.
+> Escolher **8.4 ou 8.5** no passo 3 e confirmar pela origem que a versão instalada é igual
+> ou superior à corrigida (ver smoke test). O Cloudflare à frente não protege: a origem
+> `94.126.169.39` responde directamente.
 
 ## Porquê
 
@@ -38,6 +45,8 @@ versão muda-se sozinho:
 ## Smoke test imediatamente a seguir
 
 ```bash
+# versão real na origem (o Cloudflare esconde o header); antes do expose_php = Off
+curl -skI --resolve www.talhoosplacidos.pt:443:94.126.169.39 https://www.talhoosplacidos.pt/api.php | grep -i x-powered-by
 curl -sI https://talhoosplacidos.pt/api.php | grep -i x-powered-by   # não deve aparecer
 curl -s -o /dev/null -w '%{http_code}\n' https://talhoosplacidos.pt/          # 200
 curl -s -o /dev/null -w '%{http_code}\n' https://talhoosplacidos.pt/api.php   # 400 (falta action)
