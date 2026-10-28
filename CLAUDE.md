@@ -37,6 +37,8 @@ em https://relatorios.bluewavepixel.pt/bwp-seguranca/2026-08-832a9dc4351dbd02/
 
 ### RESOLVIDO 28/10/2026 · PHP 8.4.27 (PHP2Shell)
 A dominios.pt mudou para 8.4.27 (ticket #270460). Smoke e catálogo JSON OK em 8.4. Histórico abaixo.
+Admin testado pelo Pedro em 8.4: OK. **A regra «só Cloudflare» do `.htaccess` fica PERMANENTE** (origem directa
+leva 403); se o Cloudflare mudar as gamas de IPs, actualizar o bloco ou o site cai.
 
 ### (histórico) PHP 7.1.33 → 8.4/8.5 (PHP2Shell, 22/10/2026)
 Vulnerável à PHP2Shell (CVE-2026-109618/109619, RCE sem auth). Ver o aviso no topo do plano.
