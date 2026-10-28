@@ -35,7 +35,10 @@ Website e materiais do cliente Talho Os Plácidos. Projeto cliente BlueWavePixel
 Score 13/20, o segundo pior do portefólio à data. Remediado a 19-20/08. Detalhe completo
 em https://relatorios.bluewavepixel.pt/bwp-seguranca/2026-08-832a9dc4351dbd02/
 
-### PENDENTE URGENTE · PHP 7.1.33 → 8.4/8.5 (PHP2Shell, 22/10/2026)
+### RESOLVIDO 28/10/2026 · PHP 8.4.27 (PHP2Shell)
+A dominios.pt mudou para 8.4.27 (ticket #270460). Smoke e catálogo JSON OK em 8.4. Histórico abaixo.
+
+### (histórico) PHP 7.1.33 → 8.4/8.5 (PHP2Shell, 22/10/2026)
 Vulnerável à PHP2Shell (CVE-2026-109618/109619, RCE sem auth). Ver o aviso no topo do plano.
 Desde 22/10 a versão já não se muda no cPanel: é a dominios.pt que a actualiza (aviso na área de cliente).
 Ticket enviado 26/10, sem resposta a 28/10. **Mitigação LIVE 28/10:** o `.htaccess` só aceita pedidos

@@ -1,6 +1,6 @@
 # Migração de PHP 7.1 para 8.x · Talho Os Plácidos
 
-Aberto a 19/08/2026 pela auditoria de segurança. **Por executar. URGENTE desde 22/10/2026.**
+Aberto a 19/08/2026 pela auditoria de segurança. **EXECUTADO 28/10/2026 pela dominios.pt: PHP 8.4.27** (ticket #270460).
 
 > **PHP2Shell (CVE-2026-109618/109619), divulgada a 21/10/2026:** RCE sem autenticação,
 > CVSS 9.2, explorada desde 17/10. Afecta PHP 5.4 até 8.5.11. O 7.1.33 deste alojamento
