@@ -1,15 +1,15 @@
 /**
- * Banner de avisos de Setembro 2026 - Talho Os Plácidos
+ * Aviso de encerramento por mau tempo · novembro 2026 · Talho Os Plácidos
+ * Situação de alerta em todo o continente a 11/11/2026 (comunicado MAI de 10/11).
  * Mostra barra no topo em todas as páginas + caixa destacada na homepage.
- * Dois avisos encadeados (Europe/Lisbon):
- *   - "meiodia":  de 03/09 até sábado 05/09 às 12h00, fecho ao meio-dia
- *   - "feriado-pre": de 05/09 12h00 até 14/09, terça 15/09 fechado (feriado municipal, mercado fechado)
- *   - "feriado": o próprio dia 15/09
- *   - a partir de 16/09 desaparece sozinho.
- * Mesmo mecanismo do aviso de Agosto (ver git history).
+ * Estados (Europe/Lisbon):
+ *   - "pre":     10/11, encerra amanhã
+ *   - "fechado": o próprio dia 11/11
+ *   - a partir de 12/11 00h00 desaparece sozinho.
+ * Mesmo mecanismo dos avisos de Agosto e Setembro (ver git history).
  */
 (function () {
-  var DISMISS_KEY = "placidos_avisos_set2026_dismissed";
+  var DISMISS_KEY = "placidos_aviso_tempestade_nov2026_dismissed";
 
   function getState(now) {
     function lisbonNow() {
@@ -21,50 +21,38 @@
       }
     }
     now = now || lisbonNow();
-    var meiodiaStart = new Date(2026, 8, 3, 0, 0, 0);
-    var meiodiaEnd = new Date(2026, 8, 5, 12, 0, 0);
-    var feriadoDay = new Date(2026, 8, 15, 0, 0, 0);
-    var reopen = new Date(2026, 8, 16, 0, 0, 0);
-    if (now < meiodiaStart || now >= reopen) return null;
-    if (now < meiodiaEnd) return "meiodia";
-    if (now < feriadoDay) return "feriado-pre";
-    return "feriado";
+    var preStart = new Date(2026, 10, 10, 0, 0, 0);
+    var closedDay = new Date(2026, 10, 11, 0, 0, 0);
+    var reopen = new Date(2026, 10, 12, 0, 0, 0);
+    if (now < preStart || now >= reopen) return null;
+    if (now < closedDay) return "pre";
+    return "fechado";
   }
 
   var CONTENT = {
-    "meiodia": {
-      icon: "\u23F0",
-      bar: " fecha ao meio-dia (12h00) no sábado, 5 de setembro. Encomenda até sexta e levanta cedo.",
-      intro: " encerra mais cedo este sábado. Ficamos assim:",
+    "pre": {
+      icon: "\u26C8\uFE0F",
+      bar: " está excecionalmente encerrado amanhã, quarta-feira, 11 de novembro, devido ao mau tempo. Reabrimos quinta, 12, às 07h00.",
+      intro: " vai estar ",
+      introStrong: "excecionalmente encerrado",
+      introAfter: " amanhã, por causa da tempestade. Ficamos assim:",
       dates: [
-        { d: "Sábado, 5 de setembro", t: "Aberto das 07h00 às 12h00 (uma hora mais cedo do que o habitual)" },
-        { d: "Domingo e segunda", t: "Encerrado, como habitualmente" },
-        { d: "Terça, 8 de setembro", t: "Horário normal, das 07h00 às 13h00" }
+        { d: "Quarta, 11 de novembro", t: "Encerrado ao público, devido à situação de alerta por mau tempo em todo o continente" },
+        { d: "Quinta, 12 de novembro", t: "Reabertura no horário normal, das 07h00 às 13h00" }
       ],
-      outro: "Faz a tua encomenda até sexta-feira, dia 4, e levanta no sábado de manhã sem pressa. Obrigado pela compreensão!"
+      outro: "Amanhã fica em casa e em segurança. Precisas de carne? Deixa já a encomenda marcada para quinta. Obrigado pela compreensão!"
     },
-    "feriado-pre": {
-      icon: "\u{1F4C5}",
-      bar: " está fechado na terça-feira, 15 de setembro (feriado municipal). O mercado também encerra.",
-      intro: " não abre no feriado municipal de Setúbal. Ficamos assim:",
-      dates: [
-        { d: "Sábado, 12 de setembro", t: "Último dia antes do feriado, horário normal das 07h00 às 13h00" },
-        { d: "Domingo 13 a terça 15 de setembro", t: "Encerrado. Na terça, feriado municipal, o próprio Mercado de Brejos está fechado" },
-        { d: "Quarta, 16 de setembro", t: "Reabertura no horário normal, das 07h00 às 13h00" }
-      ],
-      outro: "Precisas de carne para esses dias? Encomenda até sábado, dia 12, ou deixa-a já marcada para quarta. Obrigado pela compreensão!"
-    },
-    "feriado": {
-      icon: "\u{1F4C5}",
-      bar: " está hoje encerrado: feriado municipal de Setúbal, o mercado também não abre. Reabrimos quarta, 16, às 07h00.",
+    "fechado": {
+      icon: "\u26C8\uFE0F",
+      bar: " está hoje excecionalmente encerrado devido ao mau tempo. Reabrimos amanhã, quinta, 12 de novembro, às 07h00.",
       intro: " está hoje ",
-      introStrong: "encerrado",
-      introAfter: " por ser feriado municipal de Setúbal. Ficamos assim:",
+      introStrong: "excecionalmente encerrado",
+      introAfter: " ao público, devido à tempestade. Ficamos assim:",
       dates: [
-        { d: "Terça, 15 de setembro", t: "Encerrado. O próprio Mercado de Brejos de Azeitão está fechado" },
-        { d: "Quarta, 16 de setembro", t: "Reabertura no horário normal, das 07h00 às 13h00" }
+        { d: "Quarta, 11 de novembro", t: "Encerrado ao público, devido à situação de alerta por mau tempo em todo o continente" },
+        { d: "Quinta, 12 de novembro", t: "Reabertura no horário normal, das 07h00 às 13h00" }
       ],
-      outro: "Voltamos amanhã com o balcão cheio. Bom feriado e obrigado pela compreensão!"
+      outro: "Fica em segurança e evita deslocações. Voltamos amanhã com o balcão cheio. Obrigado pela compreensão!"
     }
   };
 
