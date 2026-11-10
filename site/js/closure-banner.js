@@ -32,9 +32,9 @@
   var CONTENT = {
     "pre": {
       icon: "\u26C8\uFE0F",
-      bar: " está excecionalmente encerrado amanhã, quarta-feira, 11 de novembro, devido ao mau tempo. Reabrimos quinta, 12, às 07h00.",
+      bar: " está encerrado amanhã, quarta-feira, 11 de novembro, devido ao mau tempo. Reabrimos quinta, 12, às 07h00.",
       intro: " vai estar ",
-      introStrong: "excecionalmente encerrado",
+      introStrong: "encerrado",
       introAfter: " amanhã, por causa da tempestade. Ficamos assim:",
       dates: [
         { d: "Quarta, 11 de novembro", t: "Encerrado ao público, devido à situação de alerta por mau tempo em todo o continente" },
@@ -44,9 +44,9 @@
     },
     "fechado": {
       icon: "\u26C8\uFE0F",
-      bar: " está hoje excecionalmente encerrado devido ao mau tempo. Reabrimos amanhã, quinta, 12 de novembro, às 07h00.",
+      bar: " está hoje encerrado devido ao mau tempo. Reabrimos amanhã, quinta, 12 de novembro, às 07h00.",
       intro: " está hoje ",
-      introStrong: "excecionalmente encerrado",
+      introStrong: "encerrado",
       introAfter: " ao público, devido à tempestade. Ficamos assim:",
       dates: [
         { d: "Quarta, 11 de novembro", t: "Encerrado ao público, devido à situação de alerta por mau tempo em todo o continente" },

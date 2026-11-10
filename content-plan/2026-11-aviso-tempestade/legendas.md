@@ -9,7 +9,7 @@ Imagens: `post-aviso-11nov.jpg` (1080x1350, feed IG/FB) e `story-aviso-11nov.jpg
 
 Aviso importante ⛈️
 
-Devido à situação de alerta por mau tempo declarada para todo o continente, o Talho Os Plácidos vai estar excecionalmente encerrado ao público amanhã, quarta-feira, 11 de novembro.
+Devido à situação de alerta por mau tempo declarada para todo o continente, o Talho Os Plácidos vai estar encerrado ao público amanhã, quarta-feira, 11 de novembro.
 
 Reabrimos quinta-feira, 12 de novembro, às 07h00, no horário normal.
 
@@ -21,7 +21,7 @@ Fiquem em casa e em segurança. Obrigado pela compreensão!
 
 ⛈️ Aviso aos nossos clientes
 
-Devido à situação de alerta por mau tempo declarada pelo Governo para todo o continente, o Talho Os Plácidos vai estar excecionalmente encerrado ao público amanhã, quarta-feira, 11 de novembro.
+Devido à situação de alerta por mau tempo declarada pelo Governo para todo o continente, o Talho Os Plácidos vai estar encerrado ao público amanhã, quarta-feira, 11 de novembro.
 
 Reabrimos na quinta-feira, 12 de novembro, às 07h00, no horário normal, no Mercado de Brejos de Azeitão.
 
