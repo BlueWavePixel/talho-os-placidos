@@ -44,49 +44,68 @@ function json_response($data, $code = 200) {
     exit;
 }
 
-/* Travão de força bruta do login. Conta por IP (5 falhas) e também no total
-   (MAX_ATTEMPTS_GLOBAL, chave "*"): com o IP real, quem tem IPv6 muda de endereço à
-   vontade, e o tecto global é o que trava um ataque espalhado por muitos endereços.
-   O bcrypt de custo 12 faz o resto. Contrapartida aceite: um ataque destes também
-   tranca o painel ao Vítor até a janela passar. */
-function attempts_read() {
-    $data = file_exists(ATTEMPTS_FILE) ? json_decode(file_get_contents(ATTEMPTS_FILE), true) : [];
-    if (!is_array($data)) return [];
-    $cutoff = time() - LOCKOUT_MINS * 60;
+/* Travões de força bruta (login do painel e consulta por PIN).
+   rl_reserve() lê, verifica e soma num só passo, com flock: sem isso, cem pedidos em
+   paralelo liam todos o mesmo contador antes de algum o gravar e passavam todos. A
+   tentativa conta ANTES de verificar a password; se correr bem, rl_release() desconta.
+   Cada chave tem limite, janela e modo: 'last' = o bloqueio dura a janela desde a
+   última falha (por IP); 'fixed' = janela fixa desde a primeira (tectos globais e por
+   telefone; pela última, um gotejar lento de falhas nunca deixava expirar).
+   Contrapartida aceite: um ataque espalhado por muitos IPs atinge o tecto global e
+   tranca o painel ao Vítor até a janela passar (auditoria de 10/11/2026). */
+function rl_open($file) {
+    $fh = @fopen($file, 'c+');
+    if (!$fh) return [null, []];
+    flock($fh, LOCK_EX);
+    $data = json_decode(stream_get_contents($fh), true);
+    if (!is_array($data)) $data = [];
+    $now = time();
     foreach ($data as $k => $v) {
-        /* O "*" conta numa janela fixa desde a primeira falha; os IPs, desde a última
-           (o bloqueio dura LOCKOUT_MINS depois da 5.ª falha). Pela última, no "*",
-           um gotejar lento de falhas nunca deixava o contador expirar. */
-        $ref = $k === '*' ? ($v['first'] ?? 0) : ($v['last'] ?? 0);
-        if ($ref < $cutoff) unset($data[$k]);
+        $win = $v['win'] ?? 900;
+        $ref = ($v['mode'] ?? 'last') === 'fixed' ? ($v['first'] ?? 0) : ($v['last'] ?? 0);
+        if ($ref < $now - $win) unset($data[$k]);
     }
-    return $data;
+    return [$fh, $data];
 }
 
-function is_locked_out() {
-    $data = attempts_read();
-    $ip = client_ip();
-    if (($data[$ip]['count'] ?? 0) >= MAX_ATTEMPTS) return true;
-    return ($data['*']['count'] ?? 0) >= MAX_ATTEMPTS_GLOBAL;
+function rl_close($fh, array $data) {
+    ftruncate($fh, 0);
+    rewind($fh);
+    fwrite($fh, json_encode($data));
+    fflush($fh);
+    flock($fh, LOCK_UN);
+    fclose($fh);
 }
 
-function record_attempt() {
-    $data = attempts_read();
-    foreach ([client_ip(), '*'] as $k) {
-        if (!isset($data[$k])) $data[$k] = ['count' => 0, 'last' => 0, 'first' => time()];
+/* $limits: chave => [máximo, janela em segundos, 'last'|'fixed']. True = pode avançar. */
+function rl_reserve($file, array $limits) {
+    [$fh, $data] = rl_open($file);
+    if (!$fh) return true; /* sem ficheiro de contagem não se tranca o painel */
+    foreach ($limits as $k => $l) {
+        if (($data[$k]['count'] ?? 0) >= $l[0]) { rl_close($fh, $data); return false; }
+    }
+    $now = time();
+    foreach ($limits as $k => $l) {
+        if (!isset($data[$k])) $data[$k] = ['count' => 0, 'first' => $now, 'last' => $now, 'win' => $l[1], 'mode' => $l[2]];
         $data[$k]['count']++;
-        $data[$k]['last'] = time();
+        $data[$k]['last'] = $now;
     }
-    @file_put_contents(ATTEMPTS_FILE, json_encode($data), LOCK_EX);
+    rl_close($fh, $data);
+    return true;
 }
 
-function clear_attempts() {
-    $data = attempts_read();
-    $ip = client_ip();
-    if (isset($data[$ip])) {
-        unset($data[$ip]);
-        @file_put_contents(ATTEMPTS_FILE, json_encode($data), LOCK_EX);
+/* Tentativa que correu bem: apaga as chaves de $limpar e desconta 1 nas de $descontar. */
+function rl_release($file, array $limpar, array $descontar = []) {
+    [$fh, $data] = rl_open($file);
+    if (!$fh) return;
+    foreach ($limpar as $k) unset($data[$k]);
+    foreach ($descontar as $k) {
+        if (isset($data[$k])) {
+            $data[$k]['count']--;
+            if ($data[$k]['count'] <= 0) unset($data[$k]);
+        }
     }
+    rl_close($fh, $data);
 }
 
 function is_authed() {
@@ -214,41 +233,6 @@ function sanitize_pin($pin) {
     return preg_replace('/[^\d]/', '', $pin);
 }
 
-function check_lookup_rate_limit() {
-    $file = DATA_DIR . 'lookup_attempts.json';
-    $ip = client_ip();
-    $data = file_exists($file) ? json_decode(file_get_contents($file), true) : [];
-    if (!is_array($data)) $data = [];
-
-    /* Clean entries older than 15 minutes */
-    $cutoff = time() - 900;
-    foreach ($data as $k => $v) {
-        $ref = $k === '*' ? ($v['first'] ?? 0) : ($v['last'] ?? 0);
-        if ($ref < $cutoff) unset($data[$k]);
-    }
-
-    /* Tecto global (chave "*"), pela mesma razão do login: sem ele, quem muda de IP
-       tentava PINs de um telefone sem limite. */
-    if (($data['*']['count'] ?? 0) >= 100) {
-        json_response(['error' => 'Demasiadas tentativas. Tente novamente daqui a uns minutos.'], 429);
-    }
-
-    if (isset($data[$ip]) && ($data[$ip]['count'] ?? 0) >= 10) {
-        $remaining = 900 - (time() - $data[$ip]['last']);
-        if ($remaining > 0) {
-            json_response(['error' => 'Demasiadas tentativas. Tente novamente em ' . ceil($remaining / 60) . ' minutos.'], 429);
-        }
-        unset($data[$ip]);
-    }
-
-    foreach ([$ip, '*'] as $k) {
-        if (!isset($data[$k])) $data[$k] = ['count' => 0, 'last' => 0, 'first' => time()];
-        $data[$k]['count']++;
-        $data[$k]['last'] = time();
-    }
-    @file_put_contents($file, json_encode($data), LOCK_EX);
-}
-
 function generate_order_id() {
     $date = date('Ymd');
     $orders = read_orders();
@@ -268,17 +252,19 @@ switch ($action) {
 
     case 'login':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
-        if (is_locked_out()) json_response(['error' => 'Demasiadas tentativas. Tente novamente em ' . LOCKOUT_MINS . ' minutos.'], 429);
+        $ip = client_ip();
+        if (!rl_reserve(ATTEMPTS_FILE, [$ip => [MAX_ATTEMPTS, LOCKOUT_MINS * 60, 'last'], '*' => [MAX_ATTEMPTS_GLOBAL, LOCKOUT_MINS * 60, 'fixed']])) {
+            json_response(['error' => 'Demasiadas tentativas. Tente novamente em ' . LOCKOUT_MINS . ' minutos.'], 429);
+        }
         $username = $_POST['username'] ?? '';
         $password = $_POST['password'] ?? '';
         if (isset($ADMIN_USERS[$username]) && password_verify($password, $ADMIN_USERS[$username]['hash'])) {
             $_SESSION['admin_authed'] = true;
             $_SESSION['admin_role'] = $ADMIN_USERS[$username]['role'];
             $_SESSION['admin_user'] = $username;
-            clear_attempts();
+            rl_release(ATTEMPTS_FILE, [$ip], ['*']);
             json_response(['ok' => true, 'csrf_token' => get_csrf_token(), 'role' => $ADMIN_USERS[$username]['role']]);
         }
-        record_attempt();
         json_response(['error' => 'Utilizador ou password incorretos'], 401);
         break;
 
@@ -1283,9 +1269,6 @@ switch ($action) {
     case 'minhas-encomendas':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Método não permitido'], 405);
 
-        /* Rate limiting: 10 attempts per 15 minutes per IP */
-        check_lookup_rate_limit();
-
         $input = json_decode(file_get_contents('php://input'), true);
         $telefone = sanitize_phone($input['telefone'] ?? '');
         $pin = sanitize_pin($input['pin'] ?? '');
@@ -1295,6 +1278,18 @@ switch ($action) {
         }
         if ($pin === '' || strlen($pin) !== 4) {
             json_response(['error' => 'PIN de 4 dígitos obrigatório'], 400);
+        }
+
+        /* Travão: só contam falhas (o sucesso desconta). Por IP, 10 em 15 min; por
+           telefone, 10 por hora, porque o PIN tem só 4 dígitos e quem muda de IP
+           continuava a tentar o mesmo número; no total, 100 falhas em 15 min contra
+           quem espalha tentativas por muitos telefones. Só depois de validar o
+           formato, para pedidos malformados não gastarem o tecto de ninguém. */
+        $lookup_file = DATA_DIR . 'lookup_attempts.json';
+        $ip = client_ip();
+        $chave_tel = 'tel:' . hash('sha256', $telefone);
+        if (!rl_reserve($lookup_file, [$ip => [10, 900, 'last'], $chave_tel => [10, 3600, 'fixed'], '*' => [100, 900, 'fixed']])) {
+            json_response(['error' => 'Demasiadas tentativas. Tente novamente daqui a uns minutos.'], 429);
         }
 
         /* Verify PIN */
@@ -1312,6 +1307,7 @@ switch ($action) {
         }
 
         /* PIN verified — return orders */
+        rl_release($lookup_file, [], [$ip, $chave_tel, '*']);
         $orders = read_orders();
         $my_orders = array_values(array_filter($orders, function($o) use ($telefone) {
             return ($o['cliente']['telefone'] ?? '') === $telefone;
