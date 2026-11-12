@@ -33,6 +33,7 @@ define('CLIENTS_FILE',    DATA_DIR . 'clientes.json');
 define('PAGEVIEWS_FILE',  DATA_DIR . 'pageviews.json');
 define('BWP_NOTES_FILE',  DATA_DIR . 'bwp-notes.json');
 define('MAX_ATTEMPTS',    5);
+define('MAX_ATTEMPTS_GLOBAL', 50);
 define('LOCKOUT_MINS',    15);
 define('MAX_UPLOAD_SIZE', 5 * 1024 * 1024);
 
@@ -43,40 +44,48 @@ function json_response($data, $code = 200) {
     exit;
 }
 
-function is_locked_out() {
-    if (!file_exists(ATTEMPTS_FILE)) return false;
-    $data = json_decode(file_get_contents(ATTEMPTS_FILE), true);
-    if (!$data) return false;
-    $ip = client_ip();
-    if (!isset($data[$ip])) return false;
-    $entry = $data[$ip];
-    if ($entry['count'] < MAX_ATTEMPTS) return false;
-    $elapsed = time() - $entry['last'];
-    if ($elapsed > LOCKOUT_MINS * 60) {
-        unset($data[$ip]);
-        file_put_contents(ATTEMPTS_FILE, json_encode($data));
-        return false;
+/* Travão de força bruta do login. Conta por IP (5 falhas) e também no total
+   (MAX_ATTEMPTS_GLOBAL, chave "*"): com o IP real, quem tem IPv6 muda de endereço à
+   vontade, e o tecto global é o que trava um ataque espalhado por muitos endereços.
+   O bcrypt de custo 12 faz o resto. Contrapartida aceite: um ataque destes também
+   tranca o painel ao Vítor até a janela passar. */
+function attempts_read() {
+    $data = file_exists(ATTEMPTS_FILE) ? json_decode(file_get_contents(ATTEMPTS_FILE), true) : [];
+    if (!is_array($data)) return [];
+    $cutoff = time() - LOCKOUT_MINS * 60;
+    foreach ($data as $k => $v) {
+        /* O "*" conta numa janela fixa desde a primeira falha; os IPs, desde a última
+           (o bloqueio dura LOCKOUT_MINS depois da 5.ª falha). Pela última, no "*",
+           um gotejar lento de falhas nunca deixava o contador expirar. */
+        $ref = $k === '*' ? ($v['first'] ?? 0) : ($v['last'] ?? 0);
+        if ($ref < $cutoff) unset($data[$k]);
     }
-    return true;
+    return $data;
+}
+
+function is_locked_out() {
+    $data = attempts_read();
+    $ip = client_ip();
+    if (($data[$ip]['count'] ?? 0) >= MAX_ATTEMPTS) return true;
+    return ($data['*']['count'] ?? 0) >= MAX_ATTEMPTS_GLOBAL;
 }
 
 function record_attempt() {
-    $data = file_exists(ATTEMPTS_FILE) ? json_decode(file_get_contents(ATTEMPTS_FILE), true) : [];
-    if (!$data) $data = [];
-    $ip = client_ip();
-    if (!isset($data[$ip])) $data[$ip] = ['count' => 0, 'last' => 0];
-    $data[$ip]['count']++;
-    $data[$ip]['last'] = time();
-    file_put_contents(ATTEMPTS_FILE, json_encode($data));
+    $data = attempts_read();
+    foreach ([client_ip(), '*'] as $k) {
+        if (!isset($data[$k])) $data[$k] = ['count' => 0, 'last' => 0, 'first' => time()];
+        $data[$k]['count']++;
+        $data[$k]['last'] = time();
+    }
+    @file_put_contents(ATTEMPTS_FILE, json_encode($data), LOCK_EX);
 }
 
 function clear_attempts() {
+    $data = attempts_read();
     $ip = client_ip();
-    if (!file_exists(ATTEMPTS_FILE)) return;
-    $data = json_decode(file_get_contents(ATTEMPTS_FILE), true);
-    if ($data && isset($data[$ip])) {
+    if (isset($data[$ip])) {
         unset($data[$ip]);
-        file_put_contents(ATTEMPTS_FILE, json_encode($data));
+        @file_put_contents(ATTEMPTS_FILE, json_encode($data), LOCK_EX);
     }
 }
 
@@ -191,8 +200,14 @@ function sanitize_phone($phone) {
    atacante espalhava as tentativas por vários nós (auditoria de 10/11/2026). */
 function client_ip() {
     $cf = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '';
-    if ($cf !== '' && filter_var($cf, FILTER_VALIDATE_IP)) return $cf;
-    return $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $ip = ($cf !== '' && filter_var($cf, FILTER_VALIDATE_IP)) ? $cf : ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    /* IPv6: conta o prefixo /64, que é o que cada ligação recebe; o endereço completo
+       muda-se à vontade dentro dele. */
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
+        $bin = inet_pton($ip);
+        return inet_ntop(substr($bin, 0, 8) . str_repeat("\0", 8)) . '/64';
+    }
+    return $ip;
 }
 
 function sanitize_pin($pin) {
@@ -208,7 +223,14 @@ function check_lookup_rate_limit() {
     /* Clean entries older than 15 minutes */
     $cutoff = time() - 900;
     foreach ($data as $k => $v) {
-        if (($v['last'] ?? 0) < $cutoff) unset($data[$k]);
+        $ref = $k === '*' ? ($v['first'] ?? 0) : ($v['last'] ?? 0);
+        if ($ref < $cutoff) unset($data[$k]);
+    }
+
+    /* Tecto global (chave "*"), pela mesma razão do login: sem ele, quem muda de IP
+       tentava PINs de um telefone sem limite. */
+    if (($data['*']['count'] ?? 0) >= 100) {
+        json_response(['error' => 'Demasiadas tentativas. Tente novamente daqui a uns minutos.'], 429);
     }
 
     if (isset($data[$ip]) && ($data[$ip]['count'] ?? 0) >= 10) {
@@ -219,9 +241,11 @@ function check_lookup_rate_limit() {
         unset($data[$ip]);
     }
 
-    if (!isset($data[$ip])) $data[$ip] = ['count' => 0, 'last' => 0];
-    $data[$ip]['count']++;
-    $data[$ip]['last'] = time();
+    foreach ([$ip, '*'] as $k) {
+        if (!isset($data[$k])) $data[$k] = ['count' => 0, 'last' => 0, 'first' => time()];
+        $data[$k]['count']++;
+        $data[$k]['last'] = time();
+    }
     @file_put_contents($file, json_encode($data), LOCK_EX);
 }
 
