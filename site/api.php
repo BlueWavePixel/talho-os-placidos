@@ -25,7 +25,7 @@ $ADMIN_USERS = [
 ];
 define('DATA_FILE',       __DIR__ . '/produtos.json');
 define('BACKUP_FILE',     __DIR__ . '/produtos.backup.json');
-define('ATTEMPTS_FILE',   __DIR__ . '/login_attempts.json');
+define('ATTEMPTS_FILE',   __DIR__ . '/data/login_attempts.json');
 define('IMAGES_DIR',      __DIR__ . '/assets/images/produtos/');
 define('DATA_DIR',        __DIR__ . '/data/');
 define('ORDERS_FILE',     DATA_DIR . 'encomendas.json');
@@ -47,7 +47,7 @@ function is_locked_out() {
     if (!file_exists(ATTEMPTS_FILE)) return false;
     $data = json_decode(file_get_contents(ATTEMPTS_FILE), true);
     if (!$data) return false;
-    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $ip = client_ip();
     if (!isset($data[$ip])) return false;
     $entry = $data[$ip];
     if ($entry['count'] < MAX_ATTEMPTS) return false;
@@ -63,7 +63,7 @@ function is_locked_out() {
 function record_attempt() {
     $data = file_exists(ATTEMPTS_FILE) ? json_decode(file_get_contents(ATTEMPTS_FILE), true) : [];
     if (!$data) $data = [];
-    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $ip = client_ip();
     if (!isset($data[$ip])) $data[$ip] = ['count' => 0, 'last' => 0];
     $data[$ip]['count']++;
     $data[$ip]['last'] = time();
@@ -71,7 +71,7 @@ function record_attempt() {
 }
 
 function clear_attempts() {
-    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $ip = client_ip();
     if (!file_exists(ATTEMPTS_FILE)) return;
     $data = json_decode(file_get_contents(ATTEMPTS_FILE), true);
     if ($data && isset($data[$ip])) {
@@ -183,13 +183,25 @@ function sanitize_phone($phone) {
     return preg_replace('/[^\d+]/', '', $phone);
 }
 
+/* IP do visitante. A origem só aceita ligações das gamas da Cloudflare (ver o
+   Require expr no topo do .htaccess), por isso o CF-Connecting-IP é de confiança:
+   ninguém chega cá sem passar pela Cloudflare, que reescreve esse header. Sem isto,
+   e se o servidor não tiver mod_remoteip, o REMOTE_ADDR é o IP do nó da Cloudflare:
+   5 falhas de qualquer pessoa ligada ao mesmo nó trancavam o painel a todos, e um
+   atacante espalhava as tentativas por vários nós (auditoria de 10/11/2026). */
+function client_ip() {
+    $cf = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '';
+    if ($cf !== '' && filter_var($cf, FILTER_VALIDATE_IP)) return $cf;
+    return $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+}
+
 function sanitize_pin($pin) {
     return preg_replace('/[^\d]/', '', $pin);
 }
 
 function check_lookup_rate_limit() {
     $file = DATA_DIR . 'lookup_attempts.json';
-    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $ip = client_ip();
     $data = file_exists($file) ? json_decode(file_get_contents($file), true) : [];
     if (!is_array($data)) $data = [];
 
