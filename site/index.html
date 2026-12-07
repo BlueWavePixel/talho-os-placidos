@@ -63,12 +63,14 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/images/logo-black.png">
+    <link rel="icon" type="image/png" href="assets/images/favicon-64.png">
 
     <!-- Fonts -->    <link rel="stylesheet" href="css/fonts.css">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css?v=202609292">
+    <link rel="preload" as="image" href="assets/images/hero-bg-m.webp" media="(max-width: 768px)">
+    <link rel="preload" as="image" href="assets/images/hero-bg-1600.webp" media="(min-width: 769px)">
+    <link rel="stylesheet" href="css/style.css?v=20261207">
     <script src="https://bluewavepixel.pt/sazonal/natal.js" defer></script>
 </head>
 <body>
@@ -77,7 +79,7 @@
     <nav class="navbar" id="navbar">
         <div class="container nav-container">
             <a href="#inicio" class="nav-logo">
-                <img src="assets/images/logo-white.png" alt="Os Plácidos - Talho" class="nav-logo-img" width="1852" height="1187">
+                <img src="assets/images/logo-white-320.webp" alt="Os Plácidos - Talho" class="nav-logo-img" width="320" height="206">
             </a>
             <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu">
                 <span></span>
@@ -145,10 +147,10 @@
                 </div>
                 <div class="about-images-gallery">
                     <div class="about-image">
-                        <img src="assets/images/foto-mercado-fachada.jpg" alt="Fachada do Mercado de Brejos de Azeitão" width="1200" height="900" loading="lazy">
+                        <img src="assets/images/foto-mercado-fachada-1200.webp" srcset="assets/images/foto-mercado-fachada-600.webp 600w, assets/images/foto-mercado-fachada-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 540px" alt="Fachada do Mercado de Brejos de Azeitão" width="1200" height="900" loading="lazy">
                     </div>
                     <div class="about-image">
-                        <img src="assets/images/foto-interior-marca.jpg" alt="Interior do Talho Os Plácidos, marca e produtos" width="1200" height="900" loading="lazy">
+                        <img src="assets/images/foto-interior-marca-1200.webp" srcset="assets/images/foto-interior-marca-600.webp 600w, assets/images/foto-interior-marca-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 540px" alt="Interior do Talho Os Plácidos, marca e produtos" width="1200" height="900" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -281,7 +283,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <img src="assets/images/logo-black.png" alt="Os Plácidos - Talho" class="footer-logo" width="1852" height="1187">
+                <img src="assets/images/logo-black-320.webp" alt="Os Plácidos - Talho" class="footer-logo" width="320" height="206">
                 <p class="footer-tagline">Um Talho do Futuro... Com a tradição do passado!</p>
                 <p class="footer-address">Mercado de Brejos de Azeitão &bull; R. Mário Viegas 1 &bull; 2925-656 São Lourenço</p>
                 <p class="footer-nif">NIF: 506525406</p>
@@ -464,7 +466,7 @@
 
     <!-- JS -->
     <script src="js/main.js?v=20260611"></script>
-    <script src="js/consent.js?v=20261207" defer></script>
+    <script src="js/consent.js?v=20261207b" defer></script>
     <script src="js/closure-banner.js?v=20261110b"></script>
 </body>
 </html>

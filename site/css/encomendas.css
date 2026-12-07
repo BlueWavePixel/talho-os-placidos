@@ -7,8 +7,11 @@
 .order-hero {
     position: relative;
     padding: 140px 0 60px;
-    background: url('../assets/images/hero-bg.jpg') center center / cover no-repeat;
+    background: url('../assets/images/hero-bg-1600.webp') center center / cover no-repeat;
     text-align: center;
+}
+@media (max-width: 768px) {
+    .order-hero { background-image: url('../assets/images/hero-bg-m.webp'); }
 }
 
 .order-hero-overlay {

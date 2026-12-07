@@ -348,8 +348,21 @@
       return;
     }
     setTimeout(function () { tempoPronto = true; talvez(); }, 700);
+    // Nem antes de as fontes do site chegarem: se a caixa já estiver aberta quando
+    // a webfont troca, o texto dela reorganiza-se e a caixa salta (na Grelha dava
+    // CLS de 0,197). Espera no máximo 3 s, para uma fonte lenta não a adiar demais.
+    var fontesProntas = !(document.fonts && document.fonts.ready);
+    if (!fontesProntas) {
+      var fim = function () { if (!fontesProntas) { fontesProntas = true; talvez(); } };
+      // fonts.ready só serve depois do load: antes disso a fonte pode ainda nem ter
+      // sido pedida, e aí resolve logo.
+      var esperar = function () { document.fonts.ready.then(fim, fim); };
+      if (document.readyState === "complete") esperar();
+      else window.addEventListener("load", esperar);
+      setTimeout(fim, 3000);
+    }
     function talvez() {
-      if (cssPronto && tempoPronto && !read()) openBox(false);
+      if (cssPronto && tempoPronto && fontesProntas && !read()) openBox(false);
     }
   }
 

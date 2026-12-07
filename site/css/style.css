@@ -166,8 +166,12 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: url('../assets/images/hero-bg.jpg') center center / cover no-repeat;
+    /* WebP leve (07/12/2026): o JPG tinha 714 KB e fica sob uma camada escura. */
+    background: url('../assets/images/hero-bg-1600.webp') center center / cover no-repeat;
     overflow: hidden;
+}
+@media (max-width: 768px) {
+    .hero { background-image: url('../assets/images/hero-bg-m.webp'); }
 }
 
 .hero-overlay {
