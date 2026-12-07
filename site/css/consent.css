@@ -1,0 +1,82 @@
+/* Consentimento de cookies · Talho Os Plácidos. Só as variáveis de cor são deste site;
+   o resto vem do motor partilhado (sync.sh). */
+#tp-cookies, #tp-prefs {
+  --ck-bg: #A30000; --ck-fg: #ffffff; --ck-muted: rgba(255,255,255,.8);
+  --ck-line: rgba(224,169,59,.45); --ck-link: #E0A93B;
+  --ck-btn: #E0A93B; --ck-btn-fg: #1A1A1A; --ck-btn-hover: #c9922a;
+}
+
+/* ==== MOTOR · igual em todos os sites (tp = prefixo) · não editar aqui ====
+   As cores vêm das variáveis definidas no topo do css/consent.css de cada site:
+   --ck-bg, --ck-fg, --ck-muted, --ck-line, --ck-link, --ck-btn, --ck-btn-fg, --ck-btn-hover */
+
+html.tp-lock, html.tp-lock body { overflow: hidden !important; }
+
+#tp-cookies[hidden], #tp-cookies [hidden] { display: none !important; }
+
+#tp-cookies {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(0, 0, 0, .62);
+  font-family: inherit; line-height: 1.5;
+}
+#tp-cookies .tp-box {
+  position: relative; box-sizing: border-box;
+  width: 100%; max-width: 480px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto;
+  background: var(--ck-bg); color: var(--ck-fg);
+  border: 1px solid var(--ck-line); border-radius: 14px;
+  padding: 24px 22px 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+  text-align: left; outline: none;
+}
+#tp-cookies .tp-title { margin: 0 32px 10px 0; font-size: 1.2rem; line-height: 1.3; color: var(--ck-fg); }
+#tp-cookies p { margin: 0 0 10px; font-size: .92rem; color: var(--ck-fg); }
+#tp-cookies .tp-list { margin: 0 0 10px; padding-left: 18px; font-size: .92rem; }
+#tp-cookies .tp-list li { margin: 0 0 6px; }
+#tp-cookies .tp-note { font-size: .82rem; color: var(--ck-muted); }
+#tp-cookies .tp-actions { display: flex; gap: 10px; margin: 14px 0 10px; }
+#tp-cookies .tp-btn {
+  flex: 1 1 0; min-height: 46px; padding: 10px 14px; cursor: pointer;
+  background: var(--ck-btn); color: var(--ck-btn-fg);
+  border: 1px solid var(--ck-btn); border-radius: 9px;
+  font: inherit; font-size: .95rem; font-weight: 600; line-height: 1.2;
+}
+#tp-cookies .tp-btn:hover { background: var(--ck-btn-hover); border-color: var(--ck-btn-hover); }
+#tp-cookies .tp-btn:focus-visible,
+#tp-cookies .tp-link:focus-visible,
+#tp-cookies .tp-close:focus-visible,
+#tp-cookies input:focus-visible { outline: 2px solid var(--ck-link); outline-offset: 2px; }
+#tp-cookies .tp-links { margin: 0; text-align: center; font-size: .85rem; color: var(--ck-muted); }
+#tp-cookies .tp-link {
+  background: none; border: 0; padding: 4px 2px; cursor: pointer;
+  font: inherit; color: var(--ck-link); text-decoration: underline;
+}
+#tp-cookies .tp-close {
+  position: absolute; top: 8px; right: 8px; width: 40px; height: 40px;
+  background: none; border: 0; cursor: pointer; border-radius: 8px;
+  font-size: 1.6rem; line-height: 1; color: var(--ck-fg);
+}
+#tp-cookies .tp-cat {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin: 0 0 10px; padding: 10px 12px; cursor: pointer;
+  border: 1px solid var(--ck-line); border-radius: 10px; font-size: .88rem;
+}
+#tp-cookies .tp-cat input { width: 20px; height: 20px; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--ck-btn); }
+#tp-cookies .tp-cat-fixed { cursor: default; opacity: .8; }
+
+#tp-prefs {
+  position: fixed; bottom: 14px; left: 14px; z-index: 9997;
+  width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+  background: var(--ck-bg); color: var(--ck-link);
+  border: 1px solid var(--ck-line); font-size: 1.1rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+}
+
+@media (max-width: 380px) {
+  #tp-cookies .tp-box { padding: 20px 16px 14px; }
+  #tp-cookies .tp-actions { gap: 8px; }
+}
+
+@media print {
+  #tp-cookies, #tp-prefs { display: none !important; }
+  html.tp-lock, html.tp-lock body { overflow: visible !important; }
+}
