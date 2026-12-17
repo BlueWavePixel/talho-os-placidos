@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-PT">
+<!-- Peças de Natal 2026. Hash escolhe a peça: #cabrito, #cabrito-story, #horario, #horario-story. Render: build.sh -->
+<head>
+<meta charset="utf-8">
+<title>Natal 2026 · Talho Os Plácidos</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(../../site/fonts/inter-400-latin.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url(../../site/fonts/inter-600-latin.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;src:url(../../site/fonts/inter-700-latin.woff2) format("woff2")}
+@font-face{font-family:Playfair;font-weight:900;src:url(../../site/fonts/playfair-display-900-latin.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
+body.story,html.story{height:1920px}
+.peca{display:none;position:relative;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;font-family:Inter,sans-serif;padding:170px 84px 84px;
+  background:linear-gradient(180deg,rgba(15,10,10,.93) 0%,rgba(52,8,8,.94) 55%,rgba(15,10,10,.96) 100%),url(../../site/assets/images/hero-bg.jpg) center/cover}
+.peca.on{display:flex}
+.peca::before{content:"";position:absolute;inset:34px;border:3px solid #FFC857;border-radius:18px}
+#deco{position:absolute;left:0;top:0;width:1080px;height:330px;z-index:2}
+.peca>*{position:relative}
+.logo{width:270px;margin-bottom:10px}
+.kicker{font-weight:700;font-size:28px;letter-spacing:8px;color:#FFC857;text-transform:uppercase;margin-bottom:12px}
+h1{font-family:Playfair,serif;font-weight:900;font-size:104px;line-height:1.04;margin-bottom:34px}
+.pill{background:#8B1A1A;border:3px solid #FFC857;border-radius:999px;padding:18px 44px;font-weight:700;font-size:38px}
+.fotos{display:flex;gap:40px;margin-bottom:34px}
+.foto{width:410px}
+.foto div{height:300px;border:4px solid #FFC857;border-radius:18px;background-size:cover;background-position:center;margin-bottom:16px}
+.foto b{display:block;font-size:38px;color:#FFC857}
+.foto span{font-size:29px;color:#eee}
+.nota{font-size:29px;color:#ddd;margin:16px 0 26px}
+.contacto{font-size:34px;line-height:1.45;border-top:2px solid rgba(255,200,87,.5);padding-top:24px;width:820px}
+.contacto strong{font-size:50px;color:#FFC857;font-weight:700}
+table{border-collapse:separate;border-spacing:0 10px;width:850px;margin-bottom:22px}
+td{padding:19px 30px;font-size:34px;background:rgba(255,255,255,.07);text-align:left}
+td:first-child{border-radius:12px 0 0 12px;border-left:6px solid #777}
+td:last-child{border-radius:0 12px 12px 0;text-align:right;font-weight:600}
+tr.fechado td{color:#b9b0b0}
+tr.aberto td:first-child{border-left-color:#FFC857}
+tr.destaque td{background:#8B1A1A;font-weight:700}
+tr.destaque td:last-child{color:#FFC857}
+tr.sep td{background:none;height:6px;padding:0;border:0}
+.resto{font-size:30px;line-height:1.45;color:#eee}
+.foot{font-size:32px;font-style:italic;color:#FFC857;margin-top:22px}
+.q{display:none}
+.story .q{display:inline}
+td{white-space:nowrap}
+/* Stories: 250px em cima e 300px em baixo ficam livres da interface da app */
+.story .peca{padding:300px 84px 300px}
+.story .logo{width:340px;margin-bottom:36px}
+.story h1{font-size:122px;margin-bottom:48px}
+.story .foto div{height:370px}
+.story .fotos{margin-bottom:54px}
+.story .pill{font-size:41px;padding:24px 44px}
+.story .nota{font-size:33px;margin:24px 0 40px}
+.story .contacto{font-size:38px;padding-top:34px}
+.story .contacto strong{font-size:60px}
+.story td{padding:27px 26px;font-size:36px}
+.story table{width:890px}
+.story .resto{font-size:35px}
+.story .foot{font-size:38px;margin-top:36px}
+</style>
+</head>
+<body>
+<section class="peca" id="p-cabrito">
+  <img class="logo" src="logo.png" alt="">
+  <div class="kicker">Natal no talho</div>
+  <h1>Cabrito <br class="q">e Borrego</h1>
+  <div class="fotos">
+    <div class="foto"><div style="background-image:url(foto-cabrito.jpg);background-size:auto 140%;background-position:38% 40%"></div><b>Cabrito</b><span>Inteiro ou metades</span></div>
+    <div class="foto"><div style="background-image:url(foto-borrego.jpg);background-size:112%;background-position:50% 50%"></div><b>Borrego</b><span>Inteiro, metades ou quartos</span></div>
+  </div>
+  <div class="pill">Encomendas até terça, 22 de dezembro</div>
+  <div class="nota">Para o Ano Novo: até terça, 29 de dezembro</div>
+  <div class="contacto"><strong>939 372 440</strong><br>Telefone, WhatsApp ou talhoosplacidos.pt</div>
+</section>
+<section class="peca" id="p-horario">
+  <img class="logo" src="logo.png" alt="">
+  <div class="kicker">Horário das festas</div>
+  <h1>Abertos <br class="q">a 24 e 31</h1>
+  <table>
+    <tr class="aberto destaque"><td>Quinta, 24 de dezembro</td><td>07h00 às 13h00</td></tr>
+    <tr class="fechado"><td>Sexta, 25 de dezembro</td><td>Encerrado</td></tr>
+    <tr class="aberto"><td>Sábado, 26 de dezembro</td><td>07h00 às 13h00</td></tr>
+    <tr class="sep"><td colspan="2"></td></tr>
+    <tr class="aberto destaque"><td>Quinta, 31 de dezembro</td><td>07h00 às 13h00</td></tr>
+    <tr class="fechado"><td>Sexta, 1 de janeiro</td><td>Encerrado</td></tr>
+    <tr class="aberto"><td>Sábado, 2 de janeiro</td><td>07h00 às 13h00</td></tr>
+  </table>
+  <div class="resto">Restantes dias no horário normal:<br>terça a sábado, das 07h00 às 13h00</div>
+  <div class="foot">Boas Festas!</div>
+</section>
+<script>
+var h=(location.hash||"#cabrito").slice(1).split("-");
+if(h[1]==="story"){document.body.classList.add("story");document.documentElement.classList.add("story")}
+var p=document.getElementById("p-"+h[0]);p.classList.add("on");
+// Grinalda de pinheiro com bolas e luzes (semente fixa: sai sempre igual)
+var s=7;function r(){s=(s*16807)%2147483647;return s/2147483647}
+var o='',W=1080;function y(x){return 62+58*Math.pow(Math.sin(x/W*Math.PI*2),2)}
+var cores=['#1d4d2b','#2a6b3a','#17401f','#3a8049'];
+for(var i=0;i<1500;i++){var x=r()*1120-20,a=(r()*150+15)*Math.PI/180,l=32+r()*38,yy=y(x)+(r()-.5)*26;if(r()<.35)a=-a;
+ o+='<line x1="'+x+'" y1="'+yy+'" x2="'+(x+Math.cos(a)*l)+'" y2="'+(yy+Math.sin(a)*l)+'" stroke="'+cores[i%4]+'" stroke-width="3.4" stroke-linecap="round"/>'}
+for(i=0;i<19;i++){x=30+i*57;yy=y(x)+(i%2?16:-12);o+='<circle cx="'+x+'" cy="'+yy+'" r="20" fill="url(#g)"/><circle cx="'+x+'" cy="'+yy+'" r="6" fill="#fff3c9"/>'}
+[[135,'v',36],[270,'d',30],[405,'v',28],[675,'v',28],[810,'d',30],[945,'v',36]].forEach(function(b){var by=y(b[0])+74;
+ o+='<line x1="'+b[0]+'" y1="'+(by-74)+'" x2="'+b[0]+'" y2="'+(by-b[2])+'" stroke="#FFC857" stroke-width="2"/><rect x="'+(b[0]-7)+'" y="'+(by-b[2]-9)+'" width="14" height="12" rx="2" fill="#d9a53a"/><circle cx="'+b[0]+'" cy="'+by+'" r="'+b[2]+'" fill="url(#'+b[1]+')"/>'});
+p.insertAdjacentHTML('afterbegin','<svg id="deco" viewBox="0 0 1080 330" style="position:absolute"><defs><radialGradient id="g"><stop offset="0" stop-color="#ffe08a" stop-opacity=".85"/><stop offset="1" stop-color="#ffc857" stop-opacity="0"/></radialGradient><radialGradient id="v" cx=".35" cy=".3"><stop offset="0" stop-color="#ff8a7a"/><stop offset=".35" stop-color="#c62828"/><stop offset="1" stop-color="#6d0f0f"/></radialGradient><radialGradient id="d" cx=".35" cy=".3"><stop offset="0" stop-color="#fff2c4"/><stop offset=".4" stop-color="#e9b440"/><stop offset="1" stop-color="#8f6413"/></radialGradient></defs>'+o+'</svg>');
+</script>
+</body>
+</html>

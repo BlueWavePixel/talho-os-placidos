@@ -1,15 +1,19 @@
 /**
- * Aviso de encerramento por mau tempo · novembro 2026 · Talho Os Plácidos
- * Situação de alerta em todo o continente a 11/11/2026 (comunicado MAI de 10/11).
+ * Aviso das festas · Natal 2026 e Ano Novo 2027 · Talho Os Plácidos
+ * Cabrito e borrego por encomenda + horário de 24/12 a 2/01 (confirmado pelo Vítor a 17/12/2026).
  * Mostra barra no topo em todas as páginas + caixa destacada na homepage.
  * Estados (Europe/Lisbon):
- *   - "pre":     10/11, encerra amanhã
- *   - "fechado": o próprio dia 11/11
- *   - a partir de 12/11 00h00 desaparece sozinho.
- * Mesmo mecanismo dos avisos de Agosto e Setembro (ver git history).
+ *   - "natal-encomendas": até 22/12, encomendas para o Natal
+ *   - "natal-horario":    23/12 e 24/12 até às 13h00
+ *   - "natal-fechado":    24/12 a partir das 13h00 e dia 25/12
+ *   - "ano-encomendas":   26/12 a 29/12, encomendas para o Ano Novo
+ *   - "ano-horario":      30/12 e 31/12 até às 13h00
+ *   - "ano-fechado":      31/12 a partir das 13h00 e dia 1/01
+ *   - a partir de 2/01 00h00 desaparece sozinho.
+ * Mesmo mecanismo dos avisos anteriores (ver git history).
  */
 (function () {
-  var DISMISS_KEY = "placidos_aviso_tempestade_nov2026_dismissed";
+  var DISMISS_KEY = "placidos_aviso_festas_2026_dismissed";
 
   function getState(now) {
     function lisbonNow() {
@@ -21,38 +25,92 @@
       }
     }
     now = now || lisbonNow();
-    var preStart = new Date(2026, 10, 10, 0, 0, 0);
-    var closedDay = new Date(2026, 10, 11, 0, 0, 0);
-    var reopen = new Date(2026, 10, 12, 0, 0, 0);
-    if (now < preStart || now >= reopen) return null;
-    if (now < closedDay) return "pre";
-    return "fechado";
+    // [estado, fim do estado (exclusivo)]
+    var fases = [
+      ["natal-encomendas", new Date(2026, 11, 23, 0, 0, 0)],
+      ["natal-horario", new Date(2026, 11, 24, 13, 0, 0)],
+      ["natal-fechado", new Date(2026, 11, 26, 0, 0, 0)],
+      ["ano-encomendas", new Date(2026, 11, 30, 0, 0, 0)],
+      ["ano-horario", new Date(2026, 11, 31, 13, 0, 0)],
+      ["ano-fechado", new Date(2027, 0, 2, 0, 0, 0)]
+    ];
+    for (var i = 0; i < fases.length; i++) {
+      if (now < fases[i][1]) return fases[i][0];
+    }
+    return null;
   }
 
+  var ARVORE = "\uD83C\uDF84";
+  var BRINDE = "\uD83E\uDD42";
+  var HORAS = "Aberto, das 07h00 às 13h00";
+  var NATAL = [
+    { d: "Quinta, 24 de dezembro", t: HORAS },
+    { d: "Sexta, 25 de dezembro", t: "Encerrado" },
+    { d: "Sábado, 26 de dezembro", t: HORAS }
+  ];
+  var ANO_NOVO = [
+    { d: "Quinta, 31 de dezembro", t: HORAS },
+    { d: "Sexta, 1 de janeiro", t: "Encerrado" },
+    { d: "Sábado, 2 de janeiro", t: HORAS }
+  ];
+  var NORMAL = "Nos restantes dias, o horário é o normal: terça a sábado, das 07h00 às 13h00.";
+
   var CONTENT = {
-    "pre": {
-      icon: "\u26C8\uFE0F",
-      bar: " está encerrado amanhã, quarta-feira, 11 de novembro, devido ao mau tempo. Reabrimos quinta, 12, às 07h00.",
-      intro: " vai estar ",
-      introStrong: "encerrado",
-      introAfter: " amanhã, por causa da tempestade. Ficamos assim:",
-      dates: [
-        { d: "Quarta, 11 de novembro", t: "Encerrado ao público, devido à situação de alerta por mau tempo em todo o continente" },
-        { d: "Quinta, 12 de novembro", t: "Reabertura no horário normal, das 07h00 às 13h00" }
-      ],
-      outro: "Amanhã fica em casa e em segurança. Precisas de carne? Deixa já a encomenda marcada para quinta. Obrigado pela compreensão!"
+    "natal-encomendas": {
+      icon: ARVORE,
+      bar: " tem cabrito e borrego para o Natal. Encomendas até terça, 22. Aberto a 24 e 31 de dezembro.",
+      intro: " tem ",
+      introStrong: "cabrito e borrego",
+      introAfter: " para o Natal e o Ano Novo, por encomenda: até terça, 22 de dezembro, para o Natal, e até terça, 29, para o Ano Novo. Horário das festas:",
+      dates: NATAL.concat(ANO_NOVO),
+      outro: NORMAL,
+      cta: true
     },
-    "fechado": {
-      icon: "\u26C8\uFE0F",
-      bar: " está hoje encerrado devido ao mau tempo. Reabrimos amanhã, quinta, 12 de novembro, às 07h00.",
-      intro: " está hoje ",
-      introStrong: "encerrado",
-      introAfter: " ao público, devido à tempestade. Ficamos assim:",
-      dates: [
-        { d: "Quarta, 11 de novembro", t: "Encerrado ao público, devido à situação de alerta por mau tempo em todo o continente" },
-        { d: "Quinta, 12 de novembro", t: "Reabertura no horário normal, das 07h00 às 13h00" }
-      ],
-      outro: "Fica em segurança e evita deslocações. Voltamos amanhã com o balcão cheio. Obrigado pela compreensão!"
+    "natal-horario": {
+      icon: ARVORE,
+      bar: " está aberto a 24 de dezembro, das 07h00 às 13h00. Encerra a 25 e reabre sábado, 26.",
+      intro: " está ",
+      introStrong: "aberto a 24 e a 31 de dezembro",
+      introAfter: ". Horário das festas:",
+      dates: NATAL.concat(ANO_NOVO),
+      outro: NORMAL
+    },
+    "natal-fechado": {
+      icon: ARVORE,
+      bar: " deseja-te um Feliz Natal! Reabrimos sábado, 26 de dezembro, às 07h00.",
+      intro: " deseja-te um ",
+      introStrong: "Feliz Natal",
+      introAfter: ". Voltamos já no sábado:",
+      dates: NATAL.slice(1).concat(ANO_NOVO),
+      outro: NORMAL
+    },
+    "ano-encomendas": {
+      icon: BRINDE,
+      bar: " tem cabrito e borrego para o Ano Novo. Encomendas até terça, 29. Aberto a 31 de dezembro.",
+      intro: " tem ",
+      introStrong: "cabrito e borrego",
+      introAfter: " para o Ano Novo, por encomenda até terça, 29 de dezembro. Horário:",
+      dates: ANO_NOVO,
+      outro: NORMAL,
+      cta: true
+    },
+    "ano-horario": {
+      icon: BRINDE,
+      bar: " está aberto a 31 de dezembro, das 07h00 às 13h00. Encerra a 1 e reabre sábado, 2 de janeiro.",
+      intro: " está ",
+      introStrong: "aberto a 31 de dezembro",
+      introAfter: ". Horário:",
+      dates: ANO_NOVO,
+      outro: NORMAL
+    },
+    "ano-fechado": {
+      icon: BRINDE,
+      bar: " deseja-te um Feliz Ano Novo! Reabrimos sábado, 2 de janeiro, às 07h00.",
+      intro: " deseja-te um ",
+      introStrong: "Feliz Ano Novo",
+      introAfter: ". Voltamos já no sábado:",
+      dates: ANO_NOVO.slice(1),
+      outro: NORMAL
     }
   };
 
@@ -85,6 +143,8 @@
     ".cls-box-list{list-style:none;padding:0;margin:0 0 16px}" +
     ".cls-box-list li{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin-bottom:6px;background:rgba(255,200,87,.08);border-left:3px solid #FFC857;border-radius:4px;font-size:15px;line-height:1.5}" +
     ".cls-box-list li strong{color:#FFC857;font-weight:700}" +
+    ".cls-box-cta{display:inline-block;margin-top:16px;background:#8B1A1A;color:#fff;border:2px solid #FFC857;border-radius:8px;padding:11px 22px;font-size:15px;font-weight:700;text-decoration:none}" +
+    ".cls-box-cta:hover,.cls-box-cta:focus-visible{background:#a82020}" +
     ".cls-box-outro{font-size:14px;line-height:1.5;margin:0;color:#c8d0d8;font-style:italic}" +
     "@media(max-width:600px){.cls-box{margin:0 16px 32px;padding:22px 20px}.cls-box-title{font-size:17px}.cls-box-intro,.cls-box-list li{font-size:14px}}";
   document.head.appendChild(style);
@@ -186,9 +246,9 @@
     C.dates.forEach(function (item) {
       var li = document.createElement("li");
       var s = document.createElement("strong");
-      s.textContent = item.d;
+      s.textContent = item.d + ":";
       li.appendChild(s);
-      li.appendChild(document.createTextNode(" - " + item.t));
+      li.appendChild(document.createTextNode(item.t));
       list.appendChild(li);
     });
 
@@ -200,6 +260,13 @@
     box.appendChild(intro);
     box.appendChild(list);
     box.appendChild(outro);
+    if (C.cta) {
+      var cta = document.createElement("a");
+      cta.className = "cls-box-cta";
+      cta.href = "encomendas.html";
+      cta.textContent = "Encomendar cabrito ou borrego";
+      box.appendChild(cta);
+    }
     return box;
   }
 
