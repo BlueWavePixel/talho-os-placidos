@@ -19,7 +19,7 @@ function legenda(seccao, rede) {
   return { hook: p[0], copy: p.slice(1).join("\n\n"), hashtags };
 }
 
-const CAB = "Cabrito e borrego", HOR = "Horário das festas";
+const CAB = "Cabrito e borrego", HOR = "Horário das festas", REC = "Carnes recheadas", FRE = "Carnes frescas", NAT = "Feliz Natal", ANO = "Feliz 2027";
 const LINK = "https://talhoosplacidos.pt/encomendas.html";
 const post = (data, dia, rede, sec, tema, img) =>
   ({ img, rede, data, dia, formato: "post", tema, tipo: "sazonal", ...legenda(sec, rede === "instagram" ? "Instagram" : "Facebook") });
@@ -30,23 +30,37 @@ const CONTENT = [
   post("2026-12-17", "Qui", "instagram", "1. ", CAB, "post-cabrito-borrego.jpg"),
   post("2026-12-17", "Qui", "facebook", "1. ", CAB, "post-cabrito-borrego.jpg"),
   story("2026-12-17", "Qui", CAB, "story-cabrito-borrego.jpg", "Sem texto extra. Juntar o autocolante de link.", LINK),
+  post("2026-12-18", "Sex", "instagram", "3. ", REC, "post-carnes-recheadas.jpg"),
+  post("2026-12-18", "Sex", "facebook", "3. ", REC, "post-carnes-recheadas.jpg"),
+  story("2026-12-18", "Sex", REC, "story-carnes-recheadas.jpg", "Sem texto extra. Juntar o autocolante de link.", LINK),
+  post("2026-12-19", "Sáb", "instagram", "4. ", FRE, "post-carnes-frescas.jpg"),
+  post("2026-12-19", "Sáb", "facebook", "4. ", FRE, "post-carnes-frescas.jpg"),
+  story("2026-12-19", "Sáb", FRE, "story-carnes-frescas.jpg", "Sem texto extra. Juntar o autocolante de link.", LINK),
   post("2026-12-21", "Seg", "instagram", "2. ", HOR, "post-horario-festas.jpg"),
   post("2026-12-21", "Seg", "facebook", "2. ", HOR, "post-horario-festas.jpg"),
   story("2026-12-21", "Seg", HOR, "story-horario-festas.jpg", "Sem texto extra."),
   story("2026-12-22", "Ter", "Último dia de encomendas (repetir)", "story-cabrito-borrego.jpg", "Publicar de manhã. Juntar o autocolante de link.", LINK),
+  post("2026-12-24", "Qui", "instagram", "5. ", NAT, "post-feliz-natal.jpg"),
+  post("2026-12-24", "Qui", "facebook", "5. ", NAT, "post-feliz-natal.jpg"),
+  story("2026-12-24", "Qui", NAT, "story-feliz-natal.jpg", "Publicar depois de fechar (13h). Sem texto extra."),
   story("2026-12-29", "Ter", "Horário do Ano Novo (repetir)", "story-horario-festas.jpg", "Sem texto extra."),
+  story("2026-12-29", "Ter", "Último dia de encomendas para o Ano Novo (repetir)", "story-carnes-frescas.jpg", "Juntar o autocolante de link.", LINK),
+  post("2026-12-31", "Qui", "instagram", "6. ", ANO, "post-feliz-2027.jpg"),
+  post("2026-12-31", "Qui", "facebook", "6. ", ANO, "post-feliz-2027.jpg"),
+  story("2026-12-31", "Qui", ANO, "story-feliz-2027.jpg", "Publicar depois de fechar (13h). Sem texto extra."),
 ];
 const STRATEGY = {
   cliente: "Os Plácidos · Talho e Charcutaria",
   periodo: "17 de dezembro de 2026 a 5 de janeiro de 2027",
-  tema: "Natal no talho: cabrito, borrego e horário das festas",
-  objetivo: "Trazer encomendas de cabrito e borrego e avisar que o talho abre a 24 e de 29 a 31 de dezembro.",
+  tema: "Natal no talho: menu de Natal (cabrito, borrego, recheadas, carnes frescas), horário e boas festas",
+  objetivo: "Trazer encomendas do menu de Natal (como em 2025) e avisar que o talho abre a 24 e de 29 a 31 de dezembro.",
   kpi: "Encomendas pelo 939 372 440",
   tom: "Próximo, popular, orgulhoso da tradição",
   redes: "Instagram @talhoosplacidos · Facebook",
   horario: "Ter a Sáb · 07h-13h (encerrado de 25 a 28/12 e de 1 a 4/01)",
-  volume: { posts: 4, stories: 4 },
+  volume: { posts: 12, stories: 10 },
   marcos: [
+    { data: "18 e 19/12", label: "Menu de Natal", nota: "Recheadas e frescas" },
     { data: "22/12", label: "Limite para o Natal", nota: "Terça · encomendas" },
     { data: "24/12", label: "Aberto", nota: "Quinta · 07h-13h" },
     { data: "25 a 28/12", label: "Encerrado", nota: "Sexta a segunda" },
