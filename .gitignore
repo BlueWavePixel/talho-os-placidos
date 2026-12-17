@@ -33,3 +33,6 @@ content-plan/**/images-jpg/
 .dev.vars
 *.p12
 credentials*
+
+# Galeria de Natal gerada por build-gallery.mjs
+content-plan/2026-12-natal/galeria/
