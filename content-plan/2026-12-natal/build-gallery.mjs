@@ -38,19 +38,21 @@ const CONTENT = [
 ];
 const STRATEGY = {
   cliente: "Os Plácidos · Talho e Charcutaria",
-  periodo: "17 de dezembro de 2026 a 2 de janeiro de 2027",
+  periodo: "17 de dezembro de 2026 a 5 de janeiro de 2027",
   tema: "Natal no talho: cabrito, borrego e horário das festas",
-  objetivo: "Trazer encomendas de cabrito e borrego e avisar que o talho abre a 24 e a 31 de dezembro.",
+  objetivo: "Trazer encomendas de cabrito e borrego e avisar que o talho abre a 24 e de 29 a 31 de dezembro.",
   kpi: "Encomendas pelo 939 372 440",
   tom: "Próximo, popular, orgulhoso da tradição",
   redes: "Instagram @talhoosplacidos · Facebook",
-  horario: "Ter a Sáb · 07h-13h (24 e 31 abertos · 25/12 e 1/01 encerrados)",
+  horario: "Ter a Sáb · 07h-13h (encerrado de 25 a 28/12 e de 1 a 4/01)",
   volume: { posts: 4, stories: 4 },
   marcos: [
     { data: "22/12", label: "Limite para o Natal", nota: "Terça · encomendas" },
     { data: "24/12", label: "Aberto", nota: "Quinta · 07h-13h" },
-    { data: "29/12", label: "Limite para o Ano Novo", nota: "Terça · encomendas" },
-    { data: "31/12", label: "Aberto", nota: "Quinta · 07h-13h" },
+    { data: "25 a 28/12", label: "Encerrado", nota: "Sexta a segunda" },
+    { data: "29/12", label: "Reabre · limite para o Ano Novo", nota: "Terça · encomendas" },
+    { data: "29 a 31/12", label: "Aberto", nota: "Terça a quinta · 07h-13h" },
+    { data: "1 a 4/01", label: "Encerrado", nota: "Reabre terça, 5/01" },
   ],
 };
 

@@ -98,11 +98,10 @@ css = """<style>
 
 linhas = "".join([
     linha("24 de dezembro", "Quinta-feira", True, True),
-    linha("25 de dezembro", "Sexta-feira", False),
-    linha("26 de dezembro", "Sábado", True),
-    linha("31 de dezembro", "Quinta-feira", True, True).replace("forte", "forte ano"),
-    linha("1 de janeiro", "Sexta-feira", False),
-    linha("2 de janeiro", "Sábado", True),
+    linha("25 a 28 de dezembro", "Sexta a segunda-feira", False),
+    linha("29 a 31 de dezembro", "Terça a quinta-feira", True, True).replace("forte", "forte ano"),
+    linha("1 a 4 de janeiro", "Sexta a segunda-feira", False),
+    linha("5 de janeiro", "Terça-feira", True),
 ])
 
 html = head.replace("</head>", css) + f"""<body>
@@ -111,7 +110,7 @@ html = head.replace("</head>", css) + f"""<body>
   <div class="head">
     {logo}
     <div class="kicker">Horário das festas</div>
-    <h1>Abertos a 24 e 31 de dezembro</h1>
+    <h1>Abertos a 24 e de 29 a 31</h1>
     <div class="rule"></div>
   </div>
   <div class="body">
