@@ -19,6 +19,8 @@ site/produtos.backup.json
 site/login_attempts.json
 
 # Dados geridos pelo admin (NUNCA committar — descarregados do servidor para backup local)
+site/data/clientes.json
+site/data/encomendas.json
 site/data/pageviews.json
 site/data/bwp-notes.json
 site/data/.rate-limits.json
